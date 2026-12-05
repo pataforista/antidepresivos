@@ -33,27 +33,27 @@ export function renderSwitching(view) {
                         <label class="field-box__label">${i18n.t("current_drug")}</label>
                         <select id="switchFrom" class="btn btn--outline" style="width:100%; text-align:left; background: var(--color-surface); padding: 12px;">
                             <option value="">${i18n.t("select")}</option>
-                            ${farmacos.map(f => `<option value="${f.id_farmaco}">${f.nombre_generico}</option>`).join('')}
+                            ${farmacos.map(f => `<option value="${escapeHtml(f.id_farmaco)}">${escapeHtml(f.nombre_generico)}</option>`).join('')}
                         </select>
                     </div>
                     <div>
                         <label class="field-box__label">${i18n.t("new_drug")}</label>
                         <select id="switchTo" class="btn btn--outline" style="width:100%; text-align:left; background: var(--color-surface); padding: 12px;">
                             <option value="">${i18n.t("select")}</option>
-                            ${farmacos.map(f => `<option value="${f.id_farmaco}">${f.nombre_generico}</option>`).join('')}
+                            ${farmacos.map(f => `<option value="${escapeHtml(f.id_farmaco)}">${escapeHtml(f.nombre_generico)}</option>`).join('')}
                         </select>
                     </div>
                 </div>
 
                 <p class="text-xs text-muted" style="margin-top: 14px; margin-bottom: 0; line-height: 1.5;">
                     ${isEn
-                        ? "ℹ️ Augmenting agents (Lithium, Atypical Antipsychotics, T3, Stimulants) and acute/infusion therapies (Ketamine, Esketamine, Brexanolone, Zuranolone) are excluded from the switching calculator as they are adjunctive treatments or require independent specialized protocols."
-                        : "ℹ️ Los agentes de potenciación (Litio, Antipsicóticos atípicos, T3, Estimulantes) y tratamientos de acción rápida/infusión (Ketamina, Esketamina, Brexanolona, Zuranolona) están excluidos del calculador de switching al tratarse de coadyuvantes o requerir esquemas especializados independientes."}
+                        ? "ℹ Augmenting agents (Lithium, Atypical Antipsychotics, T3, Stimulants) and acute/infusion therapies (Ketamine, Esketamine, Brexanolone, Zuranolone) are excluded from the switching calculator as they are adjunctive treatments or require independent specialized protocols."
+                        : "ℹ Los agentes de potenciación (Litio, Antipsicóticos atípicos, T3, Estimulantes) y tratamientos de acción rápida/infusión (Ketamina, Esketamina, Brexanolona, Zuranolona) están excluidos del calculador de switching al tratarse de coadyuvantes o requerir esquemas especializados independientes."}
                 </p>
                 
                 <div id="switchPlanContainer" style="margin-top: 30px; display:none;">
                     <div style="display:flex; justify-content:flex-end; margin-bottom: 20px;">
-                        <button id="btnSwitchPDF" class="btn btn--outline" style="display:flex; align-items:center; gap:8px;">
+                        <button type="button" id="btnSwitchPDF" class="btn btn--outline" style="display:flex; align-items:center; gap:8px;">
                             <span>↓ ${i18n.t("download_plan_pdf")}</span>
                         </button>
                     </div>
@@ -108,8 +108,8 @@ export function renderSwitching(view) {
             }
             return;
         }
-        const fromName = fromSel.options[fromSel.selectedIndex]?.text || "DrugA";
-        const toName = toSel.options[toSel.selectedIndex]?.text || "DrugB";
+        const fromName = (fromSel.options[fromSel.selectedIndex]?.text || "DrugA").replace(/[^\p{L}\p{N}_-]+/gu, "_");
+        const toName = (toSel.options[toSel.selectedIndex]?.text || "DrugB").replace(/[^\p{L}\p{N}_-]+/gu, "_");
         const element = view.querySelector('#switchPlanContainer');
         if (!element) return;
         ensurePdfFooter(element);
@@ -164,8 +164,7 @@ function updatePlan(fromId, toId, view) {
     const srcEl = view.querySelector('#strategySource');
     if (srcEl) {
         if (protocol.source === 'matrix') {
-            srcEl.textContent = isEn ? 'Par curado (guías clínicas)' : 'Par curado (guías clínicas)';
-            if (isEn) srcEl.textContent = 'Curated pair (clinical guidelines)';
+            srcEl.textContent = isEn ? 'Curated pair (clinical guidelines)' : 'Par curado (guías clínicas)';
             srcEl.className = 'clinical-chip clinical-chip--success';
         } else if (protocol.source === 'clinical_restriction') {
             srcEl.textContent = isEn ? 'Clinical restriction' : 'Restricción clínica';
@@ -206,7 +205,7 @@ function renderSwitchChart(entry, fromName, toName) {
     // Chart.js llega por CDN: si no cargó (offline/bloqueado), degradar sin romper
     if (typeof Chart === "undefined") {
         const box = canvas.parentElement;
-        if (box) box.innerHTML = `<p class="text-sm text-muted" style="padding:var(--space-4)">Gráfico no disponible sin conexión. Consulte las notas clínicas del plan.</p>`;
+        if (box) box.innerHTML = `<p class="text-sm text-muted" style="padding:var(--space-4)">${i18n.getLocale() === 'en' ? 'Chart unavailable offline. See the clinical notes of the plan.' : 'Gráfico no disponible sin conexión. Consulte las notas clínicas del plan.'}</p>`;
         return;
     }
 

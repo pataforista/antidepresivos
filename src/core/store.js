@@ -261,9 +261,13 @@ function pickPaths(state, paths) {
 
 function mergePersisted(state, persisted, persistPaths) {
   // solo rehidrata las llaves permitidas
+  // Fusión de un nivel: un ajuste nuevo (p. ej. ui.fontSize) conserva su valor
+  // por defecto aunque el estado guardado provenga de una versión anterior.
   const out = { ...state };
   for (const p of persistPaths) {
-    if (persisted?.[p] !== undefined) out[p] = persisted[p];
+    const saved = persisted?.[p];
+    if (saved === undefined) continue;
+    out[p] = isPlainObject(out[p]) && isPlainObject(saved) ? { ...out[p], ...saved } : saved;
   }
   return out;
 }
@@ -328,7 +332,8 @@ export const store = createStore(
     },
     ui: {
       theme: "light",
-      locale: "es",
+      // null = sin preferencia guardada: app.js lo resuelve con navigator.language
+      locale: null,
       disclaimerAccepted: false,
       toasts: [],
       fontSize: "normal",

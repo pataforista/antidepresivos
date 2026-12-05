@@ -26,10 +26,10 @@ export default defineConfig({
       manifest: false,
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        // offline.html ya entra por globPatterns (con revisión por hash).
+        // Añadirla de nuevo con revision:null provocaba un conflicto de
+        // entradas en workbox-precaching y el SW fallaba al evaluarse.
         globIgnores: ['**/sw.js'],
-        additionalManifestEntries: [
-          { url: '/offline.html', revision: null }
-        ],
         maximumFileSizeToCacheInBytes: 2 * 1024 * 1024
       },
       devOptions: {

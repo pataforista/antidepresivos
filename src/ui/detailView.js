@@ -4,6 +4,7 @@ import { escapeHtml } from "../core/utils.js";
 import { i18n } from "../core/i18n.js";
 import { riskVariant, sedationLabel, sedationVariant } from "../core/drugNormalization.js";
 import { ensurePdfFooter } from "./pdfFooter.js";
+import { findCuratedPair } from "../lib/switchingLogic.js";
 
 export function renderDetail(view, id) {
    const state = store.getState();
@@ -20,7 +21,7 @@ export function renderDetail(view, id) {
       return;
    }
 
-   const hasBBW = (item.black_box_warning || "").toLowerCase() === "sí" || item.black_box_warning === true;
+   const hasBBW = isYes(item.black_box_warning);
    const clinicalSummary = buildClinicalSummary(item);
 
    const contentHTML = `
@@ -41,10 +42,10 @@ export function renderDetail(view, id) {
             </div>
           </div>
           <div style="display:flex; gap:var(--space-2); align-self:flex-start; flex-shrink:0;">
-            <button id="btnMonoPDF" class="btn btn--outline btn--circle" title="${i18n.t("aria_download_pdf")}" aria-label="${i18n.t("aria_download_pdf")}" style="width: 44px; height: 44px;">
+            <button type="button" id="btnMonoPDF" class="btn btn--outline btn--circle" title="${i18n.t("aria_download_pdf")}" aria-label="${i18n.t("aria_download_pdf")}" style="width: 44px; height: 44px;">
               ↓
             </button>
-            <button id="btnMonoCompare" class="m3-fab">
+            <button type="button" id="btnMonoCompare" class="m3-fab">
               ⚖ ${i18n.t("btn_compare")}
             </button>
           </div>
@@ -56,11 +57,11 @@ export function renderDetail(view, id) {
 
       <!-- Tabs Navigation -->
       <nav class="tabs-nav" style="margin-top:var(--space-6);">
-        <button class="tab-btn tab-btn--active" data-tab="resumen">${i18n.t("tab_summary")}</button>
-        <button class="tab-btn" data-tab="dosis">${i18n.t("tab_dose")}</button>
-        <button class="tab-btn" data-tab="seguridad">${i18n.t("tab_safety")}</button>
-        <button class="tab-btn" data-tab="farmaco">${i18n.t("tab_pharmacology")}</button>
-        <button class="tab-btn" data-tab="switching">${i18n.t("tab_switching")}</button>
+        <button type="button" class="tab-btn tab-btn--active" data-tab="resumen">${i18n.t("tab_summary")}</button>
+        <button type="button" class="tab-btn" data-tab="dosis">${i18n.t("tab_dose")}</button>
+        <button type="button" class="tab-btn" data-tab="seguridad">${i18n.t("tab_safety")}</button>
+        <button type="button" class="tab-btn" data-tab="farmaco">${i18n.t("tab_pharmacology")}</button>
+        <button type="button" class="tab-btn" data-tab="switching">${i18n.t("tab_switching")}</button>
       </nav>
 
       <!-- Tab Content Container -->
@@ -74,7 +75,7 @@ export function renderDetail(view, id) {
    view.innerHTML = contentHTML;
 
    // --- Logic ---
-   initTabGestures(view, item);
+   initTabGestures(view);
 
    // 1. Tab Switching
    view.querySelectorAll(".tab-btn").forEach(btn => {
@@ -124,7 +125,7 @@ export function renderDetail(view, id) {
          ensurePdfFooter(element);
          const opt = {
             margin: 10,
-            filename: `Monografia_${item.nombre_generico}.pdf`,
+            filename: `Monografia_${String(item.nombre_generico).replace(/[^\p{L}\p{N}_-]+/gu, "_")}.pdf`,
             image: { type: 'jpeg', quality: 0.98 },
             html2canvas: { scale: 2, useCORS: true },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
@@ -132,6 +133,26 @@ export function renderDetail(view, id) {
          html2pdf().set(opt).from(element).save();
       });
    }
+}
+
+// Los flags llegan como booleanos (JSON) o como texto ("Sí"/"Yes") según la fuente.
+function isYes(v) {
+   if (v === true) return true;
+   if (typeof v !== "string") return false;
+   return /^(s[ií]|yes|true)$/i.test(v.trim());
+}
+
+function isNo(v) {
+   if (v === false) return true;
+   if (typeof v !== "string") return false;
+   return /^(no|false)$/i.test(v.trim());
+}
+
+// Convierte "a; b; c" en [{ nombre }] cuando la relación normalizada viene vacía.
+function withFlatFallback(relList, flat) {
+   if (relList.length) return relList;
+   if (typeof flat !== "string" || !flat.trim()) return [];
+   return flat.split(";").map(x => x.trim()).filter(Boolean).map(nombre => ({ nombre }));
 }
 
 // --- Clinical Summary Strip builder ---
@@ -166,9 +187,12 @@ function buildClinicalSummary(item) {
 // --- Renderers de Tabs ---
 
 function renderTabResumen(item) {
-   const fdaInds = (item.rel_indicaciones || []).filter(ind => ind.fuente === "FDA");
-   const emaInds = (item.rel_indicaciones || []).filter(ind => ind.fuente === "EMA");
-   const offInds = (item.rel_indicaciones || []).filter(ind => ind.fuente === "Off-label");
+   // El dataset EN no trae tablas puente: se usa el campo plano como respaldo.
+   const rels = (item.rel_indicaciones || []).filter(ind => ind && ind.nombre);
+   const fromRel = (fuente) => rels.filter(ind => ind.fuente === fuente);
+   const fdaInds = withFlatFallback(fromRel("FDA"), item.indicaciones_aprobadas_fda);
+   const emaInds = withFlatFallback(fromRel("EMA"), item.indicaciones_aprobadas_ema);
+   const offInds = withFlatFallback(fromRel("Off-label"), item.indicaciones_off_label);
 
    return `
     <div class="animate-fade-in" style="display:grid; gap:var(--space-4);">
@@ -256,9 +280,9 @@ function renderTabResumen(item) {
           ${i18n.t("monograph_footer_note")}
         </p>
         <div style="display:flex; justify-content:center; gap:var(--space-4);">
-           ${item.fecha_aprobacion_fda ? `<a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=BasicSearch.process" target="_blank" class="text-xs link" style="font-weight:700">FDA Label Reference</a>` : ""}
-           <a href="https://www.ema.europa.eu/en/medicines" target="_blank" class="text-xs link" style="font-weight:700">EMA SMPC</a>
-           <a href="https://academic.oup.com/book/43977" target="_blank" class="text-xs link" style="font-weight:700">Maudsley P.G.</a>
+           ${item.fecha_aprobacion_fda ? `<a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=BasicSearch.process" target="_blank" rel="noopener noreferrer" class="text-xs link" style="font-weight:700">FDA Label Reference</a>` : ""}
+           <a href="https://www.ema.europa.eu/en/medicines" target="_blank" rel="noopener noreferrer" class="text-xs link" style="font-weight:700">EMA SMPC</a>
+           <a href="https://academic.oup.com/book/43977" target="_blank" rel="noopener noreferrer" class="text-xs link" style="font-weight:700">Maudsley P.G.</a>
         </div>
       </footer>
 
@@ -300,7 +324,7 @@ function renderTabDosis(item) {
           <div style="display:grid; gap:var(--space-3);">
             ${rowDetail(i18n.t("renal_impairment"), item.ajuste_insuficiencia_renal)}
             ${rowDetail(i18n.t("hepatic_impairment"), item.ajuste_insuficiencia_hepatica)}
-            ${rowDetail(i18n.t("pediatric_use"), item.aprobado_uso_pediatrico === "Sí" || item.aprobado_uso_pediatrico === true ? "✓" : `✗ (${escapeHtml(item.aprobado_uso_pediatrico || "N/D")})`)}
+            ${rowDetail(i18n.t("pediatric_use"), isYes(item.aprobado_uso_pediatrico) ? "✓" : isNo(item.aprobado_uso_pediatrico) ? "✗" : `✗ (${item.aprobado_uso_pediatrico || "N/D"})`)}
           </div>
         </div>
       </details>
@@ -315,7 +339,7 @@ function renderTabDosis(item) {
             <div class="field-box__label">${i18n.t("fluoxetine_parity")}</div>
             <div class="field-box__value">${escapeHtml(item.equiv_fluoxetina || "N/D")}</div>
           </div>
-          <p class="text-xs text-muted" style="flex:1; line-height:1.5;">Basado en dosis mínima efectiva estándar (Maudsley Guidelines). Útil para estimar dosis inicial al rotar.</p>
+          <p class="text-xs text-muted" style="flex:1; line-height:1.5;">${isEn() ? "Based on the standard minimum effective dose (Maudsley Guidelines). Useful to estimate the starting dose when switching." : "Basado en dosis mínima efectiva estándar (Maudsley Guidelines). Útil para estimar dosis inicial al rotar."}</p>
         </div>
       </details>
 
@@ -324,9 +348,11 @@ function renderTabDosis(item) {
 }
 
 function renderTabSeguridad(item) {
-   const hasBBW = (item.black_box_warning || "").toLowerCase() === "sí" || item.black_box_warning === true;
-   const eas = item.rel_efectos_adversos || [];
-   const interacciones = item.rel_interacciones || [];
+   const hasBBW = isYes(item.black_box_warning);
+   const eas = (item.rel_efectos_adversos || []).filter(ea => ea && ea.nombre);
+   const byFreq = (freq, flat) => withFlatFallback(eas.filter(ea => ea.frecuencia === freq), flat)
+      .map(ea => escapeHtml(ea.nombre)).join("; ") || "N/D";
+   const interacciones = withFlatFallback((item.rel_interacciones || []).filter(i => i && i.nombre), item.interacciones_contraindicadas);
 
    return `
      <div class="animate-fade-in" style="display:grid; gap:var(--space-4);">
@@ -336,7 +362,7 @@ function renderTabSeguridad(item) {
            <div style="font-size:1.4rem">⚠</div>
            <div>
              <strong style="display:block; margin-bottom:var(--space-1)">Black Box Warning (FDA)</strong>
-             <span class="text-body">Este fármaco tiene advertencias de seguridad importantes que requieren vigilancia clínica estrecha.</span>
+             <span class="text-body">${isEn() ? "This drug carries major safety warnings that require close clinical monitoring." : "Este fármaco tiene advertencias de seguridad importantes que requieren vigilancia clínica estrecha."}</span>
            </div>
         </div>
         ` : ""}
@@ -368,19 +394,25 @@ function renderTabSeguridad(item) {
             <div>
               <div class="clinical-chip clinical-chip--danger" style="display:inline-flex; margin-bottom:var(--space-3);">${i18n.t("very_frequent")}</div>
               <p class="text-sm" style="line-height:1.6; color:var(--color-text-muted);">
-                ${eas.filter(ea => ea.frecuencia === "muy frecuente").map(ea => escapeHtml(ea.nombre)).join("; ") || "N/D"}
+                ${byFreq("muy frecuente", item.efectos_muy_frecuentes)}
               </p>
             </div>
             <div>
               <div class="clinical-chip clinical-chip--warning" style="display:inline-flex; margin-bottom:var(--space-3);">${i18n.t("frequent")}</div>
               <p class="text-sm" style="line-height:1.6; color:var(--color-text-muted);">
-                ${eas.filter(ea => ea.frecuencia === "frecuente").map(ea => escapeHtml(ea.nombre)).join("; ") || "N/D"}
+                ${byFreq("frecuente", item.efectos_frecuentes)}
               </p>
             </div>
             <div>
-              <div class="clinical-chip clinical-chip--neutral" style="display:inline-flex; margin-bottom:var(--space-3);">${i18n.t("serious_rare")}</div>
+              <div class="clinical-chip clinical-chip--neutral" style="display:inline-flex; margin-bottom:var(--space-3);">${i18n.t("infrequent")}</div>
               <p class="text-sm" style="line-height:1.6; color:var(--color-text-muted);">
-                ${eas.filter(ea => ea.frecuencia === "raro grave").map(ea => escapeHtml(ea.nombre)).join("; ") || "N/D"}
+                ${byFreq("poco frecuente", item.efectos_poco_frecuentes)}
+              </p>
+            </div>
+            <div>
+              <div class="clinical-chip clinical-chip--danger" style="display:inline-flex; margin-bottom:var(--space-3);">${i18n.t("serious_rare")}</div>
+              <p class="text-sm" style="line-height:1.6; color:var(--color-text-muted);">
+                ${byFreq("raro grave", item.efectos_raros_graves)}
               </p>
             </div>
           </div>
@@ -394,7 +426,7 @@ function renderTabSeguridad(item) {
           </summary>
           <div class="detail-section__body">
             <p class="text-body" style="color:var(--color-danger); font-weight:600; line-height:1.6;">
-              ${interacciones.map(i => escapeHtml(i.nombre)).join("; ")}
+              ${interacciones.filter(Boolean).map(i => escapeHtml(i.nombre)).join("; ")}
             </p>
           </div>
         </details>
@@ -442,8 +474,8 @@ function renderTabFarmaco(item) {
          <div class="detail-section__body">
            <div style="display:grid; gap:var(--space-3)">
              ${rowDetail(i18n.t("substrate_of"), enzimas.filter(e => e.rol === "sustrato").map(e => e.nombre).join(", ") || item.sustrato_enzimatico_principal || "N/D")}
-             ${rowDetail(i18n.t("inhibits"), enzimas.filter(e => e.rol === "inhibidor").map(e => e.nombre).join(", ") || item.inhibidor_enzimatico_principal || "-")}
-             ${rowDetail(i18n.t("induces"), enzimas.filter(e => e.rol === "inductor").map(e => e.nombre).join(", ") || item.inductor_enzimatico_principal || "-")}
+             ${rowDetail(i18n.t("inhibits"), enzimas.filter(e => e.rol === "inhibidor").map(e => e.nombre).join(", ") || item.inhibicion_enzimatica_relevante || "-")}
+             ${rowDetail(i18n.t("induces"), enzimas.filter(e => e.rol === "inductor").map(e => e.nombre).join(", ") || item.induccion_enzimatica || "-")}
              ${rowDetail(i18n.t("active_metabolite"), item.metabolito_activo_nombre || "N/D")}
            </div>
          </div>
@@ -455,10 +487,7 @@ function renderTabFarmaco(item) {
 
 function renderTabSwitching(item) {
    const vidaMedia = item.vida_media_parental || "N/D";
-   const switchingMatrix = store.getState().data?.switchingMatrix || [];
-   const availableTargets = switchingMatrix
-      .filter(m => m.from === item.nombre_generico.toLowerCase())
-      .map(m => m.to);
+   const availableTargets = curatedTargetsFor(item);
 
    return `
     <div class="animate-fade-in" style="display:grid; gap:var(--space-6);">
@@ -472,7 +501,7 @@ function renderTabSwitching(item) {
                <span class="text-sm" style="font-weight:700">${i18n.t("change_to")}:</span>
                <select id="selSwitchTarget" class="btn btn--outline btn--sm" style="min-width:150px">
                   <option value="">${i18n.t("select_target")}</option>
-                  ${availableTargets.map(t => `<option value="${t}">${t.toUpperCase()}</option>`).join("")}
+                  ${availableTargets.map(t => `<option value="${escapeHtml(t.id_farmaco)}">${escapeHtml(t.nombre_generico)}</option>`).join("")}
                </select>
             </div>
 
@@ -480,7 +509,9 @@ function renderTabSwitching(item) {
                <div class="alert alert--info">
                   <div style="font-size:1.2rem">•</div>
                   <div class="text-sm">
-                    Seleccione un fármaco destino para ver el protocolo de titulación sugerido.
+                    ${availableTargets.length
+                      ? (isEn() ? "Select a target drug to see the suggested titration protocol." : "Seleccione un fármaco destino para ver el protocolo de titulación sugerido.")
+                      : (isEn() ? "There are no curated switching pairs from this drug. Use the Switching calculator for a guideline-based plan." : "No hay pares de switching curados desde este fármaco. Use el calculador de Switching para un plan basado en guías.")}
                   </div>
                </div>
             </div>
@@ -509,40 +540,60 @@ function initTitrationChart(item) {
    if (!sel) return;
 
    sel.addEventListener("change", (e) => {
-      const target = e.target.value;
+      const targetId = e.target.value;
       const container = document.getElementById("chartContainer");
       const details = document.getElementById("switchingDetails");
 
+      const target = curatedTargetsFor(item).find(t => String(t.id_farmaco) === String(targetId));
       if (!target) {
          if (container) container.style.display = "none";
          return;
       }
 
       const matrix = store.getState().data?.switchingMatrix || [];
-      const entry = matrix.find(m => m.from === item.nombre_generico.toLowerCase() && m.to === target.toLowerCase());
+      const entry = findCuratedPair(item, target, matrix);
+      if (!entry) return;
 
-      if (entry) {
-         if (container) container.style.display = "block";
-         renderTitrationChart(entry, item.nombre_generico, target);
+      const en = isEn();
+      // Notas traducidas (`*_en`) con respaldo al texto original en español.
+      const pick = (key) => (en && Array.isArray(entry[`${key}_en`]) ? entry[`${key}_en`] : entry[key]);
+      const notes = Array.isArray(pick("notes")) ? pick("notes") : [];
+      const contra = Array.isArray(pick("contraindications")) ? pick("contraindications") : [];
+      const taper = Number(entry.taper_days) || 0;
+      const washout = Number(entry.washout_days) || 0;
 
-         if (details) {
-            details.innerHTML = `
-               <div class="card" style="border-left:4px solid var(--color-primary); background:hsla(var(--color-primary-h), var(--color-primary-s), var(--color-primary-l), 0.05)">
-                  <h5 class="h5" style="margin-bottom:var(--space-2)">Protocolo: ${entry.strategy.replace("_", " ").toUpperCase()}</h5>
-                  <ul class="list-disc" style="padding-left:var(--space-5); margin-bottom:var(--space-3)">
-                     <li><b>Periodo de cambio:</b> ${entry.taper_days} días</li>
-                     ${entry.washout_days > 0 ? `<li><b>Washout:</b> ${entry.washout_days} días requeridos</li>` : ""}
-                     ${entry.notes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
-                  </ul>
-                  ${entry.contraindications.length ? `<p class="text-xs color-danger"><b>Contraindicaciones:</b> ${entry.contraindications.join(", ")}</p>` : ""}
-               </div>
-            `;
-         }
+      if (container) container.style.display = "block";
+      renderTitrationChart(entry, item.nombre_generico, target.nombre_generico);
+
+      if (details) {
+         details.innerHTML = `
+            <div class="card" style="border-left:4px solid var(--color-primary); background:hsla(var(--color-primary-h), var(--color-primary-s), var(--color-primary-l), 0.05)">
+               <h5 class="h5" style="margin-bottom:var(--space-2)">${en ? "Protocol" : "Protocolo"}: ${escapeHtml(String(entry.strategy || "").replace(/_/g, " ").toUpperCase())}</h5>
+               <ul class="list-disc" style="padding-left:var(--space-5); margin-bottom:var(--space-3)">
+                  <li><b>${en ? "Switch period" : "Periodo de cambio"}:</b> ${taper} ${en ? "days" : "días"}</li>
+                  ${washout > 0 ? `<li><b>Washout:</b> ${washout} ${en ? "days required" : "días requeridos"}</li>` : ""}
+                  ${notes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
+               </ul>
+               ${contra.length ? `<p class="text-xs color-danger"><b>${en ? "Contraindications" : "Contraindicaciones"}:</b> ${escapeHtml(contra.join(", "))}</p>` : ""}
+            </div>
+         `;
       }
    });
 }
 
 let titrationChartInstance = null;
+
+function isEn() {
+   return i18n.getLocale() === "en";
+}
+
+/** Fármacos destino con par curado en la matriz desde `item` (independiente del idioma). */
+function curatedTargetsFor(item) {
+   const state = store.getState();
+   const matrix = state.data?.switchingMatrix || [];
+   const all = state.data?.dataset?.farmacos || [];
+   return all.filter(d => String(d.id_farmaco) !== String(item.id_farmaco) && findCuratedPair(item, d, matrix));
+}
 
 function renderTitrationChart(entry, fromName, toName) {
    const ctx = document.getElementById('titrationChart');
@@ -551,7 +602,7 @@ function renderTitrationChart(entry, fromName, toName) {
    // Chart.js llega por CDN: si no cargó (offline/bloqueado), degradar sin romper
    if (typeof Chart === "undefined") {
       const box = ctx.parentElement;
-      if (box) box.innerHTML = `<p class="text-sm text-muted" style="padding:var(--space-4)">Gráfico no disponible sin conexión. El protocolo se describe arriba.</p>`;
+      if (box) box.innerHTML = `<p class="text-sm text-muted" style="padding:var(--space-4)">${isEn() ? "Chart unavailable offline. The protocol is described above." : "Gráfico no disponible sin conexión. El protocolo se describe arriba."}</p>`;
       return;
    }
 
@@ -563,7 +614,7 @@ function renderTitrationChart(entry, fromName, toName) {
    const washoutDays = entry.washout_days || 0;
    const totalDays = taperDays + washoutDays + 7; // Mostrar 7 días adicionales de dosis plena
 
-   const labels = Array.from({ length: totalDays + 1 }, (_, i) => `Día ${i}`);
+   const labels = Array.from({ length: totalDays + 1 }, (_, i) => `${isEn() ? "Day" : "Día"} ${i}`);
 
    // Datos fármaco origen (descenso)
    const fromData = [];
@@ -620,13 +671,13 @@ function renderTitrationChart(entry, fromName, toName) {
                max: 110,
                title: {
                   display: true,
-                  text: 'Dosis relativa (%)'
+                  text: isEn() ? 'Relative dose (%)' : 'Dosis relativa (%)'
                }
             },
             x: {
                title: {
                   display: true,
-                  text: 'Tiempo'
+                  text: isEn() ? 'Time' : 'Tiempo'
                }
             }
          },
@@ -635,8 +686,8 @@ function renderTitrationChart(entry, fromName, toName) {
                position: 'top',
                labels: {
                   font: {
-                     family: 'Montserrat',
-                     weight: 'bold'
+                     family: 'Poppins',
+                     weight: '600'
                   }
                }
             }
@@ -691,13 +742,21 @@ function rowRisk(label, val, forceHigh = false) {
 // (No change to infoBox/rowDetail/etc as they already used escapeHtml)
 
 // --- Gesture Logic ---
+// #appView persiste entre rutas: crear una región por render acumulaba handlers
+// y un solo swipe saltaba varias pestañas tras visitar varias monografías.
+// Se enlaza una sola vez por elemento; el handler lee el DOM vigente.
+const gestureBoundViews = new WeakSet();
+
 function initTabGestures(view) {
-   if (!window.ZingTouch) return;
+   if (!window.ZingTouch || gestureBoundViews.has(view)) return;
+   gestureBoundViews.add(view);
 
    const zr = new ZingTouch.Region(view);
    const tabs = ["resumen", "dosis", "seguridad", "farmaco", "switching"];
 
    zr.bind(view, 'swipe', (e) => {
+      // El gesto solo aplica mientras la monografía está montada.
+      if (!view.querySelector(".tab-btn")) return;
       const angle = e.detail.data[0].currentDirection;
       // Swipe direction logic: 
       // 180 is Left, 0/360 is Right

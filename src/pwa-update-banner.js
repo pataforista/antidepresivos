@@ -26,9 +26,12 @@ function createBanner() {
   banner.setAttribute('role', 'status')
   banner.setAttribute('aria-live', 'polite')
 
+  // <html lang> se sincroniza con el idioma de la app (app.js).
+  const en = (document.documentElement.lang || '').toLowerCase().startsWith('en')
+
   banner.innerHTML = `
     <span class="pwa-update-banner__message">
-      Nueva versión disponible
+      ${en ? 'New version available' : 'Nueva versión disponible'}
     </span>
     <div class="pwa-update-banner__actions">
       <button
@@ -36,14 +39,14 @@ function createBanner() {
         class="pwa-update-banner__btn pwa-update-banner__btn--ghost"
         data-action="dismiss"
       >
-        Más tarde
+        ${en ? 'Later' : 'Más tarde'}
       </button>
       <button
         type="button"
         class="pwa-update-banner__btn pwa-update-banner__btn--primary"
         data-action="update"
       >
-        Actualizar
+        ${en ? 'Update' : 'Actualizar'}
       </button>
     </div>
   `
@@ -123,8 +126,11 @@ export function registerUpdateHandler(registration) {
  */
 export function listenForControllerChange() {
   let refreshing = false
+  // En la primera instalación el SW toma control (clientsClaim) y también dispara
+  // controllerchange: ahí no hay versión previa y no debe recargarse la página.
+  const hadController = !!navigator.serviceWorker.controller
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return
+    if (!hadController || refreshing) return
     refreshing = true
     window.location.reload()
   })

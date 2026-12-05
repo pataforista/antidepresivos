@@ -18,10 +18,10 @@
 
     document.documentElement.setAttribute('data-theme', theme);
     var themeColor = theme === 'dark' ? '#191A2B' : '#FBF1EC';
-    var metaTheme = document.getElementById('meta-theme-color');
-    if (metaTheme) metaTheme.setAttribute('content', themeColor);
-    var metaThemeLight = document.getElementById('meta-theme-color-light');
-    if (metaThemeLight && theme === 'dark') metaThemeLight.setAttribute('content', themeColor);
+    ['meta-theme-color', 'meta-theme-color-light', 'meta-theme-color-dark'].forEach(function (id) {
+      var meta = document.getElementById(id);
+      if (meta) meta.setAttribute('content', themeColor);
+    });
 
     var fontSizeMap = { normal: '1rem', large: '1.125rem', xl: '1.25rem' };
     var fontSize = ui.fontSize || 'normal';

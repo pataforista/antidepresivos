@@ -1,3 +1,6 @@
+import { i18n } from "../core/i18n.js";
+import { disclaimerBodyHtml } from "./gatekeeperDisclaimer.js";
+
 
 
 export function mountInfoModal() {
@@ -55,12 +58,15 @@ export function mountInfoModal() {
     document.body.appendChild(modal);
   }
 
+  const en = i18n.getLocale() === "en";
+  const t = (es, enText) => (en ? enText : es);
+
   // Render Content
   modal.innerHTML = `
     <div class="modal-content">
       <div style="padding:var(--space-5) var(--space-6); border-bottom:1px solid var(--color-border); display:flex; justify-content:space-between; align-items:center;">
-        <h2 class="h3" style="margin:0">Créditos</h2>
-        <button id="btnCloseModal" type="button" class="btn btn--ghost btn--circle" style="font-size:1.2rem;">✕</button>
+        <h2 class="h3" style="margin:0">${t("Créditos", "Credits")}</h2>
+        <button id="btnCloseModal" type="button" class="btn btn--ghost btn--circle" aria-label="${t("Cerrar", "Close")}" style="font-size:1.2rem;">✕</button>
       </div>
 
       <div style="padding:var(--space-6);">
@@ -68,13 +74,13 @@ export function mountInfoModal() {
         <!-- Branding -->
         <div style="margin-bottom:24px; text-align:center;">
           <div style="font-size:0.75rem; letter-spacing:normal; color:var(--color-primary); font-weight:600; margin-bottom:8px;">
-            Guía Clínica
+            ${t("Guía Clínica", "Clinical Guide")}
           </div>
           <div style="font-size:1.75rem; font-weight:600; color:var(--color-text-main); font-family:var(--font-headers);">
-            Antidepresivos
+            ${t("Antidepresivos", "Antidepressants")}
           </div>
           <div class="text-muted text-sm" style="margin-top:4px; font-weight:600">
-            Edición Profesional • Soporte Clínico
+            ${t("Edición Profesional • Soporte Clínico", "Professional Edition • Clinical Support")}
           </div>
         </div>
 
@@ -83,42 +89,42 @@ export function mountInfoModal() {
         <!-- Créditos principales -->
         <div style="background:linear-gradient(135deg, var(--color-primary-container) 0%, hsla(var(--color-primary-h), var(--color-primary-s), var(--color-primary-l), 0.06) 100%); padding:20px; border-radius:var(--radius-lg); margin-bottom:24px; border-left:4px solid var(--color-primary);">
           <div style="font-size:0.65rem; letter-spacing:normal; color:var(--color-primary); font-weight:600; margin-bottom:12px;">
-            ✓ Desarrollado por
+            ✓ ${t("Desarrollado por", "Developed by")}
           </div>
           <div style="font-weight:600; font-size:1.5rem; margin-bottom:8px; color:var(--color-text-main);">
             Dr. César Celada
           </div>
           <div style="font-size:0.9rem; color:var(--color-text-muted); margin-bottom:16px; line-height:1.6;">
-            Psiquiatra especializado en psicofarmacología clínica. Edición y compilación de información farmacológica actualizada para profesionales de la salud mental.
+            ${t("Psiquiatra especializado en psicofarmacología clínica. Edición y compilación de información farmacológica actualizada para profesionales de la salud mental.", "Psychiatrist specialized in clinical psychopharmacology. Editing and compilation of up-to-date pharmacological information for mental health professionals.")}
           </div>
           <div style="font-size:0.8rem; color:var(--color-text-muted);">
-            <strong>Contacto:</strong><br>
+            <strong>${t("Contacto", "Contact")}:</strong><br>
             <a href="mailto:drceladapsiquiatria@gmail.com" style="color:var(--color-primary); text-decoration:none; font-weight:600;">drceladapsiquiatria@gmail.com</a>
           </div>
           <div style="font-size:0.8rem; color:var(--color-text-muted); margin-top:8px;">
-            <strong>Comentarios, dudas o errores:</strong> Envía un correo al email anterior con tu consulta.
+            <strong>${t("Comentarios, dudas o errores", "Comments, questions or errors")}:</strong> ${t("Envía un correo al email anterior con tu consulta.", "Send your query to the email address above.")}
           </div>
         </div>
 
         <!-- Acerca de los datos -->
         <details class="detail-section" style="margin-bottom:24px; border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden;">
           <summary style="padding:12px 16px; background:var(--color-surface-raised); font-weight:700; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
-            <span>≡ Acerca de los datos y fuentes</span>
+            <span>≡ ${t("Acerca de los datos y fuentes", "About the data and sources")}</span>
             <span style="font-size:0.8rem; opacity:0.5;">▼</span>
           </summary>
           <div style="padding:16px; font-size:0.85rem; line-height:1.6; color:var(--color-text-muted);">
-            <p style="margin-bottom:12px;">La información contenida en esta plataforma ha sido compilada y verificada a partir de las siguientes fuentes de referencia internacionales:</p>
+            <p style="margin-bottom:12px;">${t("La información contenida en esta plataforma ha sido compilada y verificada a partir de las siguientes fuentes de referencia internacionales:", "The information on this platform has been compiled and verified from the following international reference sources:")}</p>
             <ul style="padding-left:20px; margin-bottom:12px; display:grid; gap:8px;">
               <li><b>The Maudsley Prescribing Guidelines in Psychiatry</b> (14th Edition).</li>
               <li><b>Stahl's Essential Psychopharmacology</b> (Prescriber's Guide).</li>
               <li><b>CANMAT</b> (Canadian Network for Mood and Anxiety Treatments) Guidelines.</li>
-              <li>Fichas técnicas oficiales de la <b>AEMPS</b> (España), <b>FDA</b> (EE.UU.) y <b>EMA</b> (Europa).</li>
+              <li>${t("Fichas técnicas oficiales de la", "Official product labels from")} <b>AEMPS</b> (${t("España", "Spain")}), <b>FDA</b> (${t("EE.UU.", "USA")}) ${t("y", "and")} <b>EMA</b> (${t("Europa", "Europe")}).</li>
               <li><b>WFSBP</b> (World Federation of Societies of Biological Psychiatry) Guidelines.</li>
             </ul>
-            <p style="font-style:italic; font-size:0.8rem;">Base de datos actualizada con las últimas guías clínicas internacionales.</p>
+            <p style="font-style:italic; font-size:0.8rem;">${t("Base de datos actualizada con las últimas guías clínicas internacionales.", "Database updated with the latest international clinical guidelines.")}</p>
             <div style="margin-top:14px;">
               <a href="/glosario" id="btnModalToGlossary" class="btn btn--outline text-xs" style="width:100%; text-align:center; font-weight:700; display:block;">
-                📖 Consultar Glosario Clínico y Criterios Metodológicos →
+                📖 ${t("Consultar Glosario Clínico y Criterios Metodológicos", "Open Clinical Glossary and Methodological Criteria")} →
               </a>
             </div>
           </div>
@@ -126,25 +132,23 @@ export function mountInfoModal() {
 
         <!-- Aviso y limitaciones de uso -->
         <div class="alert alert--warning" style="font-size:0.85rem; border-radius:var(--radius-md); line-height:1.5; margin-bottom: 24px; text-align: left;">
-          <strong>⚠ Aviso y limitaciones de uso</strong><br><br>
-          Esta aplicación está dirigida exclusivamente a profesionales de salud mental como apoyo clínico. No sustituye el juicio clínico, la valoración presencial, las guías oficiales ni la ficha técnica vigente de cada medicamento.<br><br>
-          Las dosis, equivalencias (CPZ), estrategias de switching y contenido farmacológico son aproximaciones educativas para consulta rápida. Deben verificarse y personalizarse en cada paciente según comorbilidades, interacciones, edad, estado clínico y normativas locales.<br><br>
-          Esta herramienta no está diseñada para automedicación ni para decisiones terapéuticas sin supervisión profesional.
+          <strong>⚠ ${t("Aviso y limitaciones de uso", "Notice and limitations of use")}</strong><br><br>
+          ${disclaimerBodyHtml()}
         </div>
 
         <!-- Apoyo / Buy Me a Coffee -->
         <div style="background:var(--color-surface-raised); padding:20px; border-radius:var(--radius-lg); text-align:center; border:2px dashed var(--color-border);">
           <div style="font-size:0.65rem; letter-spacing:normal; color:var(--color-text-dim); font-weight:600; margin-bottom:12px;">
-            ☕ Apoya el proyecto
+            ☕ ${t("Apoya el proyecto", "Support the project")}
           </div>
           <p style="font-size:0.9rem; color:var(--color-text-muted); line-height:1.6; margin:0 0 16px;">
-            Este es un proyecto <strong>sin fines de lucro</strong> que se mantiene de forma independiente. Si esta herramienta es útil en tu práctica clínica, considera hacer una pequeña donación para apoyar su desarrollo y mejoras continuas.
+            ${t("Este es un proyecto <strong>sin fines de lucro</strong> que se mantiene de forma independiente. Si esta herramienta es útil en tu práctica clínica, considera hacer una pequeña donación para apoyar su desarrollo y mejoras continuas.", "This is an independently maintained <strong>non-profit</strong> project. If this tool is useful in your clinical practice, please consider a small donation to support its development and ongoing improvements.")}
           </p>
           <a href="https://buymeacoffee.com/herramente"
              target="_blank"
              rel="noopener noreferrer"
              class="bmac-modal-link">
-            ☕ Invitar un café
+            ☕ ${t("Invitar un café", "Buy me a coffee")}
           </a>
         </div>
 
@@ -153,14 +157,24 @@ export function mountInfoModal() {
   `;
 
   const closeBtn = modal.querySelector("#btnCloseModal");
-  const close = () => modal.classList.remove("active");
+  const previousFocus = document.activeElement;
+  const onKeydown = (e) => { if (e.key === "Escape") close(); };
+  const close = () => {
+    modal.classList.remove("active");
+    document.removeEventListener("keydown", onKeydown);
+    if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+  };
 
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
   closeBtn.addEventListener("click", close);
   modal.addEventListener("click", (e) => {
     if (e.target === modal) close();
   });
+  document.addEventListener("keydown", onKeydown);
 
   requestAnimationFrame(() => {
     modal.classList.add("active");
+    closeBtn.focus();
   });
 }
