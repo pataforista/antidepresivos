@@ -41,6 +41,7 @@ export function normalizeDatasetItems(items, schemaUI = null) {
     out.perfil_disfuncion_erectil_ord = ord.perfil_disfuncion_sexual_ord; // Fallback común
     out.riesgo_prolongacion_qt_ord = ord.riesgo_prolongacion_qt_ord;
     out.riesgo_sindrome_abstinencia_ord = ord.riesgo_sindrome_abstinencia_ord;
+    out.perfil_activacion_ord = ord.perfil_activacion_ord;
 
     return out;
   });
@@ -93,13 +94,11 @@ function mapLowModHigh(v) {
 
   if (/^[0-2]$/.test(t)) return Number(t);
 
-  if (t.includes("alto")) return 2;
-  if (t.includes("moderado")) return 1;
-  if (t.includes("bajo")) return 0;
-
-  if (t === "bajo") return 0;
-  if (t === "moderado") return 1;
-  if (t === "alto") return 2;
+  // Español y su equivalente del dataset EN ("High", "Moderate/High", "Minimal/Low"...).
+  // Se toma el nivel más alto mencionado, como en "Moderado–Alto".
+  if (/alto|high/.test(t)) return 2;
+  if (/moderad|moderat/.test(t)) return 1;
+  if (/bajo|low|minim/.test(t)) return 0;
   return null;
 }
 
@@ -112,9 +111,9 @@ function mapPesoOrdinal(v) {
 
   let best = -1;
   for (const p of parts) {
-    if (p === "aumento") best = Math.max(best, 2);
-    else if (p === "neutro") best = Math.max(best, 1);
-    else if (p === "perdida" || p === "pérdida" || p === "bajo") best = Math.max(best, 0);
+    if (p === "aumento" || p === "weight gain" || p === "gain") best = Math.max(best, 2);
+    else if (p === "neutro" || p === "neutral") best = Math.max(best, 1);
+    else if (p === "perdida" || p === "bajo" || p === "weight loss" || p === "loss") best = Math.max(best, 0);
   }
   return best >= 0 ? best : null;
 }
@@ -124,10 +123,10 @@ function mapSedationOrdinal(v) {
   if (!t) return null;
 
   if (/^[0-3]$/.test(t)) return Number(t);
-  if (t.includes("nulo")) return 0;
-  if (t.includes("bajo")) return 1;
-  if (t.includes("moderado")) return 2;
-  if (t.includes("alto")) return 3;
+  if (/nulo|none/.test(t)) return 0;
+  if (/bajo|low|mild/.test(t)) return 1;
+  if (/moderad|moderat/.test(t)) return 2;
+  if (/alto|high/.test(t)) return 3;
   return null;
 }
 
@@ -141,20 +140,18 @@ function mapNumericValue(v) {
   return null;
 }
 
+// Los flags llegan como booleanos JSON o como texto "Sí"/"No"/"Yes".
 function parseSiNoDesconocido(v) {
+  if (typeof v === "boolean") return v;
   const t = normalizeToken(v);
   if (!t) return null;
-  if (t === "si" || t === "sí") return true;
-  if (t === "no") return false;
+  if (t === "si" || t === "yes" || t === "true") return true;
+  if (t === "no" || t === "false") return false;
   return null;
 }
 
 function parseSiNo(v) {
-  const t = normalizeToken(v);
-  if (!t) return null;
-  if (t === "si" || t === "sí") return true;
-  if (t === "no") return false;
-  return null;
+  return parseSiNoDesconocido(v);
 }
 
 function normalizeToken(v) {

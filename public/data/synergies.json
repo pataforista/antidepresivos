@@ -2,6 +2,7 @@
   {
     "id": "california_rocket_fuel",
     "name": "California Rocket Fuel 🚀",
+    "name_en": "California Rocket Fuel 🚀",
     "drugs": [
       "Mirtazapina",
       "Venlafaxina"
@@ -12,25 +13,42 @@
     ],
     "type": "synergy",
     "description": "Combinación con evidencia para el tratamiento de la depresión resistente al tratamiento (TRD).",
+    "description_en": "Combination with evidence for the treatment of treatment-resistant depression (TRD).",
     "mechanism": "La Mirtazapina (bloqueador alfa-2) actúa como antagonista presináptico favoreciendo la liberación de noradrenalina y serotonina, mientras que la Venlafaxina (IRSN) inhibe su recaptura. El resultado es un aumento sinérgico de noradrenalina y serotonina en la biofase sináptica.",
+    "mechanism_en": "Mirtazapine (alpha-2 blocker) acts as a presynaptic antagonist that promotes noradrenaline and serotonin release, while Venlafaxine (SNRI) inhibits their reuptake. The result is a synergistic increase of noradrenaline and serotonin in the synaptic biophase.",
     "clinical_benefits": [
       "Eficacia demostrada en depresión resistente (TRD).",
       "La Mirtazapina compensa los efectos secundarios de la Venlafaxina (náusea y disfunción sexual).",
       "Mejora rápida del sueño por el efecto antihistamínico de la Mirtazapina."
+    ],
+    "clinical_benefits_en": [
+      "Demonstrated efficacy in treatment-resistant depression (TRD).",
+      "Mirtazapine offsets Venlafaxine side effects (nausea and sexual dysfunction).",
+      "Rapid sleep improvement due to Mirtazapine's antihistaminergic effect."
     ],
     "warnings": [
       "Riesgo aumentado de aumento de peso (por Mirtazapina).",
       "Posible aumento de la presión arterial (supervisar, dosis altas de Venlafaxina).",
       "Riesgo (raro) de Síndrome Serotoninérgico."
     ],
+    "warnings_en": [
+      "Increased risk of weight gain (due to Mirtazapine).",
+      "Possible blood pressure increase (monitor; high Venlafaxine doses).",
+      "(Rare) risk of Serotonin Syndrome."
+    ],
     "sources": [
       "Stahl, S. M. (2013). Stahl's Essential Psychopharmacology.",
       "Guías Clínicas CANMAT"
+    ],
+    "sources_en": [
+      "Stahl, S. M. (2013). Stahl's Essential Psychopharmacology.",
+      "CANMAT Clinical Guidelines"
     ]
   },
   {
     "id": "welloft_heroic",
     "name": "Welloft / Heroic Combo 🛡️",
+    "name_en": "Welloft / Heroic Combo 🛡️",
     "drugs": [
       "Sertralina",
       "Bupropión"
@@ -41,17 +59,32 @@
     ],
     "type": "synergy",
     "description": "Combinación clásica ('Wellbutrin' + 'Zoloft') para mitigar la disfunción sexual y la apatía de los ISRS.",
+    "description_en": "Classic combination ('Wellbutrin' + 'Zoloft') to mitigate SSRI-induced sexual dysfunction and apathy.",
     "mechanism": "Los ISRS (Sertralina) elevan la serotonina, lo que puede causar embotamiento afectivo y disfunción sexual. El Bupropión (IRND) aumenta la dopamina y noradrenalina, revirtiendo estos efectos 'apáticos' y mejorando la energía.",
+    "mechanism_en": "SSRIs (Sertraline) raise serotonin, which can cause emotional blunting and sexual dysfunction. Bupropion (NDRI) increases dopamine and noradrenaline, reversing these 'apathetic' effects and improving energy.",
     "clinical_benefits": [
       "Excelente para revertir la disfunción sexual inducida por ISRS.",
       "Mejora síntomas residuales de anhedonia (incapacidad de sentir placer).",
       "Puede mitigar el aumento de peso provocado por el ISRS."
     ],
+    "clinical_benefits_en": [
+      "Excellent for reversing SSRI-induced sexual dysfunction.",
+      "Improves residual anhedonia symptoms (inability to feel pleasure).",
+      "May mitigate SSRI-induced weight gain."
+    ],
     "warnings": [
       "Cuidado en pacientes con alta ansiedad o insomnio (Bupropión puede activarlos).",
       "El Bupropión reduce el umbral convulsivo (evitar en epilepsia o TCA)."
     ],
+    "warnings_en": [
+      "Caution in patients with high anxiety or insomnia (Bupropion can activate them).",
+      "Bupropion lowers the seizure threshold (avoid in epilepsy or eating disorders)."
+    ],
     "sources": [
+      "Stahl, S. M. (2013). Stahl's Essential Psychopharmacology.",
+      "APA Practice Guidelines"
+    ],
+    "sources_en": [
       "Stahl, S. M. (2013). Stahl's Essential Psychopharmacology.",
       "APA Practice Guidelines"
     ]
@@ -59,6 +92,7 @@
   {
     "id": "ssri_trazodone",
     "name": "ISRS + Trazodona 🌙",
+    "name_en": "SSRI + Trazodone 🌙",
     "drugs": [
       "Fluoxetina",
       "Trazodona",
@@ -76,24 +110,40 @@
     ],
     "type": "adjunct",
     "description": "Estrategia común para tratar el insomnio secundario asociado al inicio de ISRS o depresión.",
+    "description_en": "Common strategy to treat secondary insomnia associated with SSRI initiation or depression.",
     "mechanism": "Los ISRS aumentan la serotonina pero pueden interrumpir la arquitectura del sueño. La Trazodona a dosis bajas (25-100mg) actúa como antagonista 5HT2A, H1 y Alfa-1, induciendo el sueño de forma potente sin generar tolerancia como las benzodiacepinas.",
+    "mechanism_en": "SSRIs increase serotonin but can disrupt sleep architecture. Low-dose Trazodone (25-100mg) acts as a 5HT2A, H1 and Alpha-1 antagonist, potently inducing sleep without generating tolerance as benzodiazepines do.",
     "clinical_benefits": [
       "Mejora profunda y sostenida del sueño profundo.",
       "Carece del riesgo de dependencia de las benzodiacepinas o drogas Z.",
       "El antagonismo 5HT2A de Trazodona puede sinergizar el efecto antidepresivo."
+    ],
+    "clinical_benefits_en": [
+      "Deep and sustained improvement of deep sleep.",
+      "Lacks the dependence risk of benzodiazepines or Z-drugs.",
+      "Trazodone's 5HT2A antagonism may synergize the antidepressant effect."
     ],
     "warnings": [
       "Riesgo de priapismo (raro, 1 en 10,000) por bloqueo alfa-1.",
       "Hipotensión ortostática al levantarse rápido por la mañana.",
       "Somnolencia residual 'resaca' a dosis altas."
     ],
+    "warnings_en": [
+      "Risk of priapism (rare, 1 in 10,000) due to alpha-1 blockade.",
+      "Orthostatic hypotension when getting up quickly in the morning.",
+      "Residual 'hangover' drowsiness at high doses."
+    ],
     "sources": [
+      "Stahl, S. M. (2013). Stahl's Essential Psychopharmacology."
+    ],
+    "sources_en": [
       "Stahl, S. M. (2013). Stahl's Essential Psychopharmacology."
     ]
   },
   {
     "id": "ssri_maoi_warning",
     "name": "SÍNDROME SEROTONINÉRGICO ☠️",
+    "name_en": "SEROTONIN SYNDROME ☠️",
     "drugs": [],
     "drug_classes": [
       "isrs",
@@ -103,19 +153,30 @@
     ],
     "type": "danger",
     "description": "Combinación CONTRAINDICADA con riesgo de toxicidad serotoninérgica grave o potencialmente fatal.",
+    "description_en": "CONTRAINDICATED combination with risk of severe or potentially fatal serotonin toxicity.",
     "mechanism": "Mezclar un inhibidor de la monoaminooxidasa (IMAO) con un agente que aumente la liberación o inhiba la recaptura de serotonina (ISRS/IRSN/Tricíclicos) provoca una acumulación tóxica de serotonina en el SNC.",
+    "mechanism_en": "Combining a monoamine oxidase inhibitor (MAOI) with an agent that increases serotonin release or inhibits its reuptake (SSRIs/SNRIs/Tricyclics) causes toxic accumulation of serotonin in the CNS.",
     "clinical_benefits": [],
+    "clinical_benefits_en": [],
     "warnings": [
       "SÍNTOMAS CRÍTICOS: Hipertermia, clonus (espontáneo, inducible u ocular), temblor, agitación, diaforesis y rigidez muscular (criterios de Hunter).",
       "⚠️ Períodos de lavado obligatorios: respetar los períodos de lavado antes de combinar o rotar a un fármaco serotoninérgico. Fluoxetina: 35 días (norfluoxetina de vida media larga). Vortioxetina: 21 días. Moclobemida (RIMA): 24 horas al cambiar desde moclobemida; la combinación con vortioxetina está contraindicada. IMAO irreversibles: 14 días desde el IMAO; 14 días hacia el IMAO desde la mayoría de antidepresivos."
     ],
+    "warnings_en": [
+      "CRITICAL SYMPTOMS: Hyperthermia, clonus (spontaneous, inducible or ocular), tremor, agitation, diaphoresis and muscle rigidity (Hunter criteria).",
+      "⚠️ Mandatory washout periods: observe washout periods before combining with or switching to a serotonergic drug. Fluoxetine: 35 days (long half-life norfluoxetine). Vortioxetine: 21 days. Moclobemide (RIMA): 24 hours when switching from moclobemide; the combination with vortioxetine is contraindicated. Irreversible MAOIs: 14 days from the MAOI; 14 days to the MAOI from most antidepressants."
+    ],
     "sources": [
+      "Stahl, S. M. (2013). Stahl's Essential Psychopharmacology."
+    ],
+    "sources_en": [
       "Stahl, S. M. (2013). Stahl's Essential Psychopharmacology."
     ]
   },
   {
     "id": "ssri_snri_lithium",
     "name": "Potenciación con Litio ⚡",
+    "name_en": "Lithium Augmentation ⚡",
     "drugs": [
       "Fluoxetina",
       "Sertralina",
@@ -139,18 +200,35 @@
     ],
     "type": "synergy",
     "description": "Estrategia de potenciación con Nivel de Evidencia 1 (CANMAT 2023, Maudsley) para depresión mayor resistente al tratamiento.",
+    "description_en": "Augmentation strategy with Level 1 evidence (CANMAT 2023, Maudsley) for treatment-resistant major depression.",
     "mechanism": "Aumenta la neurotransmisión serotoninérgica presináptica, modula la señalización intracelular del inositol y la glucógeno sintasa quinasa-3 (GSK-3beta), facilitando la plasticidad neuronal y revertiendo la resistencia a antidepresivos.",
+    "mechanism_en": "Increases presynaptic serotonergic neurotransmission, modulates intracellular inositol and glycogen synthase kinase-3 (GSK-3beta) signaling, facilitating neuronal plasticity and reversing antidepressant resistance.",
     "clinical_benefits": [
       "Evidencia sólida de Nivel 1 en prevención de recaídas y remisión en depresión unipolar resistente.",
       "Efecto antisuicida intrínseco demostrado en trastornos del estado de ánimo.",
       "Respuesta sinérgica observada habitualmente entre las semanas 2 y 4 de alcanzar niveles terapéuticos."
+    ],
+    "clinical_benefits_en": [
+      "Strong Level 1 evidence for relapse prevention and remission in resistant unipolar depression.",
+      "Intrinsic anti-suicidal effect demonstrated in mood disorders.",
+      "Synergistic response usually observed between weeks 2 and 4 after reaching therapeutic levels."
     ],
     "warnings": [
       "Litemia diana terapéutica en depresión unipolar: 0.6 – 0.8 mEq/L (rango más estrecho que en manía aguda bipolar).",
       "Monitorización obligatoria: función renal (creatinina, filtrado glomerular), TSH tiroidea, electrolitos y litemia periódica a las 12 h post-dosis.",
       "Vigilar signos precoces de toxicidad: temblor fino acentuado, diarrea, ataxia, visión borrosa."
     ],
+    "warnings_en": [
+      "Target serum lithium in unipolar depression: 0.6 – 0.8 mEq/L (narrower range than in acute bipolar mania).",
+      "Mandatory monitoring: renal function (creatinine, glomerular filtration rate), thyroid TSH, electrolytes and periodic serum lithium 12 h post-dose.",
+      "Watch for early signs of toxicity: accentuated fine tremor, diarrhea, ataxia, blurred vision."
+    ],
     "sources": [
+      "CANMAT Clinical Guidelines for Depression (2023 Update).",
+      "Bauer M et al. World Federation of Societies of Biological Psychiatry (WFSBP) Guidelines.",
+      "The Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)."
+    ],
+    "sources_en": [
       "CANMAT Clinical Guidelines for Depression (2023 Update).",
       "Bauer M et al. World Federation of Societies of Biological Psychiatry (WFSBP) Guidelines.",
       "The Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)."
@@ -159,6 +237,7 @@
   {
     "id": "ssri_snri_aripiprazole",
     "name": "Potenciación con Aripiprazol 🎯",
+    "name_en": "Aripiprazole Augmentation 🎯",
     "drugs": [
       "Fluoxetina",
       "Sertralina",
@@ -182,18 +261,35 @@
     ],
     "type": "synergy",
     "description": "Potenciación con antipsicótico atípico con Nivel de Evidencia 1 y aprobación FDA para depresión resistente.",
+    "description_en": "Atypical antipsychotic augmentation with Level 1 evidence and FDA approval for resistant depression.",
     "mechanism": "Agonismo parcial en receptores dopaminérgicos D2 y serotoninérgicos 5-HT1A, con antagonismo 5-HT2A. A dosis bajas optimiza el tono dopaminérgico mesocortical sin inducir bloqueo dopaminérgico hipoactivo.",
+    "mechanism_en": "Partial agonism at dopamine D2 and serotonin 5-HT1A receptors, with 5-HT2A antagonism. At low doses it optimizes mesocortical dopaminergic tone without inducing hypoactive dopamine blockade.",
     "clinical_benefits": [
       "Rápido inicio de acción adyuvante (mejoría clínica observable frecuentemente en las semanas 1–2).",
       "Mejora los síntomas refractarios de anhedonia y enlentecimiento psicomotor.",
       "Aprobado formalmente por FDA como terapia adyuvante en trastorno depresivo mayor."
+    ],
+    "clinical_benefits_en": [
+      "Rapid onset of adjunctive action (clinical improvement frequently observable in weeks 1–2).",
+      "Improves refractory symptoms of anhedonia and psychomotor slowing.",
+      "Formally FDA-approved as adjunctive therapy in major depressive disorder."
     ],
     "warnings": [
       "Dosis baja recomendada: 2 – 5 mg/día (máximo 10 mg/día en depresión unipolar; dosis mayores no aumentan eficacia y elevan efectos adversos).",
       "Efecto adverso frecuente: ACATISIA (15–25% de pacientes; inquietud motora y desasosiego interior que requiere monitorización cercana y posible ajuste de dosis).",
       "Leve riesgo de ganancia ponderal y disquinesia tardía con uso prolongado."
     ],
+    "warnings_en": [
+      "Recommended low dose: 2 – 5 mg/day (maximum 10 mg/day in unipolar depression; higher doses do not increase efficacy and increase adverse effects).",
+      "Frequent adverse effect: AKATHISIA (15–25% of patients; motor restlessness and inner unease requiring close monitoring and possible dose adjustment).",
+      "Slight risk of weight gain and tardive dyskinesia with prolonged use."
+    ],
     "sources": [
+      "CANMAT Clinical Guidelines for Depression (2023 Update).",
+      "FDA Abilify (aripiprazole) Adjunct Labeling.",
+      "The Maudsley Prescribing Guidelines (14th Ed.)."
+    ],
+    "sources_en": [
       "CANMAT Clinical Guidelines for Depression (2023 Update).",
       "FDA Abilify (aripiprazole) Adjunct Labeling.",
       "The Maudsley Prescribing Guidelines (14th Ed.)."
@@ -202,6 +298,7 @@
   {
     "id": "ssri_snri_quetiapine",
     "name": "Potenciación con Quetiapina XR 🌙",
+    "name_en": "Quetiapine XR Augmentation 🌙",
     "drugs": [
       "Fluoxetina",
       "Sertralina",
@@ -225,26 +322,44 @@
     ],
     "type": "synergy",
     "description": "Potenciación con Nivel de Evidencia 1 en depresión resistente y ansiedad/insomnio comórbidos graves.",
+    "description_en": "Augmentation with Level 1 evidence in resistant depression and severe comorbid anxiety/insomnia.",
     "mechanism": "El metabolito activo norquetiapina actúa como inhibidor potente del transportador de noradrenalina (NET) y agonista parcial 5-HT1A, mientras que la quetiapina bloquea 5-HT2A, H1 y alfa-1 adrenérgicos.",
+    "mechanism_en": "The active metabolite norquetiapine acts as a potent norepinephrine transporter (NET) inhibitor and 5-HT1A partial agonist, while quetiapine blocks 5-HT2A, H1 and alpha-1 adrenergic receptors.",
     "clinical_benefits": [
       "Eficacia de Nivel 1 en depresión mayor unipolar (dosis de 150–300 mg/día XR nocturna).",
       "Efecto ansiolítico e hipnótico rápido, útil en pacientes con insomnio severo o agitación ansiosa.",
       "Aprobación regulatoria como tratamiento adyuvante en depresión mayor resistente."
+    ],
+    "clinical_benefits_en": [
+      "Level 1 efficacy in unipolar major depression (doses of 150–300 mg/day XR at night).",
+      "Rapid anxiolytic and hypnotic effect, useful in patients with severe insomnia or anxious agitation.",
+      "Regulatory approval as adjunctive treatment in resistant major depression."
     ],
     "warnings": [
       "Efectos metabólicos: ganancia de peso, elevación de triglicéridos y resistencia a la insulina (control basal y periódico de glucemia/lípidos).",
       "Sedación diurna e hipotensión ortostática al inicio.",
       "Prolongación moderada del intervalo QTc (precaución con citalopram o escitalopram a dosis altas)."
     ],
+    "warnings_en": [
+      "Metabolic effects: weight gain, elevated triglycerides and insulin resistance (baseline and periodic glucose/lipid monitoring).",
+      "Daytime sedation and orthostatic hypotension at initiation.",
+      "Moderate QTc interval prolongation (caution with citalopram or escitalopram at high doses)."
+    ],
     "sources": [
       "CANMAT Clinical Guidelines for Depression (2023 Update).",
       "NICE NG222 (2022).",
       "Ficha Técnica Seroquel XR (AEMPS/EMA/FDA)."
+    ],
+    "sources_en": [
+      "CANMAT Clinical Guidelines for Depression (2023 Update).",
+      "NICE NG222 (2022).",
+      "Seroquel XR Summary of Product Characteristics (AEMPS/EMA/FDA)."
     ]
   },
   {
     "id": "ssri_liothyronine_t3",
     "name": "Potenciación con Liotironina (T3) 🧪",
+    "name_en": "Liothyronine (T3) Augmentation 🧪",
     "drugs": [
       "Fluoxetina",
       "Sertralina",
@@ -267,19 +382,36 @@
     ],
     "type": "adjunct",
     "description": "Estrategia hormonal coadyuvante con Nivel de Evidencia 2 en depresión resistente, validada en el ensayo STAR*D.",
+    "description_en": "Adjunctive hormonal strategy with Level 2 evidence in resistant depression, validated in the STAR*D trial.",
     "mechanism": "La triyodotironina exógena (T3) incrementa la transcripción de genes neuronales, aumenta la densidad y sensibilidad de receptores 5-HT1A y 5-HT2 corticales, y acelera el recambio monoaminérgico central.",
+    "mechanism_en": "Exogenous triiodothyronine (T3) increases neuronal gene transcription, increases the density and sensitivity of cortical 5-HT1A and 5-HT2 receptors, and accelerates central monoamine turnover.",
     "clinical_benefits": [
       "Tasa de remisión clínica de ~25% en pacientes resistentes al tratamiento en el nivel 3 de STAR*D.",
       "Mejor tolerancia ponderal y metabólica en comparación con antipsicóticos atípicos o litio.",
       "Útil en cuadros depresivos con fatiga intensa, lentitud psicomotora o hipotiroidismo subclínico comórbido."
+    ],
+    "clinical_benefits_en": [
+      "Clinical remission rate of ~25% in treatment-resistant patients at STAR*D level 3.",
+      "Better weight and metabolic tolerability compared with atypical antipsychotics or lithium.",
+      "Useful in depressive episodes with intense fatigue, psychomotor slowing or comorbid subclinical hypothyroidism."
     ],
     "warnings": [
       "Dosis de potenciación: 25 – 50 µg/día en toma única matutina (iniciar a 25 µg/d).",
       "Nivel de evidencia 2 (respaldo moderado frente al Nivel 1 de Litio o Aripiprazol).",
       "Precaución cardiovascular: descartar arritmias o cardiopatía isquémica previa; vigilar taquicardia y riesgo de pérdida de densidad mineral ósea en tratamientos muy prolongados."
     ],
+    "warnings_en": [
+      "Augmentation dose: 25 – 50 µg/day as a single morning dose (start at 25 µg/d).",
+      "Level 2 evidence (moderate support compared with Level 1 for Lithium or Aripiprazole).",
+      "Cardiovascular caution: rule out prior arrhythmias or ischemic heart disease; monitor tachycardia and the risk of bone mineral density loss with very prolonged treatment."
+    ],
     "sources": [
       "CANMAT Clinical Guidelines for Depression (2023 Update - Nivel 2).",
+      "STAR*D Trial (Nierenberg AA et al., Am J Psychiatry 2006).",
+      "The Maudsley Prescribing Guidelines (14th Ed.)."
+    ],
+    "sources_en": [
+      "CANMAT Clinical Guidelines for Depression (2023 Update - Level 2).",
       "STAR*D Trial (Nierenberg AA et al., Am J Psychiatry 2006).",
       "The Maudsley Prescribing Guidelines (14th Ed.)."
     ]

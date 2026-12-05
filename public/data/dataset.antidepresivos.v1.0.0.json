@@ -380,7 +380,7 @@
       "excrecion_fecal": "13",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2B6",
-      "inhibicion_enzimatica_relevante": "Inhibidor CYP2D6",
+      "inhibicion_enzimatica_relevante": "Inhibidor potente CYP2D6",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Hidroxibupropión",
       "polimorfismos_relevantes": "CYP2B6 (variabilidad de exposición)",
@@ -1749,7 +1749,7 @@
       "perfil_impacto_peso": "Pérdida",
       "perfil_disfuncion_sexual": "Alto",
       "nivel_sedacion": "0",
-      "perfil_activacion": "Neutro / Pérdida",
+      "perfil_activacion": "Alto",
       "fecha_aprobacion_fda": "1987-12-29",
       "indicaciones_aprobadas_fda": "Trastorno depresivo mayor; TOC; bulimia nerviosa",
       "estado_comercial_fda": "Activo",
@@ -1840,7 +1840,7 @@
       "perfil_impacto_peso": "Aumento",
       "perfil_disfuncion_sexual": "Alto",
       "nivel_sedacion": "2",
-      "perfil_activacion": "Aumento",
+      "perfil_activacion": "Bajo",
       "fecha_aprobacion_fda": "1992-12-29",
       "indicaciones_aprobadas_fda": "Trastorno depresivo mayor; pánico; ansiedad social",
       "estado_comercial_fda": "Activo",
@@ -2094,7 +2094,7 @@
       "excrecion_fecal": "0.5",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP1A2; CYP2D6",
-      "inhibicion_enzimatica_relevante": "Inhibidor potente CYP1A2 y moderado CYP2C19",
+      "inhibicion_enzimatica_relevante": "Inhibidor potente CYP1A2; inhibidor potente CYP2C19; inhibidor moderado CYP2C9; inhibidor moderado CYP3A4",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
       "polimorfismos_relevantes": "Polimorfismos CYP1A2 relevantes",
@@ -7870,7 +7870,7 @@
     },
     {
       "id": "CYP_003",
-      "nombre": "Inhibidor CYP2D6"
+      "nombre": "Inhibidor potente CYP2D6"
     },
     {
       "id": "CYP_004",
@@ -7926,7 +7926,7 @@
     },
     {
       "id": "CYP_017",
-      "nombre": "Inhibidor potente CYP1A2 y moderado CYP2C19"
+      "nombre": "Inhibidor potente CYP1A2; inhibidor potente CYP2C19; inhibidor moderado CYP2C9; inhibidor moderado CYP3A4"
     },
     {
       "id": "CYP_018",

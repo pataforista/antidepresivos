@@ -22,10 +22,10 @@ import { mountSettingsPanel, applySettingToDOM, applyUiSetting } from "./ui/sett
 /* ============================================================
    Event Tracking (Analytics)
    ============================================================ */
+// Sin proveedor conectado: solo se registra en consola en desarrollo.
 const analytics = {
   track: (event, data = {}) => {
-    console.log(`[Analytics] ${event}`, { ...data, ts: new Date().toISOString() });
-    // Aquí se conectaría con Plausible, Google Analytics, etc.
+    if (import.meta.env?.DEV) console.debug(`[Analytics] ${event}`, { ...data, ts: new Date().toISOString() });
   }
 };
 window.appAnalytics = analytics;
@@ -77,15 +77,23 @@ function initLinkInterceptor() {
    App Initialization
    ============================================================ */
 
+/** Sincroniza <html lang> y el enlace estático "Saltar al contenido" con el idioma. */
+function applyDocumentLocale(locale) {
+  document.documentElement.lang = locale;
+  const skip = document.getElementById("skipLink");
+  if (skip) skip.textContent = locale === "en" ? "Skip to main content" : "Saltar al contenido principal";
+}
+
 async function main() {
   const root = document.getElementById("app");
   if (!root) throw new Error("#app no encontrado");
 
   // Detect language during first load
-  const initialLocale = store.getState().ui.locale || (navigator.language.startsWith("en") ? "en" : "es");
+  const initialLocale = store.getState().ui.locale || ((navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es");
   if (store.getState().ui.locale !== initialLocale) {
     store.updatePath("ui.locale", initialLocale);
   }
+  applyDocumentLocale(initialLocale);
 
   root.innerHTML = `<div style='display:flex; height:100vh; align-items:center; justify-content:center;'><p style='font-family:var(--font-headers); font-weight:700; color:var(--color-primary); font-size:1.5rem;' class='animate-fade-in'>${initialLocale === 'en' ? 'Loading Antidepressants…' : 'Cargando Antidepresivos…'}</p></div>`;
 
@@ -112,8 +120,6 @@ async function main() {
       rootEl: root,
       onAllow: () => {
         mountShell(root);
-        const d = document.getElementById("debug-error");
-        if (d) d.textContent += "[OK] Shell Mounted\n";
 
         // Apply persisted UI settings on first mount
         const uiState = store.getState().ui;
@@ -175,10 +181,20 @@ async function main() {
           if (prev.compact    !== next.compact)     applySettingToDOM("compact",    next.compact);
 
           if (prev.locale !== next.locale) {
+            applyDocumentLocale(next.locale || "es");
             root.innerHTML = `<div style='display:flex; height:100vh; align-items:center; justify-content:center;'><p style='font-family:var(--font-headers); font-weight:700; color:var(--color-primary); font-size:1.5rem;' class='animate-fade-in'>${i18n.t('loading')}</p></div>`;
-            const newCtx = await loadAppData(next.locale);
-            // Solo cambia el dataset: conserva locales, schema, manifest, legal, etc.
-            store.patch({ data: { ...store.getState().data, dataset: newCtx.dataset } });
+            try {
+              const newCtx = await loadAppData(next.locale);
+              // Solo cambia el dataset: conserva locales, schema, manifest, legal, etc.
+              store.patch({ data: { ...store.getState().data, dataset: newCtx.dataset } });
+            } catch (err) {
+              // Sin red o dataset no disponible: se conserva el dataset previo y se avisa,
+              // en lugar de dejar la pantalla de carga indefinidamente.
+              console.error("[i18n] No se pudo cargar el dataset del idioma:", err);
+              setTimeout(() => showToast(next.locale === "en"
+                ? "Could not load the English dataset. Showing the previous language data."
+                : "No se pudo cargar el dataset del idioma. Se muestran los datos anteriores.", "warning", 6000), 0);
+            }
             mountShell(root);
             attachGlobalListeners();
             updateCompareCount();
@@ -308,7 +324,7 @@ function updateHeaderNav(route) {
 function mountShell(root) {
   const state = store.getState();
   const theme = state.ui?.theme || 'light';
-  const title = state.data?.schema?.meta?.appTitle ?? "Antidepresivos";
+  const title = i18n.getLocale() === "en" ? "Antidepressants" : (state.data?.schema?.meta?.appTitle ?? "Antidepresivos");
 
   root.innerHTML = `
     <div id="appShell" class="shell">
@@ -333,7 +349,7 @@ function mountShell(root) {
 
       <footer class="footer">
         <div class="footer__inner">
-          <span class="text-xs text-muted" style="font-weight:600">SOPORTE CLÍNICO · DR. CELADA</span>
+          <span class="text-xs text-muted" style="font-weight:600">${i18n.getLocale() === "en" ? "CLINICAL SUPPORT" : "SOPORTE CLÍNICO"} · DR. CELADA</span>
         </div>
       </footer>
 
@@ -470,9 +486,9 @@ function getTaskFilters() {
       test: d => /neutro|bajo|pérdida|perdida|neutral|low|loss/i.test(d.perfil_impacto_peso || "") },
     { id: "low_withdrawal", label: i18n.t("filter_withdrawal"),  icon: "↺",
       test: d => /bajo|leve|mínimo|minimo|nulo|low|mild|none/i.test(d.riesgo_sindrome_abstinencia || "") },
-    { id: "isrs",           label: "ISRS",            icon: "•",
-      test: d => /isrs/i.test(d.clase_terapeutica || "") },
-    { id: "dual",           label: "Dual (IRSN)",     icon: "⇄",
+    { id: "isrs",           label: i18n.getLocale() === "en" ? "SSRI" : "ISRS", icon: "•",
+      test: d => /isrs|ssri/i.test(d.clase_terapeutica || "") },
+    { id: "dual",           label: i18n.getLocale() === "en" ? "Dual (SNRI)" : "Dual (IRSN)", icon: "⇄",
       test: d => /dual|irsn|snri/i.test(d.clase_terapeutica || d.mecanismo_principal || "") },
   ];
 }
@@ -883,15 +899,16 @@ function renderCompare(view) {
       highlight: !!f.ordField
     }));
   } else {
+    const en = i18n.getLocale() === "en";
     tableFields = [
-      { label: "Clase", key: "clase_terapeutica" },
-      { label: "Mecanismo", key: "mecanismo_principal" },
-      { label: "Vida Media", key: "vida_media_parental" },
-      { label: "Sedación", key: "nivel_sedacion", highlight: true },
-      { label: "Peso", key: "perfil_impacto_peso", highlight: true },
+      { label: en ? "Class" : "Clase", key: "clase_terapeutica" },
+      { label: en ? "Mechanism" : "Mecanismo", key: "mecanismo_principal" },
+      { label: en ? "Half-life" : "Vida Media", key: "vida_media_parental" },
+      { label: en ? "Sedation" : "Sedación", key: "nivel_sedacion", highlight: true },
+      { label: en ? "Weight" : "Peso", key: "perfil_impacto_peso", highlight: true },
       { label: "Sexual", key: "perfil_disfuncion_sexual", highlight: true },
       { label: "QT", key: "riesgo_prolongacion_qt", highlight: true },
-      { label: "Abstinencia", key: "riesgo_sindrome_abstinencia", highlight: true }
+      { label: en ? "Discontinuation" : "Abstinencia", key: "riesgo_sindrome_abstinencia", highlight: true }
     ];
   }
 
@@ -993,13 +1010,14 @@ function renderRadarChart(data, colors) {
   const r = 110;
 
   // Define axes configuration with mappings and max values for normalization
+  const en = i18n.getLocale() === "en";
   const axesConfig = [
-    { id: "sedacion", label: "Sedación", key: "nivel_sedacion", max: 3 },
-    { id: "peso", label: "Peso", key: "perfil_impacto_peso_ord", max: 2 },
+    { id: "sedacion", label: en ? "Sedation" : "Sedación", key: "nivel_sedacion", max: 3 },
+    { id: "peso", label: en ? "Weight" : "Peso", key: "perfil_impacto_peso_ord", max: 2 },
     { id: "sexual", label: "Sexual", key: "perfil_disfuncion_sexual_ord", max: 2 },
     { id: "qt", label: "QT", key: "riesgo_prolongacion_qt_ord", max: 2 },
-    { id: "activacion", label: "Activación", key: "perfil_activacion_ord", max: 2 },
-    { id: "abstinencia", label: "Abstinencia", key: "riesgo_sindrome_abstinencia_ord", max: 2 }
+    { id: "activacion", label: en ? "Activation" : "Activación", key: "perfil_activacion_ord", max: 2 },
+    { id: "abstinencia", label: en ? "Discontinuation" : "Abstinencia", key: "riesgo_sindrome_abstinencia_ord", max: 2 }
   ];
 
   const axes = axesConfig.map(a => a.id);
@@ -1077,7 +1095,7 @@ function renderRadarChart(data, colors) {
   }).join("");
 
   return `
-    <svg role="img" aria-label="Gráfico de radar comparativo" viewBox="0 0 ${size} ${size}" style="max-width:400px; margin:0 auto; display:block;">
+    <svg role="img" aria-label="${en ? "Comparative radar chart" : "Gráfico de radar comparativo"}" viewBox="0 0 ${size} ${size}" style="max-width:400px; margin:0 auto; display:block;">
       <defs>
         <radialGradient id="radarGrad">
           <stop offset="0%" stop-color="var(--color-bg)" stop-opacity="0" />
@@ -1100,7 +1118,7 @@ function mountDock() {
     { id: "interact",  label: i18n.t("btn_interact"), icon: "⚡",  hash: "/interacciones",  isRoute: true },
     { id: "quiz",      label: i18n.t("btn_quiz"),     icon: "?",  hash: "/quiz",      isRoute: true },
     { id: "guias",     label: i18n.t("btn_guias"), icon: "≡",  hash: "/guias",     isRoute: true },
-    { id: "glosario",  label: i18n.t("btn_glosario"), icon: "📖", hash: "/glosario",  isRoute: true },
+    { id: "glosario",  label: i18n.t("btn_glosario"), icon: "Aa", hash: "/glosario",  isRoute: true },
   ];
   const actionItems = [
     { id: "legal",    label: i18n.t("nav_legal"),    icon: "§", hash: "#", isRoute: false, action: "legal"    },
@@ -1233,44 +1251,6 @@ function showUndoToast(message, onUndo, duration = 5500) {
 
 main();
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').then(registration => {
-      console.log('SW registered: ', registration);
-
-      // Check for updates periodically
-      setInterval(() => {
-        registration.update();
-      }, 1000 * 60 * 60); // Check every hour
-
-      registration.onupdatefound = () => {
-        const installingWorker = registration.installing;
-        if (installingWorker == null) return;
-        installingWorker.onstatechange = () => {
-          if (installingWorker.state === 'installed') {
-            if (navigator.serviceWorker.controller) {
-              // New update available, force skip waiting
-              console.log('New content is available; please refresh.');
-              if (registration.waiting) {
-                registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-              }
-            }
-          }
-        };
-      };
-    }).catch(registrationError => {
-      console.log('SW registration failed: ', registrationError);
-    });
-  });
-
-  // En la primera visita el SW toma control con clients.claim() y dispara
-  // controllerchange: solo avisamos de "actualización" si ya había un controlador.
-  const hadController = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (hadController) showToast(i18n.t('sw_updated'), 'info', 8000);
-  });
-}
-
 // --- PWA Service Worker registration -------------------------------------
 // Ver docs/adr/ADR-006-offline-first.md y docs/offline-strategy.md
 
@@ -1286,6 +1266,10 @@ if ('serviceWorker' in navigator) {
       .then((registration) => {
         // Registrar el handler del banner de update
         registerUpdateHandler(registration)
+        // Busca versiones nuevas cada hora (sesiones largas en consulta)
+        setInterval(() => {
+          registration.update().catch((err) => console.warn('[PWA] update check failed:', err))
+        }, 60 * 60 * 1000)
       })
       .catch((err) => {
         console.error('[PWA] SW registration failed:', err)

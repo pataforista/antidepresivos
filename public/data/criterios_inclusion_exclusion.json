@@ -20,6 +20,15 @@
         "Antidepresivos Multimodales y Atípicos: 4 moléculas (Vortioxetina, Vilazodona, Trazodona, Agomelatina)",
         "Tricíclicos y Tetracíclicos (ATC): 11 moléculas clásicas",
         "IMAO irreversibles y RIMA: 4 moléculas (Fenelzina, Tranilcipromina, Isocarboxazida, Moclobemida)"
+      ],
+      "classes_included_en": [
+        "SSRIs (Selective Serotonin Reuptake Inhibitors): 6 molecules",
+        "SNRIs (Serotonin and Norepinephrine Reuptake Inhibitors): 4 molecules",
+        "NaSSA (Noradrenergic and Specific Serotonergic Antidepressants): 1 molecule (Mirtazapine)",
+        "NDRI (Norepinephrine and Dopamine Reuptake Inhibitor): 1 molecule (Bupropion)",
+        "Multimodal and Atypical Antidepressants: 4 molecules (Vortioxetine, Vilazodone, Trazodone, Agomelatine)",
+        "Tricyclics and Tetracyclics (TCAs): 11 classic molecules",
+        "Irreversible MAOIs and RIMA: 4 molecules (Phenelzine, Tranylcypromine, Isocarboxazid, Moclobemide)"
       ]
     },
     {
@@ -37,6 +46,15 @@
         "Liotironina T3 (Hormona tiroidea) - Nivel 2 CANMAT / STAR*D",
         "Modafinilo (Promotor de la vigilia / coadyuvante)",
         "Lisdexanfetamina (Psicoestimulante coadyuvante en anhedonia/fatiga)"
+      ],
+      "molecules_en": [
+        "Lithium (Carbonate) - CANMAT Level 1",
+        "Aripiprazole (D2 partial agonist) - CANMAT Level 1",
+        "Quetiapine (Atypical antipsychotic) - CANMAT Level 1",
+        "Brexpiprazole (D2 partial agonist) - CANMAT Level 1",
+        "Liothyronine T3 (Thyroid hormone) - CANMAT Level 2 / STAR*D",
+        "Modafinil (Wakefulness promoter / adjunct)",
+        "Lisdexamfetamine (Adjunctive psychostimulant for anhedonia/fatigue)"
       ]
     },
     {
@@ -54,6 +72,15 @@
         "Selegilina (Parche transdérmico)",
         "Amoxapina (TCA con bloqueo D2)",
         "Dosulepina (ATC)"
+      ],
+      "molecules_en": [
+        "Ketamine (IV hydrochloride)",
+        "Esketamine (Intranasal hydrochloride)",
+        "Brexanolone (IV endogenous allopregnanolone analogue for postpartum depression)",
+        "Zuranolone (Oral synthetic neurosteroid for postpartum depression)",
+        "Selegiline (Transdermal patch)",
+        "Amoxapine (TCA with D2 blockade)",
+        "Dosulepin (TCA)"
       ]
     }
   ],

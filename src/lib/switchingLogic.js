@@ -1,4 +1,5 @@
 // src/lib/switchingLogic.js
+import { drugMatchesName, normalizeDrugName } from '../core/drugAliases.js';
 /**
  * Lógica clínica central para transición (switching) entre antidepresivos.
  * Basado en guías clínicas (NHS SPS, Maudsley, CANMAT, Keks et al., FDA).
@@ -64,6 +65,20 @@ export function isNonSwitchable(drug) {
 }
 
 /**
+ * Busca el par curado de la matriz. La matriz nombra los fármacos en español;
+ * drugMatchesName resuelve también el dataset EN a través del id_farmaco.
+ */
+export function findCuratedPair(fromDrug, toDrug, matrix = []) {
+  if (!Array.isArray(matrix) || !fromDrug || !toDrug) return null;
+  const entries = matrix.filter(m => m && m.from && m.to);
+  // 1) Coincidencia exacta por nombre (dataset ES). 2) Resolución por id (dataset EN).
+  const sameName = (drug, name) => normalizeDrugName(drug.nombre_generico) === normalizeDrugName(name);
+  return entries.find(m => sameName(fromDrug, m.from) && sameName(toDrug, m.to))
+    || entries.find(m => drugMatchesName(fromDrug, m.from) && drugMatchesName(toDrug, m.to))
+    || null;
+}
+
+/**
  * Calcula el protocolo de switching seguro entre dos fármacos.
  * Retorna { strategy, taper_days, washout_days, isHighRisk, desc, rationale, notes, source }
  */
@@ -99,13 +114,7 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
   }
 
   // 2. Revisar si existe un par curado en la matriz
-  const fromName = (fromDrug.nombre_generico || '').toLowerCase();
-  const toName = (toDrug.nombre_generico || '').toLowerCase();
-
-  const curated = matrix.find(m =>
-    m.from.toLowerCase() === fromName &&
-    m.to.toLowerCase() === toName
-  );
+  const curated = findCuratedPair(fromDrug, toDrug, matrix);
 
   if (curated) {
     const isMaoiContraindication = Array.isArray(curated.contraindications) &&
@@ -123,7 +132,7 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
       rationale: isEn
         ? "Protocol verified in international clinical guidelines (Maudsley, CANMAT, NICE)."
         : "Protocolo verificado en guías clínicas internacionales (Maudsley, CANMAT, NICE).",
-      notes: curated.notes || []
+      notes: (isEn && Array.isArray(curated.notes_en) ? curated.notes_en : curated.notes) || []
     };
   }
 

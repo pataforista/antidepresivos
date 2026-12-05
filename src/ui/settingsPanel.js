@@ -152,10 +152,11 @@ export function applySettingToDOM(key, value) {
     case "theme": {
       html.setAttribute("data-theme", value);
       const themeColor = value === "dark" ? "#191A2B" : "#FBF1EC";
-      const meta = document.getElementById("meta-theme-color");
-      if (meta) meta.setAttribute("content", themeColor);
-      const metaLight = document.getElementById("meta-theme-color-light");
-      if (metaLight && value === "dark") metaLight.setAttribute("content", themeColor);
+      // El tema elegido manda sobre prefers-color-scheme: se alinean las tres metas
+      // (antes, volver a claro dejaba la barra del navegador en color oscuro).
+      ["meta-theme-color", "meta-theme-color-light", "meta-theme-color-dark"].forEach(id => {
+        document.getElementById(id)?.setAttribute("content", themeColor);
+      });
       break;
     }
     case "fontSize": {

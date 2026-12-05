@@ -127,15 +127,10 @@ export function createRouter(store, opts = {}) {
     }
 
     // 1) Actualiza route en store
-    
-    try {
-      store.patch(
-        { route: { ...fixed, path: canonical } },
-        { ...meta, reason: meta.reason ?? "router:setRoute" }
-      );
-    } finally {
-      /* nothing */
-    }
+    store.patch(
+      { route: { ...fixed, path: canonical } },
+      { ...meta, reason: meta.reason ?? "router:setRoute" }
+    );
 
     // 2) Sync URL -> store.compare.ids si estamos en compare
     if (fixed.name === "compare") {
@@ -143,12 +138,7 @@ export function createRouter(store, opts = {}) {
       const currentIds = normalizeIds(store.getState().compare?.ids ?? []);
 
       if (!sameArray(ids, currentIds)) {
-        
-        try {
-          store.setCompareIds(ids, { ...meta, reason: "router:url->store:compareIds" });
-        } finally {
-          /* nothing */
-        }
+        store.setCompareIds(ids, { ...meta, reason: "router:url->store:compareIds" });
       }
     }
   }
@@ -169,7 +159,7 @@ export function createRouter(store, opts = {}) {
       name = "list";
     } else if (head === "farmaco") {
       name = "detail";
-      params = { id: segs[1] ? decodeURIComponent(segs[1]) : "" };
+      params = { id: segs[1] ? safeDecode(segs[1]) : "" };
     } else if (HEAD_TO_NAME[head]) {
       name = HEAD_TO_NAME[head];
     } else {
@@ -238,7 +228,7 @@ export function createRouter(store, opts = {}) {
 
     let route;
     if (head === "detail") {
-      route = { name: "detail", params: { id: segs[1] ? decodeURIComponent(segs[1]) : "" }, query: {} };
+      route = { name: "detail", params: { id: segs[1] ? safeDecode(segs[1]) : "" }, query: {} };
     } else if (head === "compare") {
       route = { name: "compare", params: {}, query: parseQuery(queryPart || "") };
     } else {
@@ -303,13 +293,24 @@ export function createRouter(store, opts = {}) {
 
     for (const part of s.split("&")) {
       if (!part) continue;
-      const [k, v] = part.split("=");
-      const key = decodeURIComponent(k || "").trim();
+      const eq = part.indexOf("=");
+      const k = eq === -1 ? part : part.slice(0, eq);
+      const v = eq === -1 ? "" : part.slice(eq + 1);
+      const key = safeDecode(k).trim();
       if (!key) continue;
-      const val = decodeURIComponent(v ?? "").trim();
-      out[key] = val;
+      out[key] = safeDecode(v).trim();
     }
     return out;
+  }
+
+  // Un enlace malformado (p. ej. "%E0") no debe tumbar el arranque con URIError.
+  function safeDecode(str) {
+    const s = String(str ?? "").replace(/\+/g, " ");
+    try {
+      return decodeURIComponent(s);
+    } catch {
+      return s;
+    }
   }
 
   function buildQuery(obj) {

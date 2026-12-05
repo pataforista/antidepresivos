@@ -131,13 +131,13 @@ function renderCriteriaSection(criteria, isEn, t) {
                   ${escapeHtml(isEn ? item.description_en : item.description_es)}
                 </p>
               </div>
-              ${item.molecules ? `
+              ${(isEn && item.molecules_en ? item.molecules_en : item.molecules) ? `
                 <div style="font-size:0.75rem; border-top:1px solid var(--color-border); padding-top:8px; color:var(--color-text-dim);">
-                  ${item.molecules.map(m => `• ${escapeHtml(m)}`).join('<br>')}
+                  ${(isEn && item.molecules_en ? item.molecules_en : item.molecules).map(m => `• ${escapeHtml(m)}`).join('<br>')}
                 </div>` : ''}
-              ${item.classes_included ? `
+              ${(isEn && item.classes_included_en ? item.classes_included_en : item.classes_included) ? `
                 <div style="font-size:0.75rem; border-top:1px solid var(--color-border); padding-top:8px; color:var(--color-text-dim);">
-                  ${item.classes_included.map(c => `• ${escapeHtml(c)}`).join('<br>')}
+                  ${(isEn && item.classes_included_en ? item.classes_included_en : item.classes_included).map(c => `• ${escapeHtml(c)}`).join('<br>')}
                 </div>` : ''}
             </div>
           `).join('')}

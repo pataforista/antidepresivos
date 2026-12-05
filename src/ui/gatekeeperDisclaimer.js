@@ -4,24 +4,38 @@
 
 import { store } from "../core/store.js";
 import * as policy from "../core/policy.js";
+import { i18n } from "../core/i18n.js";
+
+const isEn = () => i18n.getLocale() === "en";
+
+/** Texto del aviso de uso, compartido por la puerta de entrada y el modal legal. */
+export function disclaimerBodyHtml() {
+  if (isEn()) {
+    return `This application is intended exclusively for mental health professionals as clinical support. It does not replace clinical judgment, in-person assessment, official guidelines or the current Summary of Product Characteristics of each medication.<br><br>
+            Doses, equivalences (CPZ), switching strategies and pharmacological content are educational approximations for quick reference. They must be verified and individualized for each patient according to comorbidities, interactions, age, clinical status and local regulations.<br><br>
+            This tool is not designed for self-medication or for therapeutic decisions without professional supervision.`;
+  }
+  return `Esta aplicación está dirigida exclusivamente a profesionales de salud mental como apoyo clínico. No sustituye el juicio clínico, la valoración presencial, las guías oficiales ni la ficha técnica vigente de cada medicamento.<br><br>
+            Las dosis, equivalencias (CPZ), estrategias de switching y contenido farmacológico son aproximaciones educativas para consulta rápida. Deben verificarse y personalizarse en cada paciente según comorbilidades, interacciones, edad, estado clínico y normativas locales.<br><br>
+            Esta herramienta no está diseñada para automedicación ni para decisiones terapéuticas sin supervisión profesional.`;
+}
 
 
 export function mountLegalModal() {
+  const en = isEn();
   const modal = document.createElement("div");
   modal.className = "gatekeeper animate-fade-in";
   modal.style.zIndex = "3000";
   modal.innerHTML = `
     <div class="gatekeeper__card" style="position:relative; padding:0; overflow:hidden;">
       <div class="gatekeeper__card-header">
-        <span>⚖ AVISO LEGAL</span>
-        <button type="button" class="btn btn--circle btn--ghost legalModalClose" aria-label="Cerrar aviso legal" style="width:24px; height:24px; font-size:0.75rem; border:none; box-shadow:none; color:var(--text-main); background:none; margin:0; padding:0; min-width:auto; cursor:pointer;">✕</button>
+        <span>⚖ ${en ? "LEGAL NOTICE" : "AVISO LEGAL"}</span>
+        <button type="button" class="btn btn--circle btn--ghost legalModalClose" aria-label="${en ? "Close legal notice" : "Cerrar aviso legal"}" style="width:24px; height:24px; font-size:0.75rem; border:none; box-shadow:none; color:var(--text-main); background:none; margin:0; padding:0; min-width:auto; cursor:pointer;">✕</button>
       </div>
       <div class="gatekeeper__card-body" style="padding:20px;">
-        <h2 class="h2" style="margin-top:0; font-size:1.5rem;">Aviso Legal</h2>
+        <h2 class="h2" style="margin-top:0; font-size:1.5rem;">${en ? "Legal Notice" : "Aviso Legal"}</h2>
         <div class="alert alert--warning" style="margin-bottom: 24px; text-align: left; font-size: 0.85rem; line-height: 1.5;">
-            Esta aplicación está dirigida exclusivamente a profesionales de salud mental como apoyo clínico. No sustituye el juicio clínico, la valoración presencial, las guías oficiales ni la ficha técnica vigente de cada medicamento.<br><br>
-            Las dosis, equivalencias (CPZ), estrategias de switching y contenido farmacológico son aproximaciones educativas para consulta rápida. Deben verificarse y personalizarse en cada paciente según comorbilidades, interacciones, edad, estado clínico y normativas locales.<br><br>
-            Esta herramienta no está diseñada para automedicación ni para decisiones terapéuticas sin supervisión profesional.
+            ${disclaimerBodyHtml()}
         </div>
       </div>
     </div>
@@ -53,22 +67,21 @@ export function mountDisclaimerGate({ rootEl, onAllow }) {
   let unsub = null;
 
   function renderDisclaimer() {
+    const en = isEn();
     rootEl.innerHTML = `
       <div class="gatekeeper">
         <div class="gatekeeper__card" style="padding:0; overflow:hidden;">
           <div class="gatekeeper__card-header">
-            <span>⚠ AVISO DE SOPORTE CLÍNICO</span>
+            <span>⚠ ${en ? "CLINICAL SUPPORT NOTICE" : "AVISO DE SOPORTE CLÍNICO"}</span>
           </div>
           <div class="gatekeeper__card-body" style="padding:20px;">
-            <h2 class="h2" style="margin-top:0; font-size:1.5rem;">Aviso y limitaciones de uso</h2>
+            <h2 class="h2" style="margin-top:0; font-size:1.5rem;">${en ? "Notice and limitations of use" : "Aviso y limitaciones de uso"}</h2>
             <div class="alert alert--warning" style="margin-bottom: 24px; text-align: left; font-size: 0.85rem; line-height: 1.5;">
-               Esta aplicación está dirigida exclusivamente a profesionales de salud mental como apoyo clínico. No sustituye el juicio clínico, la valoración presencial, las guías oficiales ni la ficha técnica vigente de cada medicamento.<br><br>
-               Las dosis, equivalencias (CPZ), estrategias de switching y contenido farmacológico son aproximaciones educativas para consulta rápida. Deben verificarse y personalizarse en cada paciente según comorbilidades, interacciones, edad, estado clínico y normativas locales.<br><br>
-               Esta herramienta no está diseñada para automedicación ni para decisiones terapéuticas sin supervisión profesional.
+               ${disclaimerBodyHtml()}
             </div>
             <div style="display:flex;justify-content:flex-end;gap:8px">
-              <button id="btnAcceptDisclaimer" class="btn btn--primary">
-                Comprendo y Acepto
+              <button type="button" id="btnAcceptDisclaimer" class="btn btn--primary">
+                ${en ? "I Understand and Accept" : "Comprendo y Acepto"}
               </button>
             </div>
           </div>

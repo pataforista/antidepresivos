@@ -14,12 +14,18 @@ import { precacheAndRoute, cleanupOutdatedCaches, matchPrecache } from 'workbox-
 import { registerRoute, NavigationRoute, setCatchHandler } from 'workbox-routing'
 import { NetworkFirst, CacheFirst, StaleWhileRevalidate } from 'workbox-strategies'
 import { ExpirationPlugin } from 'workbox-expiration'
+import { clientsClaim } from 'workbox-core'
 
 // --- 1. Precache del app shell -------------------------------------------
 precacheAndRoute(self.__WB_MANIFEST)
 
 // Limpia cachés de versiones anteriores del SW automáticamente.
 cleanupOutdatedCaches()
+
+// En la primera instalación, controla ya la pestaña abierta para que los datos
+// clínicos de esa misma visita queden en caché (antes solo desde la 2.ª visita).
+// En actualizaciones no cambia nada: el SW nuevo sigue esperando SKIP_WAITING.
+clientsClaim()
 
 // --- 2. Navegación --------------------------------------------------------
 const navigationRoute = new NavigationRoute(
@@ -112,8 +118,13 @@ registerRoute(
 
 // Si la navegación falla completamente (offline + sin caché de la ruta),
 // servir /offline.html desde el precache.
+// Antes se devolvía /offline.html directamente: cualquier ruta profunda no visitada
+// (/farmaco/:id, /switching…) quedaba inaccesible offline aunque el shell de la SPA
+// y los datos estuvieran en caché. Ahora se sirve el shell y el router resuelve la ruta.
 setCatchHandler(async ({ event }) => {
   if (event.request.destination === 'document') {
+    const shell = await matchPrecache('/index.html')
+    if (shell) return shell
     const cached = await matchPrecache('/offline.html')
     if (cached) return cached
   }

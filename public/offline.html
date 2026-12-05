@@ -145,30 +145,48 @@
       </svg>
     </div>
 
-    <h1>Sin conexión a Internet</h1>
-    <p>No hemos podido contactar con el servidor. Algunas funciones pueden no estar disponibles hasta que se restablezca la conexión.</p>
+    <h1 data-en="No Internet connection">Sin conexión a Internet</h1>
+    <p data-en="We could not reach the server. Some features may be unavailable until the connection is restored.">No hemos podido contactar con el servidor. Algunas funciones pueden no estar disponibles hasta que se restablezca la conexión.</p>
 
-    <div class="notice" role="note">
+    <div class="notice" role="note" data-en="&lt;strong&gt;Clinical notice:&lt;/strong&gt; cached data may not reflect the latest updates. Always verify doses and interactions against the official source before making clinical decisions.">
       <strong>Aviso clínico:</strong> si accede a datos en caché, estos podrían no reflejar las últimas actualizaciones. Verifique siempre dosis e interacciones contra la fuente oficial antes de tomar decisiones clínicas.
     </div>
 
     <div class="actions">
-      <button type="button" class="button--primary" onclick="location.reload()">
+      <button type="button" class="button--primary" onclick="location.reload()" data-en="Retry connection">
         Reintentar conexión
       </button>
-      <a href="/" class="button--ghost">
+      <a href="/" class="button--ghost" data-en="Back to the app">
         Volver a la aplicación
       </a>
     </div>
 
     <footer>
-      Antidepresivos 2026 · <span id="year"></span>
+      <span data-en="Antidepressants 2026">Antidepresivos 2026</span> · <span id="year"></span>
     </footer>
   </main>
 
   <script>
     // Año dinámico sin dependencias
     document.getElementById('year').textContent = new Date().getFullYear()
+
+    // Idioma: el guardado por la app (pwa_antidep_2026::v0) o el del navegador.
+    var locale = null
+    try {
+      var saved = JSON.parse(localStorage.getItem('pwa_antidep_2026::v0') || 'null')
+      locale = saved && saved.state && saved.state.ui && saved.state.ui.locale
+    } catch (err) {
+      console.warn('[offline] No se pudo leer el idioma guardado:', err)
+    }
+    if (!locale) locale = (navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'es'
+    if (locale === 'en') {
+      document.documentElement.lang = 'en'
+      document.title = 'Offline — Antidepressants 2026'
+      document.querySelectorAll('[data-en]').forEach(function (el) {
+        if (el.classList.contains('notice')) el.innerHTML = el.getAttribute('data-en')
+        else el.textContent = el.getAttribute('data-en')
+      })
+    }
   </script>
 </body>
 </html>
