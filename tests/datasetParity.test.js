@@ -205,3 +205,54 @@ describe('Correcciones clínicas verificadas con literatura (2026-12-05)', () =>
     expect(paroxEs.perfil_activacion).toBe('Bajo');
   });
 });
+
+describe('Paridad clínica ES/EN (revisión pre-lanzamiento 2026-12)', () => {
+  // La interfaz recalcula los ordinales desde la etiqueta de texto: el mismo
+  // fármaco no puede mostrar un perfil de riesgo distinto según el idioma.
+  const ORD = [
+    'perfil_impacto_peso_ord',
+    'perfil_disfuncion_sexual_ord',
+    'riesgo_prolongacion_qt_ord',
+    'riesgo_sindrome_abstinencia_ord',
+    'perfil_activacion_ord',
+  ];
+  const esN = byId(normalizeDatasetItems(es));
+  const enN = byId(normalizeDatasetItems(en));
+
+  test('ordinales efectivos idénticos en ambos idiomas', () => {
+    for (const id of Object.keys(esN)) {
+      for (const k of ORD) expect([id, k, enN[id][k]]).toEqual([id, k, esN[id][k]]);
+    }
+  });
+
+  test('"Neutro"/"Neutral" se interpreta como nivel 0, no como dato ausente', () => {
+    const [n] = normalizeDatasetItems([{ perfil_activacion: 'Neutro', perfil_disfuncion_sexual: 'Neutral' }]);
+    expect(n.perfil_activacion_ord).toBe(0);
+    expect(n.perfil_disfuncion_sexual_ord).toBe(0);
+  });
+
+  test('los ordinales guardados en el JSON coinciden con su etiqueta', () => {
+    for (const [raw, norm] of [[es, esN], [en, enN]]) {
+      for (const d of raw) {
+        for (const k of ORD) if (k in d) expect([d.id_farmaco, k, d[k]]).toEqual([d.id_farmaco, k, norm[d.id_farmaco][k]]);
+      }
+    }
+  });
+
+  test('flags regulatorios y fecha FDA idénticos en ambos idiomas', () => {
+    for (const id of Object.keys(esById)) {
+      const a = esById[id], b = enById[id];
+      for (const k of ['autorizado_ema', 'aprobado_uso_pediatrico', 'black_box_warning']) {
+        expect([id, k, b[k]]).toEqual([id, k, a[k]]);
+      }
+      const fa = String(a.fecha_aprobacion_fda), fb = String(b.fecha_aprobacion_fda);
+      if (/^\d{4}-\d{2}-\d{2}/.test(fa)) expect([id, fb.slice(0, 10)]).toEqual([id, fa.slice(0, 10)]);
+    }
+  });
+
+  test('autorizaciones EMA verificadas en EPAR', () => {
+    expect(esById.ADP_RAPID_02.autorizado_ema).toBe(true); // Spravato, 18/12/2019
+    expect(esById.ADP_RAPID_04.autorizado_ema).toBe(true); // Zurzuvae, 17/09/2025
+    expect(esById.ADP_ATYP_05.autorizado_ema).toBe(false); // vilazodona: sin autorización UE
+  });
+});

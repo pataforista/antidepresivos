@@ -99,7 +99,7 @@ export function mountInfoModal() {
           </div>
           <div style="font-size:0.8rem; color:var(--color-text-muted);">
             <strong>${t("Contacto", "Contact")}:</strong><br>
-            <a href="mailto:drceladapsiquiatria@gmail.com" style="color:var(--color-primary); text-decoration:none; font-weight:600;">drceladapsiquiatria@gmail.com</a>
+            <a href="mailto:miniappsminisoluciones@gmail.com" style="color:var(--color-primary); text-decoration:none; font-weight:600;">miniappsminisoluciones@gmail.com</a>
           </div>
           <div style="font-size:0.8rem; color:var(--color-text-muted); margin-top:8px;">
             <strong>${t("Comentarios, dudas o errores", "Comments, questions or errors")}:</strong> ${t("Envía un correo al email anterior con tu consulta.", "Send your query to the email address above.")}

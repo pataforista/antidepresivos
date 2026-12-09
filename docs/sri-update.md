@@ -9,9 +9,11 @@
 
 | Librería | Versión | URL Exacta | Hash SRI (SHA-384) |
 |---|---|---|---|
-| **Chart.js** | `4.4.0` | `https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js` | `sha384-e6nUZLBkQ86NJ6TVVKAeSaK8jWa3NhkYWZFomE39AvDbQWeie9PlQqM3pmYW5d1g` |
+| **Chart.js** | `4.4.0` | `https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js` | `sha384-FcQlsUOd0TJjROrBxhJdUhXTUgNJQxTMcxZe6nHbaEfFL1zjQ+bq/uRoBQxb0KMo` |
 | **ZingTouch** | `1.0.6` | `https://cdn.jsdelivr.net/npm/zingtouch@1.0.6/dist/zingtouch.min.js` | `sha384-E3Fcl5P7FtKlKfVaN2rpNCL9VQ4f7rTIai05xf/I4X7RjqtbQgaMARztc11NLBMU` |
 | **html2pdf.js** | `0.10.1` | `https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js` | `sha384-Yv5O+t3uE3hunW8uyrbpPW3iw6/5/Y7HitWJBLgqfMoA36NogMmy+8wWZMpn3HWc` |
+
+> **Nota:** Chart.js 4.x no publica `chart.umd.min.js`; jsDelivr lo genera al vuelo y su salida puede cambiar, rompiendo el hash. `chart.umd.js` ya viene minificado en el paquete npm y produce un hash estable (verificado contra el tarball de npm, 2026-12-09).
 
 ---
 
@@ -43,13 +45,13 @@ function getSRI(url) {
   });
 }
 
-getSRI('https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js');
+getSRI('https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js');
 ```
 
 3. Actualizar la etiqueta `<script>` en `index.html`:
 ```html
 <script 
-  src="https://cdn.jsdelivr.net/npm/chart.js@<NUEVA_VERSION>/dist/chart.umd.min.js" 
+  src="https://cdn.jsdelivr.net/npm/chart.js@<NUEVA_VERSION>/dist/chart.umd.js" 
   integrity="sha384-<NUEVO_HASH>" 
   crossorigin="anonymous"
 ></script>

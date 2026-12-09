@@ -96,7 +96,7 @@ jurisdicción correspondiente.
 Para solicitudes de uso comercial, colaboración formal o licencias
 específicas, contactar al autor:
 
-**César Celada**
+**César Celada** — miniappsminisoluciones@gmail.com
 
 ---
 
