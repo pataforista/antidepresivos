@@ -1566,7 +1566,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Citalopram; Clomipramine; SSRIs/SNRIs (serotonin syndrome risk); Sympathomimetics",
+      "interacciones_contraindicadas": "Selegiline; Linezolid; Meperidine (pethidine); Tramadol; Dextromethorphan; Citalopram; Clomipramine; SSRIs/SNRIs (serotonin syndrome risk); Sympathomimetics",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -3051,7 +3051,7 @@
       "carga_aec": "Moderate",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "MAOIs; Drugs that lower the seizure threshold",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue; Drugs that lower the seizure threshold",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3137,7 +3137,7 @@
       "carga_aec": "High",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈100 mg",
-      "interacciones_contraindicadas": "MAOIs",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,

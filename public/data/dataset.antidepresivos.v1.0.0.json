@@ -1590,7 +1590,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Citalopram; Clomipramina; ISRS/IRSN (riesgo de síndrome serotoninérgico); Simpaticomiméticos",
+      "interacciones_contraindicadas": "Selegilina; Linezolid; Meperidina; Tramadol; Dextrometorfano; Citalopram; Clomipramina; ISRS/IRSN (riesgo de síndrome serotoninérgico); Simpaticomiméticos",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -3090,7 +3090,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; Fármacos que disminuyen el umbral convulsivo",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Fármacos que disminuyen el umbral convulsivo",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3176,7 +3176,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈100 mg",
-      "interacciones_contraindicadas": "IMAO",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -7442,6 +7442,11 @@
       "id": "INT_040",
       "nombre": "Anticonceptivos orales (disminuye su eficacia)",
       "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_041",
+      "nombre": "Selegilina",
+      "tipo": "farmaco_o_sustancia"
     }
   ],
   "bridge_farmaco_interaccion": [
@@ -7747,6 +7752,26 @@
     },
     {
       "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_041"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_012"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_013"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_014"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
       "interaccion_id": "INT_020"
     },
     {
@@ -8019,11 +8044,27 @@
     },
     {
       "farmaco_id": "ADP_TCA_07",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_07",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_07",
       "interaccion_id": "INT_033"
     },
     {
       "farmaco_id": "ADP_TCA_08",
       "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_08",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_08",
+      "interaccion_id": "INT_007"
     },
     {
       "farmaco_id": "ADP_TCA_09",

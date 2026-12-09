@@ -363,6 +363,16 @@ describe('Interacciones y CYP450 (revisión pre-lanzamiento 2026-12)', () => {
       expect([id, items(enById[id].interacciones_contraindicadas)])
         .toEqual([id, expect.arrayContaining(['Linezolid', 'IV methylene blue', 'Tramadol', 'Dextromethorphan', 'Meperidine (pethidine)'])]);
     }
+    // Pendientes S1 (Opción B): moclobemida según SmPC; maprotilina y amoxapina; dosulepina y lofepramina sin cambio
+    expect(items(esById.ADP_MAOI_05.interacciones_contraindicadas))
+      .toEqual(expect.arrayContaining(['Selegilina', 'Linezolid', 'Meperidina', 'Tramadol', 'Dextrometorfano']));
+    expect(esById.ADP_MAOI_05.interacciones_contraindicadas).not.toMatch(/Azul de metileno/);
+    for (const id of ['ADP_TCA_07', 'ADP_TCA_08']) {
+      expect([id, items(esById[id].interacciones_contraindicadas)]).toEqual([id, expect.arrayContaining(['Linezolid', 'Azul de metileno IV'])]);
+    }
+    for (const id of ['ADP_TCA_09', 'ADP_TCA_10']) {
+      expect([id, esById[id].interacciones_contraindicadas]).toEqual([id, expect.not.stringMatching(/Linezolid|Azul de metileno/)]);
+    }
     // S6: agomelatina sin IMAO
     expect(esById.ADP_ATYP_06.interacciones_contraindicadas).not.toMatch(/IMAO/);
     // C1/C2: aminas terciarias, inhibición débil (no potente) de CYP2C19

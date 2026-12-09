@@ -154,6 +154,16 @@ Nuevo bloque de tests "Interacciones y CYP450":
 - la tabla relacional coincide con el texto, sin duplicados ni entradas huérfanas;
 - las decisiones del Owner (S1, S2, S6, C1–C3).
 
-### Pendiente (no bloqueante)
+### Pendientes de S1, resueltos (Opción B del Owner)
 
-- Maprotilina, amoxapina, dosulepina, lofepramina y moclobemida no listan linezolid ni azul de metileno IV. No formaban parte de la decisión S1; conviene revisarlos con sus fichas.
+Criterio: añadir solo lo que respalda la ficha técnica o fuentes que la resumen de forma uniforme.
+
+| Fármaco | Cambio | Fuente |
+|---|---|---|
+| Moclobemida | Añadidos selegilina, linezolid, meperidina, tramadol y dextrometorfano. Sin azul de metileno IV (no figura en ninguna ficha consultada) | CIMA/AEMPS y Medsafe (verificación del Owner); SmPC de la HPRA (2026); monografía canadiense de Manerix (meperidina) |
+| Maprotilina, amoxapina | Añadidos linezolid y azul de metileno IV | Mayo Clinic, MSKCC, Cleveland Clinic y Drugs.com, que resumen la ficha de EE. UU. de forma uniforme |
+| Dosulepina, lofepramina | Sin cambio | Sus SmPC británicas solo contraindican los IMAO como clase. La FDA (2011) califica de incierto el riesgo con tricíclicos distintos de la clomipramina |
+
+**Asimetría documentada.** Nortriptilina y desipramina sí conservan linezolid y azul de metileno IV, porque sus fichas de la FDA los contraindican expresamente (Pamelor, Norpramin 2018: "Starting … in a patient who is being treated with MAOIs such as linezolid or intravenous methylene blue"). Dosulepina y lofepramina solo se comercializan en el Reino Unido y su ficha no nombra estos agentes. La diferencia refleja las fichas, no un criterio clínico distinto. Conviene revisarla si cambia el etiquetado británico.
+
+**Sin confirmar para la moclobemida:** bupropión y triptanes figuran en la lista británica (emc) de "no coadministrar", pero no se pudo leer el texto completo de la ficha. Quedan fuera hasta que se confirmen.
