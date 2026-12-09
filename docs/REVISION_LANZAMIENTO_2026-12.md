@@ -6,7 +6,7 @@ Revisión asistida por IA. Los cambios en datos clínicos requieren validación 
 
 | Verificación | Resultado |
 |---|---|
-| `npm test` | 139/139 en verde (6 tests nuevos de paridad clínica) |
+| `npm test` | 141/141 en verde (8 tests nuevos de paridad clínica y dosificación) |
 | `npm run lint` | 0 errores, 0 advertencias |
 | `npm run build` | OK; service worker con 27 entradas precacheadas |
 | Prueba de humo en navegador (build de producción, 10 rutas + 45 monografías) | 0 errores de consola; service worker registrado; Chart.js, ZingTouch y html2pdf cargan con SRI válido |
@@ -62,3 +62,21 @@ Revisión asistida por IA. Los cambios en datos clínicos requieren validación 
 - `/farmaco/sertralina` devuelve "No encontrado"; la app solo genera URLs `/farmaco/ADP_*`.
 - La CSP de `_headers` está en `Report-Only`; la meta CSP de `index.html` sí se aplica.
 - Secrets `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`: confirmarlos en GitHub Actions (no se pueden verificar desde aquí).
+
+## 5. Auditoría de dosificación (2026-12-09)
+
+Revisión de `dosis_inicio_adulto`, `rango_terapeutico_adulto`, `dosis_maxima_autorizada` y `titulacion_paso` de los 45 fármacos contra fichas técnicas FDA. 38 fármacos sin discrepancias. Decisiones del Owner:
+
+| # | Decisión | Cambio |
+|---|---|---|
+| 1 | Corregir brexanolona | Esquema FDA de 60 h (30→60→90→60→30 mcg/kg/h); el campo de titulación contenía efectos adversos. Estado FDA: retirado, no disponible en EE. UU. desde 01/01/2025 |
+| 2 | Ficha + nota de práctica | Fenelzina (45 mg/día), tranilcipromina (30 mg/día), trazodona (150 mg/día), imipramina (75 mg/día), amitriptilina (75 mg/día o 50–100 mg al acostarse), con "en la práctica, inicio prudente con…" |
+| 3 | Límite de citalopram | 20 mg/día en > 60 años, insuficiencia hepática o metabolizadores lentos de CYP2C19 (riesgo QT) |
+| 4 | Ambulatorio / hospitalizado | Trazodona 400/600, imipramina 200/300, amitriptilina 150/300, venlafaxina 225/375 mg/día |
+| 5 | Inglés alineado al español | 52 campos de dosis y 11 rangos; corrige paroxetina (EN 60 → 50 mg), amitriptilina (EN 200 → 150 mg ambulatorio), desvenlafaxina (EN 400 → 100 mg) |
+
+Fuentes: ficha FDA de Zulresso (NDA 211371); ficha Pfizer de Nardil; DailyMed (trazodona); ficha FDA de Celexa. Isocarboxazida sin cambios: las fuentes discrepan (10 mg al acostarse frente a 10 mg dos veces al día).
+
+Sin cambios, a criterio del Owner: rango de trazodona 100–300 mg/día (práctica) frente a 150–400 mg/día (ficha).
+
+`datasetParity.test.js` compara ahora las cifras de dosis, rango, máxima y titulación entre idiomas, y fija las decisiones de seguridad.

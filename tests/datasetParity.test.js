@@ -267,4 +267,21 @@ describe('Paridad clínica ES/EN (revisión pre-lanzamiento 2026-12)', () => {
     }
     expect(esById.ADP_ATYP_03.fecha_aprobacion_fda).toBe('1981-12-24'); // Drugs@FDA NDA 018207
   });
+
+  test('cifras de dosis idénticas en ambos idiomas', () => {
+    const nums = (v) => String(v ?? '').match(/\d+(?:\.\d+)?/g) ?? [];
+    for (const id of Object.keys(esById)) {
+      for (const k of ['dosis_inicio_adulto', 'rango_terapeutico_adulto', 'dosis_maxima_autorizada', 'titulacion_paso']) {
+        expect([id, k, nums(enById[id][k])]).toEqual([id, k, nums(esById[id][k])]);
+      }
+    }
+  });
+
+  test('decisiones de dosificación del Owner (2026-12-09)', () => {
+    expect(esById.ADP_SSRI_04.dosis_maxima_autorizada).toMatch(/20 mg\/día en mayores de 60 años/); // FDA, riesgo QT
+    for (const id of ['ADP_ATYP_03', 'ADP_TCA_01', 'ADP_TCA_02', 'ADP_SNRI_01']) {
+      expect([id, /ambulatorio.*hospitalizado/.test(esById[id].dosis_maxima_autorizada)]).toEqual([id, true]);
+    }
+    expect(esById.ADP_RAPID_03.titulacion_paso).toMatch(/^Infusión continua de 60 h/);
+  });
 });
