@@ -54,7 +54,7 @@
       "carga_aec": "None",
       "riesgo_siadh": "None",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; benzodiazepines; opioids; CNS depressants",
+      "interacciones_contraindicadas": "Alcohol; Benzodiazepines; Opioids; CNS depressants",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -145,7 +145,7 @@
       "carga_aec": "None",
       "riesgo_siadh": "None",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; benzodiazepines; opioids; CNS depressants",
+      "interacciones_contraindicadas": "Alcohol; Benzodiazepines; Opioids; CNS depressants",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -236,7 +236,7 @@
       "carga_aec": "None",
       "riesgo_siadh": "None",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; opioids; benzodiazepines; CNS depressants",
+      "interacciones_contraindicadas": "Alcohol; Opioids; Benzodiazepines; CNS depressants",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -322,7 +322,7 @@
       "carga_aec": "None",
       "riesgo_siadh": "None",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; opioids; benzodiazepines; CYP3A4 inhibitors; CNS depressants",
+      "interacciones_contraindicadas": "Alcohol; Opioids; Benzodiazepines; Strong CYP3A4 inhibitors; CNS depressants",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -408,7 +408,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "≈150 mg",
-      "interacciones_contraindicadas": "MAOIs; Seizure disorders; Eating disorders (Bulimia/Anorexia); Alcohol/Sedative withdrawal",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue; Excessive alcohol",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -499,7 +499,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "≈30 mg",
-      "interacciones_contraindicadas": "MAOIs",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -590,7 +590,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈150 mg",
-      "interacciones_contraindicadas": "MAOIs; CYP3A4 strong inhibitors/inducers",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -681,7 +681,7 @@
       "carga_aec": "None",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈10 mg",
-      "interacciones_contraindicadas": "MAOIs; Linezolid; Methylene Blue IV",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -736,7 +736,7 @@
       "excrecion_fecal": "99",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP3A4",
-      "inhibicion_enzimatica_relevante": "None",
+      "inhibicion_enzimatica_relevante": "CYP2C8: inhibitor",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "N/A",
       "polimorfismos_relevantes": "CYP3A4 variability",
@@ -772,7 +772,7 @@
       "carga_aec": "None",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈20 mg",
-      "interacciones_contraindicadas": "MAOIs",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -858,7 +858,7 @@
       "carga_aec": "None",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "≈25 mg",
-      "interacciones_contraindicadas": "Potent CYP1A2 inhibitors (Ciprofloxacin, Fluvoxamine)",
+      "interacciones_contraindicadas": "Strong CYP1A2 inhibitors (fluvoxamine, ciprofloxacin)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1126,7 +1126,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "≈8 mg",
-      "interacciones_contraindicadas": "MAOIs; dual tricyclic antidepressants (caution)",
+      "interacciones_contraindicadas": "MAOIs; Dual-acting tricyclic antidepressants (caution)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1217,7 +1217,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Tyramine-rich foods; Sympathomimetics; SSRIs; SNRIs; TCAs; Pethidine; Dextromethorphan",
+      "interacciones_contraindicadas": "Another MAOI; Linezolid; IV methylene blue; Meperidine (pethidine); Tramadol; Dextromethorphan; Sympathomimetics; SSRIs/SNRIs/TCAs without washout; Tyramine (dietary)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -1308,7 +1308,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Sympathomimetics; Tyramine; SSRIs; SNRIs",
+      "interacciones_contraindicadas": "Another MAOI; Linezolid; IV methylene blue; Meperidine (pethidine); Tramadol; Dextromethorphan; Sympathomimetics; SSRIs/SNRIs/TCAs without washout; Tyramine (dietary)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1394,7 +1394,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Sympathomimetics; Tyramine; SSRIs; SNRIs",
+      "interacciones_contraindicadas": "Another MAOI; Linezolid; IV methylene blue; Meperidine (pethidine); Tramadol; Dextromethorphan; Sympathomimetics; SSRIs/SNRIs/TCAs without washout; Tyramine (dietary)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -1480,7 +1480,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Sympathomimetics; SSRIs; SNRIs; Pethidine; Cyclobenzaprine",
+      "interacciones_contraindicadas": "Another MAOI; Linezolid; IV methylene blue; Meperidine (pethidine); Tramadol; Dextromethorphan; Cyclobenzaprine; Sympathomimetics; SSRIs/SNRIs/TCAs without washout; Tyramine (only at ≥9 mg/24 h)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1566,7 +1566,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Citalopram; Clomipramine; SSRIs/SNRIs (Risk of Serotonin Syndrome); Sympathomimetics",
+      "interacciones_contraindicadas": "Citalopram; Clomipramine; SSRIs/SNRIs (serotonin syndrome risk); Sympathomimetics",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1616,7 +1616,7 @@
       "excrecion_fecal": "45",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2B6; CYP2C19; CYP3A4",
-      "inhibicion_enzimatica_relevante": "Weak CYP2D6; Weak CYP2C19",
+      "inhibicion_enzimatica_relevante": "Moderate CYP2D6 inhibitor (dose-dependent)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Desmethylsertraline",
       "polimorfismos_relevantes": "CYP2C19 (variability in exposure)",
@@ -1652,7 +1652,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "High",
       "equiv_fluoxetina": "≈50 mg",
-      "interacciones_contraindicadas": "MAOIs; Pimozide",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue; Pimozide",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1707,7 +1707,7 @@
       "excrecion_fecal": "15",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C19",
-      "inhibicion_enzimatica_relevante": "Strong CYP2D6; Moderate CYP3A4",
+      "inhibicion_enzimatica_relevante": "Strong CYP2D6 inhibitor; strong CYP2C19 inhibitor (norfluoxetine)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Norfluoxetine",
       "polimorfismos_relevantes": "CYP2D6 variability",
@@ -1743,7 +1743,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "High",
       "equiv_fluoxetina": "20 mg (reference)",
-      "interacciones_contraindicadas": "MAOIs; Pimozide; Thioridazine",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue; Pimozide; Thioridazine",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1834,7 +1834,7 @@
       "carga_aec": "Moderate",
       "riesgo_siadh": "High",
       "equiv_fluoxetina": "≈20 mg",
-      "interacciones_contraindicadas": "MAOIs; Thioridazine",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue; Thioridazine",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -1889,7 +1889,7 @@
       "excrecion_fecal": "88",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2C19; CYP3A4; CYP2D6",
-      "inhibicion_enzimatica_relevante": "Weak CYP2D6 inhibitor",
+      "inhibicion_enzimatica_relevante": "CYP2D6: weak inhibitor",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Desmethylcitalopram",
       "polimorfismos_relevantes": "CYP2C19 variability",
@@ -1925,7 +1925,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "High",
       "equiv_fluoxetina": "≈20 mg",
-      "interacciones_contraindicadas": "MAOIs; Pimozide; Linezolid; Methylene Blue; Dapoxetine",
+      "interacciones_contraindicadas": "MAOIs; Pimozide; Linezolid; IV methylene blue; Dapoxetine",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1980,7 +1980,7 @@
       "excrecion_fecal": "90",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2C19; CYP3A4; CYP2D6",
-      "inhibicion_enzimatica_relevante": "None/Weak",
+      "inhibicion_enzimatica_relevante": "CYP2D6: weak inhibitor",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "S-desmethylcitalopram",
       "polimorfismos_relevantes": "CYP2C19 variability",
@@ -2016,7 +2016,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "High",
       "equiv_fluoxetina": "≈10 mg",
-      "interacciones_contraindicadas": "MAOIs",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2107,7 +2107,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "High",
       "equiv_fluoxetina": "≈100 mg",
-      "interacciones_contraindicadas": "MAOIs; Tizanidine; Terfenadine; Astemizole",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue; Tizanidine; Terfenadine; Astemizole",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2184,7 +2184,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "High",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "MAOIs; Risk of cardiac arrhythmia; Uncontrolled hypertension",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue; High risk of cardiac arrhythmia; Uncontrolled hypertension",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2239,7 +2239,7 @@
       "excrecion_fecal": "55",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "Metabolized via conjugation (UGT) and CYP3A4",
-      "inhibicion_enzimatica_relevante": "None",
+      "inhibicion_enzimatica_relevante": "None relevant (mainly UGT conjugation)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "N/A",
       "polimorfismos_relevantes": "Minimal CYP impact",
@@ -2275,7 +2275,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈50 mg",
-      "interacciones_contraindicadas": "MAOIs",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2352,7 +2352,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "High",
       "equiv_fluoxetina": "≈60 mg",
-      "interacciones_contraindicadas": "MAOIs; Thioridazine; Uncontrolled narrow-angle glaucoma; Strong CYP1A2 inhibitors (fluvoxamine, ciprofloxacin)",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue; Thioridazine; Uncontrolled narrow-angle glaucoma; Strong CYP1A2 inhibitors (fluvoxamine, ciprofloxacin)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2407,7 +2407,7 @@
       "excrecion_fecal": "40",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP3A4",
-      "inhibicion_enzimatica_relevante": "None",
+      "inhibicion_enzimatica_relevante": "None relevant (CYP3A4 substrate)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "N/A",
       "polimorfismos_relevantes": "CYP3A4 variability",
@@ -2443,7 +2443,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈80 mg",
-      "interacciones_contraindicadas": "MAOIs; linezolid; methylene blue IV",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2484,7 +2484,7 @@
       "excrecion_fecal": "20",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2D6; CYP1A2; CYP3A4",
-      "inhibicion_enzimatica_relevante": "None",
+      "inhibicion_enzimatica_relevante": "CYP2C19: weak inhibitor; CYP1A2: weak inhibitor; substrate of CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Desipramine",
       "polimorfismos_relevantes": "CYP2D6 variability",
@@ -2520,7 +2520,7 @@
       "carga_aec": "High",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "MAOIs",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -2570,7 +2570,7 @@
       "excrecion_fecal": "20",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C19; CYP3A4",
-      "inhibicion_enzimatica_relevante": "None",
+      "inhibicion_enzimatica_relevante": "CYP2C19: weak inhibitor; CYP1A2: weak inhibitor; substrate of CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Nortriptyline",
       "polimorfismos_relevantes": "CYP2D6/CYP2C19 variability",
@@ -2606,7 +2606,7 @@
       "carga_aec": "High",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "MAOIs; Recovery phase of MI; Arrhythmias; Linezolid; Methylene Blue IV",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue; Recovery phase after myocardial infarction",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -2661,7 +2661,7 @@
       "excrecion_fecal": "10",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2D6",
-      "inhibicion_enzimatica_relevante": "None",
+      "inhibicion_enzimatica_relevante": "None relevant (CYP2D6 substrate)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "N/A",
       "polimorfismos_relevantes": "CYP2D6 variability",
@@ -2697,7 +2697,7 @@
       "carga_aec": "Moderate",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈50 mg",
-      "interacciones_contraindicadas": "MAOIs",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2783,7 +2783,7 @@
       "carga_aec": "Moderate",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "MAOIs; linezolid; IV methylene blue",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2838,7 +2838,7 @@
       "excrecion_fecal": "30",
       "linealidad_farmacocinetica": "Functionally non-linear (CYP2D6 dependent)",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C19",
-      "inhibicion_enzimatica_relevante": "CYP2C19: inhibitor; CYP2D6: inhibitor; CYP1A2: inhibitor; CYP3A4: inhibitor; CYP2C9: inhibitor",
+      "inhibicion_enzimatica_relevante": "CYP2C19: weak inhibitor; CYP1A2: weak inhibitor; substrate of CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Nordoxepin",
       "polimorfismos_relevantes": "CYP2D6; CYP2C19 (exposure variability)",
@@ -2874,7 +2874,7 @@
       "carga_aec": "High",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "MAOIs; linezolid; IV methylene blue",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -2929,7 +2929,7 @@
       "excrecion_fecal": "40",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2D6; CYP1A2; CYP2C19",
-      "inhibicion_enzimatica_relevante": "None",
+      "inhibicion_enzimatica_relevante": "CYP2C19: weak inhibitor; CYP1A2: weak inhibitor; substrate of CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Desmethylclomipramine",
       "polimorfismos_relevantes": "CYP2D6 variability",
@@ -2965,7 +2965,7 @@
       "carga_aec": "High",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "MAOIs; Antihypertensives (Guanethidine)",
+      "interacciones_contraindicadas": "MAOIs; Linezolid; IV methylene blue",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3051,7 +3051,7 @@
       "carga_aec": "Moderate",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "MAOIs; drugs that lower the seizure threshold",
+      "interacciones_contraindicadas": "MAOIs; Drugs that lower the seizure threshold",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3223,7 +3223,7 @@
       "carga_aec": "High",
       "riesgo_siadh": "Moderate",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "MAOIs; Recovery phase of MI",
+      "interacciones_contraindicadas": "MAOIs; Recovery phase after myocardial infarction",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3395,7 +3395,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "None absolute (caution with CYP inhibitors)",
+      "interacciones_contraindicadas": "No absolute contraindications (caution with CYP inhibitors)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -3481,7 +3481,7 @@
       "carga_aec": "Moderate",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Potent CYP3A4 inhibitors",
+      "interacciones_contraindicadas": "Strong CYP3A4 inhibitors",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3567,7 +3567,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Potent CYP2D6/3A4 inhibitors",
+      "interacciones_contraindicadas": "Strong CYP2D6/3A4 inhibitors",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -3653,7 +3653,7 @@
       "carga_aec": "None",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "NSAIDs; thiazide diuretics; ACE inhibitors (↑lithium levels)",
+      "interacciones_contraindicadas": "NSAIDs; Thiazide diuretics; ACE inhibitors (↑ lithium levels)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3762,7 +3762,8 @@
           }
         ]
       },
-      "sustrato_enzimatico_principal": "Tissue deiodination (non-CYP)"
+      "sustrato_enzimatico_principal": "Tissue deiodination (non-CYP)",
+      "inhibicion_enzimatica_relevante": "None"
     },
     {
       "id_farmaco": "ADP_AUG_06",
@@ -3818,7 +3819,7 @@
       "carga_aec": "None",
       "riesgo_siadh": "None",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Oral contraceptives (reduces their efficacy)",
+      "interacciones_contraindicadas": "Oral contraceptives (reduced efficacy)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,

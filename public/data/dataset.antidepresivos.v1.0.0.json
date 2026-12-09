@@ -54,7 +54,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Nula",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; benzodiacepinas; opioides; depresores SNC",
+      "interacciones_contraindicadas": "Alcohol; Benzodiacepinas; Opioides; Depresores del SNC",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -144,7 +144,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Nula",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; benzodiacepinas; opioides; depresores SNC",
+      "interacciones_contraindicadas": "Alcohol; Benzodiacepinas; Opioides; Depresores del SNC",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -234,7 +234,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Nula",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; opioides; benzodiacepinas; depresores SNC",
+      "interacciones_contraindicadas": "Alcohol; Opioides; Benzodiacepinas; Depresores del SNC",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": null,
@@ -326,7 +326,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Nula",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; opioides; benzodiacepinas; inhibidores CYP3A4; depresores SNC",
+      "interacciones_contraindicadas": "Alcohol; Opioides; Benzodiacepinas; Inhibidores potentes de CYP3A4; Depresores del SNC",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -417,7 +417,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "≈150 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV; alcohol en exceso",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Alcohol en exceso",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 0,
@@ -508,7 +508,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "≈30 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -599,7 +599,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈150 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -690,7 +690,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈10 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -781,7 +781,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈20 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -872,7 +872,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "≈25 mg",
-      "interacciones_contraindicadas": "IMAO; fluvoxamina; ciprofloxacino",
+      "interacciones_contraindicadas": "Inhibidores potentes de CYP1A2 (fluvoxamina, ciprofloxacino)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 0,
@@ -1140,7 +1140,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "≈8 mg",
-      "interacciones_contraindicadas": "IMAO; antidepresivos tricíclicos duales (precaución)",
+      "interacciones_contraindicadas": "IMAO; Antidepresivos tricíclicos duales (precaución)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1231,7 +1231,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "IMAO concomitante; linezolid; azul de metileno IV; meperidina; tramadol; dextrometorfano; simpaticomiméticos; ISRS/IRSN/ATC sin lavado; tiramina",
+      "interacciones_contraindicadas": "IMAO concomitante; Linezolid; Azul de metileno IV; Meperidina; Tramadol; Dextrometorfano; Simpaticomiméticos; ISRS/IRSN/ATC sin lavado; Tiramina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -1322,7 +1322,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "IMAO concomitante; linezolid; azul de metileno IV; meperidina; tramadol; dextrometorfano; simpaticomiméticos; ISRS/IRSN/ATC sin lavado; tiramina",
+      "interacciones_contraindicadas": "IMAO concomitante; Linezolid; Azul de metileno IV; Meperidina; Tramadol; Dextrometorfano; Simpaticomiméticos; ISRS/IRSN/ATC sin lavado; Tiramina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1413,7 +1413,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "IMAO concomitante; linezolid; azul de metileno IV; meperidina; tramadol; dextrometorfano; simpaticomiméticos; ISRS/IRSN/ATC sin lavado; tiramina",
+      "interacciones_contraindicadas": "IMAO concomitante; Linezolid; Azul de metileno IV; Meperidina; Tramadol; Dextrometorfano; Simpaticomiméticos; ISRS/IRSN/ATC sin lavado; Tiramina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -1499,7 +1499,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "IMAO concomitante; linezolid; azul de metileno IV; meperidina; tramadol; dextrometorfano; simpaticomiméticos; ISRS/IRSN/ATC sin lavado; tiramina (solo ≥9 mg/24 h)",
+      "interacciones_contraindicadas": "IMAO concomitante; Linezolid; Azul de metileno IV; Meperidina; Tramadol; Dextrometorfano; Ciclobenzaprina; Simpaticomiméticos; ISRS/IRSN/ATC sin lavado; Tiramina (solo ≥9 mg/24 h)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1640,7 +1640,7 @@
       "excrecion_fecal": "0.6",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2B6; CYP2C19; CYP2D6",
-      "inhibicion_enzimatica_relevante": "Inhibidor moderado CYP2D6",
+      "inhibicion_enzimatica_relevante": "Inhibidor moderado CYP2D6 (dependiente de dosis)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Desmetilsertralina",
       "polimorfismos_relevantes": "Polimorfismos CYP2C19 relevantes",
@@ -1675,7 +1675,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈50 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Pimozida",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Pimozida",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1731,7 +1731,7 @@
       "excrecion_fecal": "0.5",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C9",
-      "inhibicion_enzimatica_relevante": "Inhibidor potente CYP2D6",
+      "inhibicion_enzimatica_relevante": "Inhibidor potente CYP2D6; inhibidor potente CYP2C19 (norfluoxetina)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Norfluoxetina",
       "polimorfismos_relevantes": "Polimorfismos CYP2D6 relevantes",
@@ -1767,7 +1767,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "20 mg (referencia)",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Pimozida; Tioridazina",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Pimozida; Tioridazina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1858,7 +1858,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈20 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Tioridazina",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Tioridazina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -1913,7 +1913,7 @@
       "excrecion_fecal": "0.6",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2C19; CYP3A4",
-      "inhibicion_enzimatica_relevante": "Mínima",
+      "inhibicion_enzimatica_relevante": "CYP2D6: inhibidor débil",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
       "polimorfismos_relevantes": "Polimorfismos CYP2C19 relevantes",
@@ -1949,7 +1949,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈20 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Pimozida; Linezolid; Azul de metileno; Dapoxetina",
+      "interacciones_contraindicadas": "IMAO; Pimozida; Linezolid; Azul de metileno IV; Dapoxetina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2004,7 +2004,7 @@
       "excrecion_fecal": "0.6",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2C19; CYP3A4",
-      "inhibicion_enzimatica_relevante": "Mínima",
+      "inhibicion_enzimatica_relevante": "CYP2D6: inhibidor débil",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
       "polimorfismos_relevantes": "Polimorfismos CYP2C19 relevantes",
@@ -2040,7 +2040,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈10 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO)",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2131,7 +2131,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈100 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Tizanidina; Terfenadina; Astemizol",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Tizanidina; Terfenadina; Astemizol",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2208,7 +2208,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAOs); Riesgo de arritmia cardíaca; Hipertensión no controlada",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Riesgo de arritmia cardíaca; Hipertensión no controlada",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2263,7 +2263,7 @@
       "excrecion_fecal": "19",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "UGT; CYP3A4",
-      "inhibicion_enzimatica_relevante": "CYP2D6: inhibidor débil",
+      "inhibicion_enzimatica_relevante": "Nula relevante (metabolismo principal por conjugación UGT)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
       "polimorfismos_relevantes": "Variabilidad menor (no CYP2D6-dependiente)",
@@ -2299,7 +2299,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈50 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAOs)",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2376,7 +2376,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈60 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Tioridazina; Glaucoma de ángulo estrecho no controlado; Inhibidores potentes de CYP1A2 (fluvoxamina, ciprofloxacino)",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Tioridazina; Glaucoma de ángulo estrecho no controlado; Inhibidores potentes de CYP1A2 (fluvoxamina, ciprofloxacino)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2431,7 +2431,7 @@
       "excrecion_fecal": "22",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP3A4",
-      "inhibicion_enzimatica_relevante": "CYP2D6: inhibidor débil",
+      "inhibicion_enzimatica_relevante": "Nula relevante (sustrato de CYP3A4)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
       "polimorfismos_relevantes": "No",
@@ -2467,7 +2467,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈80 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2508,7 +2508,7 @@
       "excrecion_fecal": "30",
       "linealidad_farmacocinetica": "Funcionalmente no lineal (dependiente CYP2D6)",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C19",
-      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor potente; CYP2D6: inhibidor; CYP1A2: inhibidor; CYP3A4: inhibidor",
+      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor débil; CYP1A2: inhibidor débil; sustrato de CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Desipramina",
       "polimorfismos_relevantes": "CYP2D6 (PM/UM: variabilidad exposición; riesgo toxicidad/ineficacia)",
@@ -2544,7 +2544,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -2599,7 +2599,7 @@
       "excrecion_fecal": "30",
       "linealidad_farmacocinetica": "Funcionalmente no lineal (dependiente CYP2D6)",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C19",
-      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor potente; CYP2D6: inhibidor; CYP1A2: inhibidor; CYP2C9: inhibidor; CYP3A4: inhibidor",
+      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor débil; CYP1A2: inhibidor débil; sustrato de CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Nortriptilina",
       "polimorfismos_relevantes": "CYP2D6; CYP2C19 (amitriptilina profármaco funcional parcial vía nortriptilina)",
@@ -2635,7 +2635,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Fase de recuperación del infarto de miocardio",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -2690,7 +2690,7 @@
       "excrecion_fecal": "30",
       "linealidad_farmacocinetica": "Funcionalmente no lineal (dependiente CYP2D6)",
       "sustrato_enzimatico_principal": "CYP2D6",
-      "inhibicion_enzimatica_relevante": "CYP2D6: inhibidor débil",
+      "inhibicion_enzimatica_relevante": "Nula relevante (sustrato de CYP2D6)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
       "polimorfismos_relevantes": "CYP2D6 (PM/UM: variabilidad exposición; riesgo toxicidad/ineficacia)",
@@ -2726,7 +2726,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈50 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -2817,7 +2817,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2872,7 +2872,7 @@
       "excrecion_fecal": "30",
       "linealidad_farmacocinetica": "Funcionalmente no lineal (dependiente CYP2D6)",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C19",
-      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor; CYP2D6: inhibidor; CYP1A2: inhibidor; CYP3A4: inhibidor; CYP2C9: inhibidor",
+      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor débil; CYP1A2: inhibidor débil; sustrato de CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Nordoxepina",
       "polimorfismos_relevantes": "CYP2D6; CYP2C19 (variabilidad exposición)",
@@ -2908,7 +2908,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -2963,7 +2963,7 @@
       "excrecion_fecal": "30",
       "linealidad_farmacocinetica": "Funcionalmente no lineal (dependiente CYP2D6)",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C19",
-      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor potente; CYP2D6: inhibidor; CYP1A2: inhibidor; CYP3A4: inhibidor",
+      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor débil; CYP1A2: inhibidor débil; sustrato de CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Desmetilclomipramina",
       "polimorfismos_relevantes": "CYP2D6; CYP2C19 (variabilidad; riesgo toxicidad)",
@@ -2999,7 +2999,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3090,7 +3090,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; fármacos que disminuyen umbral convulsivo",
+      "interacciones_contraindicadas": "IMAO; Fármacos que disminuyen el umbral convulsivo",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3262,7 +3262,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; fase de recuperación del infarto de miocardio",
+      "interacciones_contraindicadas": "IMAO; Fase de recuperación del infarto de miocardio",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3348,7 +3348,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈140 mg",
-      "interacciones_contraindicadas": "IMAO; enfermedad hepática",
+      "interacciones_contraindicadas": "IMAO; Enfermedad hepática",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -3434,7 +3434,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Nula absoluta (precaución con inhibidores CYP)",
+      "interacciones_contraindicadas": "Sin contraindicaciones absolutas (precaución con inhibidores de CYP)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -3520,7 +3520,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Inhibidores potentes CYP3A4",
+      "interacciones_contraindicadas": "Inhibidores potentes de CYP3A4",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3606,7 +3606,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Inhibidores potentes CYP2D6/3A4",
+      "interacciones_contraindicadas": "Inhibidores potentes de CYP2D6/3A4",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -3801,7 +3801,8 @@
           }
         ]
       },
-      "sustrato_enzimatico_principal": "Desyodación tisular (no CYP)"
+      "sustrato_enzimatico_principal": "Desyodación tisular (no CYP)",
+      "inhibicion_enzimatica_relevante": "Nula"
     },
     {
       "id_farmaco": "ADP_AUG_06",
@@ -7239,143 +7240,208 @@
   "interacciones": [
     {
       "id": "INT_000",
-      "nombre": "Alcohol"
+      "nombre": "Alcohol",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_001",
-      "nombre": "benzodiacepinas"
+      "nombre": "Benzodiacepinas",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_002",
-      "nombre": "opioides"
+      "nombre": "Opioides",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_003",
-      "nombre": "depresores SNC"
+      "nombre": "Depresores del SNC",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_004",
-      "nombre": "Bajo"
+      "nombre": "Inhibidores potentes de CYP3A4",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_005",
-      "nombre": "inhibidores CYP3A4"
+      "nombre": "IMAO",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_006",
-      "nombre": "IMAO"
+      "nombre": "Linezolid",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_007",
-      "nombre": "linezolid"
+      "nombre": "Azul de metileno IV",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_008",
-      "nombre": "azul de metileno IV"
+      "nombre": "Alcohol en exceso",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_009",
-      "nombre": "alcohol en exceso"
+      "nombre": "Inhibidores potentes de CYP1A2 (fluvoxamina, ciprofloxacino)",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_010",
-      "nombre": "fluvoxamina"
+      "nombre": "Antidepresivos tricíclicos duales (precaución)",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_011",
-      "nombre": "ciprofloxacino"
+      "nombre": "IMAO concomitante",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_012",
-      "nombre": "IMAO concomitante"
+      "nombre": "Meperidina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_013",
-      "nombre": "meperidina"
+      "nombre": "Tramadol",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_014",
-      "nombre": "tramadol"
+      "nombre": "Dextrometorfano",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_015",
-      "nombre": "dextrometorfano"
+      "nombre": "Simpaticomiméticos",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_016",
-      "nombre": "simpaticomiméticos"
+      "nombre": "ISRS/IRSN/ATC sin lavado",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_017",
-      "nombre": "ISRS/IRSN/ATC sin lavado"
+      "nombre": "Tiramina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_018",
-      "nombre": "tiramina"
+      "nombre": "Ciclobenzaprina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_019",
-      "nombre": "tiramina (solo ≥9 mg/24 h)"
+      "nombre": "Tiramina (solo ≥9 mg/24 h)",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_020",
-      "nombre": "Inhibidores de la Monoaminooxidasa (IMAO)"
+      "nombre": "Citalopram",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_021",
-      "nombre": "Pimozida"
+      "nombre": "Clomipramina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_022",
-      "nombre": "Tioridazina"
+      "nombre": "ISRS/IRSN (riesgo de síndrome serotoninérgico)",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_023",
-      "nombre": "Linezolid"
+      "nombre": "Pimozida",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_024",
-      "nombre": "Azul de metileno"
+      "nombre": "Tioridazina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_025",
-      "nombre": "Uroquinasa"
+      "nombre": "Dapoxetina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_026",
-      "nombre": "Dapoxetina"
+      "nombre": "Tizanidina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_027",
-      "nombre": "Tizanidina"
+      "nombre": "Terfenadina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_028",
-      "nombre": "Terfenadina"
+      "nombre": "Astemizol",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_029",
-      "nombre": "Astemizol"
+      "nombre": "Riesgo de arritmia cardíaca",
+      "tipo": "condicion_clinica"
     },
     {
       "id": "INT_030",
-      "nombre": "Inhibidores de la Monoaminooxidasa (IMAOs)"
+      "nombre": "Hipertensión no controlada",
+      "tipo": "condicion_clinica"
     },
     {
       "id": "INT_031",
-      "nombre": "Riesgo de arritmia cardíaca"
+      "nombre": "Glaucoma de ángulo estrecho no controlado",
+      "tipo": "condicion_clinica"
     },
     {
       "id": "INT_032",
-      "nombre": "Hipertensión no controlada"
+      "nombre": "Fase de recuperación del infarto de miocardio",
+      "tipo": "condicion_clinica"
     },
     {
       "id": "INT_033",
-      "nombre": "Glaucoma de ángulo estrecho no controlado"
+      "nombre": "Fármacos que disminuyen el umbral convulsivo",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_034",
-      "nombre": "Inhibidores potentes de CYP1A2 (fluvoxamina, ciprofloxacino)"
+      "nombre": "Enfermedad hepática",
+      "tipo": "condicion_clinica"
+    },
+    {
+      "id": "INT_035",
+      "nombre": "Inhibidores potentes de CYP2D6/3A4",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_036",
+      "nombre": "AINEs",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_037",
+      "nombre": "Diuréticos tiazídicos",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_038",
+      "nombre": "IECAs (↑niveles litio)",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_039",
+      "nombre": "Anticoagulantes (precaución)",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_040",
+      "nombre": "Anticonceptivos orales (disminuye su eficacia)",
+      "tipo": "farmaco_o_sustancia"
     }
   ],
   "bridge_farmaco_interaccion": [
@@ -7397,7 +7463,35 @@
     },
     {
       "farmaco_id": "ADP_RAPID_02",
-      "interaccion_id": "INT_004"
+      "interaccion_id": "INT_000"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_02",
+      "interaccion_id": "INT_001"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_02",
+      "interaccion_id": "INT_002"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_02",
+      "interaccion_id": "INT_003"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_03",
+      "interaccion_id": "INT_000"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_03",
+      "interaccion_id": "INT_002"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_03",
+      "interaccion_id": "INT_001"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_03",
+      "interaccion_id": "INT_003"
     },
     {
       "farmaco_id": "ADP_RAPID_04",
@@ -7413,7 +7507,7 @@
     },
     {
       "farmaco_id": "ADP_RAPID_04",
-      "interaccion_id": "INT_005"
+      "interaccion_id": "INT_004"
     },
     {
       "farmaco_id": "ADP_RAPID_04",
@@ -7421,6 +7515,10 @@
     },
     {
       "farmaco_id": "ADP_ATYP_01",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_01",
       "interaccion_id": "INT_006"
     },
     {
@@ -7432,92 +7530,88 @@
       "interaccion_id": "INT_008"
     },
     {
-      "farmaco_id": "ADP_ATYP_01",
+      "farmaco_id": "ADP_ATYP_02",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_02",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_02",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_03",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_03",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_03",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_04",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_04",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_04",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_05",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_05",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_05",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_06",
       "interaccion_id": "INT_009"
     },
     {
-      "farmaco_id": "ADP_ATYP_02",
-      "interaccion_id": "INT_006"
+      "farmaco_id": "ADP_ATYP_07",
+      "interaccion_id": "INT_005"
     },
     {
-      "farmaco_id": "ADP_ATYP_02",
-      "interaccion_id": "INT_007"
+      "farmaco_id": "ADP_ATYP_08",
+      "interaccion_id": "INT_005"
     },
     {
-      "farmaco_id": "ADP_ATYP_02",
-      "interaccion_id": "INT_008"
+      "farmaco_id": "ADP_NRI_01",
+      "interaccion_id": "INT_005"
     },
     {
-      "farmaco_id": "ADP_ATYP_03",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_03",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_03",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_04",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_04",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_04",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_05",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_05",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_05",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_06",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_06",
+      "farmaco_id": "ADP_NRI_01",
       "interaccion_id": "INT_010"
     },
     {
-      "farmaco_id": "ADP_ATYP_06",
+      "farmaco_id": "ADP_MAOI_01",
       "interaccion_id": "INT_011"
     },
     {
-      "farmaco_id": "ADP_ATYP_07",
+      "farmaco_id": "ADP_MAOI_01",
       "interaccion_id": "INT_006"
     },
     {
-      "farmaco_id": "ADP_ATYP_07",
+      "farmaco_id": "ADP_MAOI_01",
       "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_07",
-      "interaccion_id": "INT_008"
     },
     {
       "farmaco_id": "ADP_MAOI_01",
       "interaccion_id": "INT_012"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_01",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_01",
-      "interaccion_id": "INT_008"
     },
     {
       "farmaco_id": "ADP_MAOI_01",
@@ -7540,152 +7634,188 @@
       "interaccion_id": "INT_017"
     },
     {
-      "farmaco_id": "ADP_MAOI_01",
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_011"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_012"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_013"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_014"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_015"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_016"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_017"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_011"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_012"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_013"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_014"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_015"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_016"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_017"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_011"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_012"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_013"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_014"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
       "interaccion_id": "INT_018"
     },
     {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_012"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_013"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_014"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_015"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_016"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_017"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_018"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_012"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_013"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_014"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_015"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_016"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_017"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_018"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_012"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_013"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_014"
-    },
-    {
       "farmaco_id": "ADP_MAOI_04",
       "interaccion_id": "INT_015"
     },
     {
       "farmaco_id": "ADP_MAOI_04",
       "interaccion_id": "INT_016"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_017"
     },
     {
       "farmaco_id": "ADP_MAOI_04",
       "interaccion_id": "INT_019"
     },
     {
-      "farmaco_id": "ADP_SSRI_01",
+      "farmaco_id": "ADP_MAOI_05",
       "interaccion_id": "INT_020"
     },
     {
-      "farmaco_id": "ADP_SSRI_01",
+      "farmaco_id": "ADP_MAOI_05",
       "interaccion_id": "INT_021"
     },
     {
-      "farmaco_id": "ADP_SSRI_02",
-      "interaccion_id": "INT_020"
-    },
-    {
-      "farmaco_id": "ADP_SSRI_02",
-      "interaccion_id": "INT_021"
-    },
-    {
-      "farmaco_id": "ADP_SSRI_02",
+      "farmaco_id": "ADP_MAOI_05",
       "interaccion_id": "INT_022"
     },
     {
-      "farmaco_id": "ADP_SSRI_03",
-      "interaccion_id": "INT_020"
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_015"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_01",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_01",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_01",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_01",
+      "interaccion_id": "INT_023"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_02",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_02",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_02",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_02",
+      "interaccion_id": "INT_023"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_02",
+      "interaccion_id": "INT_024"
     },
     {
       "farmaco_id": "ADP_SSRI_03",
-      "interaccion_id": "INT_022"
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_03",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_03",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_03",
+      "interaccion_id": "INT_024"
     },
     {
       "farmaco_id": "ADP_SSRI_04",
-      "interaccion_id": "INT_020"
-    },
-    {
-      "farmaco_id": "ADP_SSRI_04",
-      "interaccion_id": "INT_021"
+      "interaccion_id": "INT_005"
     },
     {
       "farmaco_id": "ADP_SSRI_04",
@@ -7693,23 +7823,43 @@
     },
     {
       "farmaco_id": "ADP_SSRI_04",
-      "interaccion_id": "INT_024"
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_04",
+      "interaccion_id": "INT_007"
     },
     {
       "farmaco_id": "ADP_SSRI_04",
       "interaccion_id": "INT_025"
     },
     {
-      "farmaco_id": "ADP_SSRI_04",
-      "interaccion_id": "INT_026"
+      "farmaco_id": "ADP_SSRI_05",
+      "interaccion_id": "INT_005"
     },
     {
       "farmaco_id": "ADP_SSRI_05",
-      "interaccion_id": "INT_020"
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_05",
+      "interaccion_id": "INT_007"
     },
     {
       "farmaco_id": "ADP_SSRI_06",
-      "interaccion_id": "INT_020"
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_06",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_06",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_06",
+      "interaccion_id": "INT_026"
     },
     {
       "farmaco_id": "ADP_SSRI_06",
@@ -7720,7 +7870,19 @@
       "interaccion_id": "INT_028"
     },
     {
-      "farmaco_id": "ADP_SSRI_06",
+      "farmaco_id": "ADP_SNRI_01",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_01",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_01",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_01",
       "interaccion_id": "INT_029"
     },
     {
@@ -7728,132 +7890,188 @@
       "interaccion_id": "INT_030"
     },
     {
-      "farmaco_id": "ADP_SNRI_01",
-      "interaccion_id": "INT_031"
-    },
-    {
-      "farmaco_id": "ADP_SNRI_01",
-      "interaccion_id": "INT_032"
+      "farmaco_id": "ADP_SNRI_02",
+      "interaccion_id": "INT_005"
     },
     {
       "farmaco_id": "ADP_SNRI_02",
-      "interaccion_id": "INT_030"
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_02",
+      "interaccion_id": "INT_007"
     },
     {
       "farmaco_id": "ADP_SNRI_03",
-      "interaccion_id": "INT_020"
+      "interaccion_id": "INT_005"
     },
     {
       "farmaco_id": "ADP_SNRI_03",
-      "interaccion_id": "INT_022"
+      "interaccion_id": "INT_006"
     },
     {
       "farmaco_id": "ADP_SNRI_03",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_03",
+      "interaccion_id": "INT_024"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_03",
+      "interaccion_id": "INT_031"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_03",
+      "interaccion_id": "INT_009"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_04",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_04",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_04",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_01",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_01",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_01",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_02",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_02",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_02",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_02",
+      "interaccion_id": "INT_032"
+    },
+    {
+      "farmaco_id": "ADP_TCA_03",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_03",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_03",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_04",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_04",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_04",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_05",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_05",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_05",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_06",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_06",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_06",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_07",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_07",
       "interaccion_id": "INT_033"
     },
     {
-      "farmaco_id": "ADP_SNRI_03",
-      "interaccion_id": "INT_034"
-    },
-    {
-      "farmaco_id": "ADP_SNRI_04",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_SNRI_04",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_SNRI_04",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_01",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_01",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_01",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_02",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_02",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_02",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_03",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_03",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_03",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_04",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_04",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_04",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_05",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_05",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_05",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_06",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_06",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_06",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_05",
-      "interaccion_id": "INT_017"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_05",
-      "interaccion_id": "INT_016"
+      "farmaco_id": "ADP_TCA_08",
+      "interaccion_id": "INT_005"
     },
     {
       "farmaco_id": "ADP_TCA_09",
-      "interaccion_id": "INT_006"
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_09",
+      "interaccion_id": "INT_032"
     },
     {
       "farmaco_id": "ADP_TCA_10",
-      "interaccion_id": "INT_006"
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_10",
+      "interaccion_id": "INT_034"
+    },
+    {
+      "farmaco_id": "ADP_AUG_02",
+      "interaccion_id": "INT_004"
+    },
+    {
+      "farmaco_id": "ADP_AUG_03",
+      "interaccion_id": "INT_035"
+    },
+    {
+      "farmaco_id": "ADP_AUG_04",
+      "interaccion_id": "INT_036"
+    },
+    {
+      "farmaco_id": "ADP_AUG_04",
+      "interaccion_id": "INT_037"
+    },
+    {
+      "farmaco_id": "ADP_AUG_04",
+      "interaccion_id": "INT_038"
+    },
+    {
+      "farmaco_id": "ADP_AUG_05",
+      "interaccion_id": "INT_039"
+    },
+    {
+      "farmaco_id": "ADP_AUG_06",
+      "interaccion_id": "INT_040"
+    },
+    {
+      "farmaco_id": "ADP_AUG_07",
+      "interaccion_id": "INT_005"
     }
   ],
   "enzimas": [

@@ -45,8 +45,8 @@ const CLINICAL_PEARLS = [
     {
         tone: "danger",
         title: { es: "Tamoxifeno &amp; CYP2D6", en: "Tamoxifen &amp; CYP2D6" },
-        es: "Fluoxetina y Paroxetina inhiben <strong>potentemente</strong> la conversión de tamoxifeno a endoxifeno (metabolito activo). <strong>Contraindicado en cáncer de mama en tratamiento activo.</strong> Alternativas: Venlafaxina, Sertralina (inhibición débil o mínima).",
-        en: "Fluoxetine and Paroxetine <strong>potently</strong> inhibit the conversion of tamoxifen to endoxifen (active metabolite). <strong>Contraindicated in breast cancer under active treatment.</strong> Alternatives: Venlafaxine, Sertraline (weak or minimal inhibition)."
+        es: "Fluoxetina, paroxetina y bupropión inhiben <strong>potentemente</strong> CYP2D6 y reducen la conversión de tamoxifeno a endoxifeno (metabolito activo). <strong>Evitar inhibidores potentes y moderados de CYP2D6 (incluidas sertralina y duloxetina) durante el tratamiento con tamoxifeno.</strong> Alternativas preferidas: venlafaxina, desvenlafaxina, mirtazapina o (es)citalopram.",
+        en: "Fluoxetine, paroxetine and bupropion <strong>strongly</strong> inhibit CYP2D6 and reduce the conversion of tamoxifen to endoxifen (active metabolite). <strong>Avoid strong and moderate CYP2D6 inhibitors (including sertraline and duloxetine) during tamoxifen treatment.</strong> Preferred alternatives: venlafaxine, desvenlafaxine, mirtazapine or (es)citalopram."
     },
     {
         tone: "danger",
@@ -59,12 +59,6 @@ const CLINICAL_PEARLS = [
         title: { es: "Warfarina &amp; CYP2C9 / 3A4", en: "Warfarin &amp; CYP2C9 / 3A4" },
         es: "Fluvoxamina inhibe CYP2C9 y CYP3A4. Puede elevar el INR con warfarina y aumentar niveles de anticoagulantes NOAC metabolizados por 3A4. <strong>Controlar INR 3-5 días tras inicio o suspensión.</strong>",
         en: "Fluvoxamine inhibits CYP2C9 and CYP3A4. It can raise the INR with warfarin and increase levels of NOAC anticoagulants metabolized by 3A4. <strong>Check INR 3-5 days after starting or stopping.</strong>"
-    },
-    {
-        tone: "warning",
-        title: { es: "Nefazodona &amp; CYP3A4", en: "Nefazodone &amp; CYP3A4" },
-        es: "Inhibidor potente de CYP3A4. Eleva significativamente niveles de benzodiacepinas (triazolam, alprazolam), estatinas (simvastatina), y ciclosporina. <strong>Revisar todo el régimen concomitante antes de prescribir.</strong>",
-        en: "Potent CYP3A4 inhibitor. Significantly raises levels of benzodiazepines (triazolam, alprazolam), statins (simvastatin) and cyclosporine. <strong>Review the whole concomitant regimen before prescribing.</strong>"
     },
     {
         tone: "primary",

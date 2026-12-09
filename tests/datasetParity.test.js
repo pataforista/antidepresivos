@@ -306,3 +306,72 @@ describe('Paridad clínica ES/EN (revisión pre-lanzamiento 2026-12)', () => {
     expect(esById.ADP_SSRI_05.ajuste_insuficiencia_hepatica).toMatch(/10 mg/);
   });
 });
+
+describe('Interacciones y CYP450 (revisión pre-lanzamiento 2026-12)', () => {
+  const esFull = load('dataset.antidepresivos.v1.0.0.json');
+  const esById = Object.fromEntries(es.map(f => [f.id_farmaco, f]));
+  const enById = Object.fromEntries(en.map(f => [f.id_farmaco, f]));
+  const ENZ = { '2D6': /CYP2D6/i, '1A2': /CYP1A2/i, '3A4': /CYP3A4/i, '2C19': /CYP2C19/i, '2C9': /CYP2C9(?!9)/i, '2C8': /CYP2C8/i };
+  const items = (v) => String(v ?? '').split(';').map(s => s.trim()).filter(Boolean);
+
+  test('potencia CYP por enzima idéntica en ambos idiomas', () => {
+    for (const id of Object.keys(esById)) {
+      for (const [k, re] of Object.entries(ENZ)) {
+        const a = parseCypPotency(esById[id].inhibicion_enzimatica_relevante, re);
+        const b = parseCypPotency(enById[id].inhibicion_enzimatica_relevante, re);
+        expect([id, k, b]).toEqual([id, k, a]);
+      }
+    }
+  });
+
+  test('ningún fármaco sin dato de inhibición enzimática', () => {
+    for (const f of [...es, ...en]) expect([f.id_farmaco, typeof f.inhibicion_enzimatica_relevante]).toEqual([f.id_farmaco, 'string']);
+  });
+
+  test('contraindicaciones: mismo número de elementos en ES y EN', () => {
+    for (const id of Object.keys(esById)) {
+      expect([id, items(enById[id].interacciones_contraindicadas).length])
+        .toEqual([id, items(esById[id].interacciones_contraindicadas).length]);
+    }
+  });
+
+  test('tabla relacional = texto ES, sin duplicados ni entradas huérfanas', () => {
+    const cat = new Map(esFull.interacciones.map(i => [i.id, i]));
+    const names = esFull.interacciones.map(i => i.nombre.toLowerCase());
+    expect(new Set(names).size).toBe(names.length);
+    for (const i of esFull.interacciones) expect(['farmaco_o_sustancia', 'condicion_clinica']).toContain(i.tipo);
+    const byDrug = {};
+    for (const b of esFull.bridge_farmaco_interaccion) {
+      expect(cat.has(b.interaccion_id)).toBe(true);
+      (byDrug[b.farmaco_id] ??= []).push(cat.get(b.interaccion_id).nombre);
+    }
+    for (const f of es) {
+      const txt = items(f.interacciones_contraindicadas);
+      const expected = /^Sin contraindicaciones absolutas/.test(f.interacciones_contraindicadas) ? [] : txt;
+      expect([f.id_farmaco, byDrug[f.id_farmaco] ?? []]).toEqual([f.id_farmaco, expected]);
+    }
+  });
+
+  test('decisiones de interacciones del Owner (2026-12-09)', () => {
+    // S1: linezolid y azul de metileno IV en todos los ISRS/IRSN
+    for (const id of ['ADP_SSRI_01', 'ADP_SSRI_02', 'ADP_SSRI_03', 'ADP_SSRI_04', 'ADP_SSRI_05', 'ADP_SSRI_06',
+      'ADP_SNRI_01', 'ADP_SNRI_02', 'ADP_SNRI_03', 'ADP_SNRI_04']) {
+      expect([id, items(esById[id].interacciones_contraindicadas)]).toEqual([id, expect.arrayContaining(['IMAO', 'Linezolid', 'Azul de metileno IV'])]);
+    }
+    // S2: los IMAO en inglés incluyen las contraindicaciones graves
+    for (const id of ['ADP_MAOI_01', 'ADP_MAOI_02', 'ADP_MAOI_03', 'ADP_MAOI_04']) {
+      expect([id, items(enById[id].interacciones_contraindicadas)])
+        .toEqual([id, expect.arrayContaining(['Linezolid', 'IV methylene blue', 'Tramadol', 'Dextromethorphan', 'Meperidine (pethidine)'])]);
+    }
+    // S6: agomelatina sin IMAO
+    expect(esById.ADP_ATYP_06.interacciones_contraindicadas).not.toMatch(/IMAO/);
+    // C1/C2: aminas terciarias, inhibición débil (no potente) de CYP2C19
+    for (const id of ['ADP_TCA_01', 'ADP_TCA_02', 'ADP_TCA_05', 'ADP_TCA_06']) {
+      expect([id, parseCypPotency(esById[id].inhibicion_enzimatica_relevante, ENZ['2C19'])]).toEqual([id, '+']);
+      expect([id, parseCypPotency(esById[id].inhibicion_enzimatica_relevante, ENZ['2D6'])]).toEqual([id, '-']);
+    }
+    // C3: fluoxetina inhibe CYP2C19 y no CYP3A4 in vivo
+    expect(parseCypPotency(esById.ADP_SSRI_02.inhibicion_enzimatica_relevante, ENZ['2C19'])).toBe('+++');
+    expect(parseCypPotency(enById.ADP_SSRI_02.inhibicion_enzimatica_relevante, ENZ['3A4'])).toBe('-');
+  });
+});

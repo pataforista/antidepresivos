@@ -105,3 +105,55 @@ Revisión de `ajuste_insuficiencia_renal` y `ajuste_insuficiencia_hepatica` de l
 
 **Inglés:** alineado al español en ambos campos (antes, 19 discrepancias; p. ej., EN decía "No adjustment required" en tricíclicos y trazodona).
 
+
+## 7. Auditoría de interacciones y CYP450 (2026-12-09)
+
+Revisión de `inhibicion_enzimatica_relevante`, `interacciones_contraindicadas`, el catálogo `interacciones`, la tabla `bridge_farmaco_interaccion` y las perlas clínicas del Interacciómetro. Opción A (corrección completa) aprobada por el Owner, que verificó las filas no confirmadas y matizó la de los tricíclicos.
+
+### Inhibición CYP
+
+| # | Fármaco | Antes (ES) | Ahora | Fuente |
+|---|---|---|---|---|
+| C1 | Imipramina, amitriptilina, clomipramina | "CYP2C19: inhibidor potente" + 2D6/1A2/3A4 | Inhibidor **débil** de CYP2C19 y CYP1A2; sustrato de CYP2D6/2C19 | Ki in vitro ~38–57 μM, muy por encima de las concentraciones terapéuticas (verificación del Owner) |
+| C2 | Doxepina | Inhibidor de las 5 enzimas | Igual que C1 (amina terciaria) | Ídem |
+| C3 | Fluoxetina | Solo 2D6 (EN: + "Moderate 3A4") | Potente 2D6 y potente 2C19 (norfluoxetina); sin 3A4 | Sager 2014, AUC de omeprazol ×7,1 y midazolam sin cambio, doi:10.1038/clpt.2014.50 |
+| C4 | Citalopram, escitalopram | "Mínima" | CYP2D6: inhibidor débil | Spina 2008, doi:10.1016/s0149-2918(08)80047-1 |
+| C5 | Sertralina | Moderado 2D6 (EN: débil 2D6 + 2C19) | Moderado 2D6, dependiente de dosis | Hemeryck 2002, doi:10.2174/1389200023338017; Ereshefsky 1995 |
+| C6 | Desvenlafaxina, levomilnacipran, nortriptilina | Débil 2D6 (EN: None) | Nula relevante (vía principal UGT / sustrato de CYP3A4 / sustrato de CYP2D6) | Verificación del Owner |
+| C7 | Vilazodona | EN: None | EN alineado: inhibidor de CYP2C8 (sin columna en la matriz) | DailyMed Viibryd |
+| C8 | Liotironina | Campo ausente | Nula | — |
+
+La matriz pasa a mostrar 16 fármacos con inhibición relevante.
+
+### Interacciones contraindicadas
+
+- **S1. Seguridad.** Se añadieron linezolid y azul de metileno IV a sertralina, fluoxetina, paroxetina, escitalopram, fluvoxamina, venlafaxina, desvenlafaxina y duloxetina. Fuente: comunicación de seguridad de la FDA de 2011.
+- **S2. Seguridad (EN).** Los IMAO en inglés omitían linezolid, azul de metileno, tramadol, dextrometorfano y meperidina. El texto EN se genera ahora desde el mismo catálogo que el ES.
+- **S3. Tabla relacional.** La ficha de esketamina mostraba "Bajo" como su única interacción porque su enlace apuntaba a una entrada basura del catálogo. Varios fármacos tenían la tabla relacional vacía o desalineada del texto. La tabla se regenera ahora desde el texto ES: 41 entradas y 157 enlaces.
+- **S4. Catálogo.**
+  - Se fusionaron los duplicados (IMAO ×4, linezolid ×2, azul de metileno ×2).
+  - Cada entrada lleva ahora un `tipo`: `farmaco_o_sustancia` o `condicion_clinica`. Arritmia, HTA no controlada, glaucoma, IAM reciente y hepatopatía se marcan como condición; no se eliminaron.
+- **S5. Paridad.** El inglés es ahora una traducción uno a uno del español. Del contenido que solo estaba en EN:
+  - Se incorporaron al ES dos contraindicaciones de ficha: ciclobenzaprina en la selegilina transdérmica (Emsam) y la fase de recuperación del IAM en la amitriptilina.
+  - Se descartaron "CYP3A4 strong inhibitors" en la trazodona (es una advertencia, no una contraindicación) y la guanetidina en la clomipramina (fármaco en desuso).
+- **S6. Agomelatina.** Se quitó "IMAO". La SmPC contraindica los inhibidores potentes de CYP1A2 y la insuficiencia hepática, no los IMAO.
+- **Aripiprazol.** "Nula absoluta (precaución…)" pasa a "Sin contraindicaciones absolutas (precaución con inhibidores de CYP)".
+- **Mianserina.** Su tabla relacional incluía linezolid y azul de metileno, que no figuraban en su texto ni en su SmPC. Al regenerar la tabla desde el texto, esos enlaces desaparecen.
+
+### Perlas clínicas (`interactView.js`)
+
+- **Tamoxifeno.** Decía "contraindicado" y proponía sertralina como alternativa. Ahora dice: evitar los inhibidores potentes y moderados de CYP2D6, incluidas sertralina y duloxetina; alternativas preferidas: venlafaxina, desvenlafaxina, mirtazapina o (es)citalopram. Fuente: guía CPIC para CYP2D6 y tamoxifeno.
+- **Nefazodona.** Se eliminó. El fármaco no está en el dataset; se excluyó por hepatotoxicidad según `criterios_inclusion_exclusion.json`.
+
+### Prevención
+
+Nuevo bloque de tests "Interacciones y CYP450":
+- potencia CYP por enzima idéntica en ES y EN;
+- ningún campo CYP ausente;
+- mismo número de contraindicaciones en ES y EN;
+- la tabla relacional coincide con el texto, sin duplicados ni entradas huérfanas;
+- las decisiones del Owner (S1, S2, S6, C1–C3).
+
+### Pendiente (no bloqueante)
+
+- Maprotilina, amoxapina, dosulepina, lofepramina y moclobemida no listan linezolid ni azul de metileno IV. No formaban parte de la decisión S1; conviene revisarlos con sus fichas.
