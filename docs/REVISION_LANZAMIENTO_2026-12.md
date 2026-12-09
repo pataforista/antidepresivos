@@ -6,7 +6,7 @@ Revisión asistida por IA. Los cambios en datos clínicos requieren validación 
 
 | Verificación | Resultado |
 |---|---|
-| `npm test` | 141/141 en verde (8 tests nuevos de paridad clínica y dosificación) |
+| `npm test` | 143/143 en verde (10 tests nuevos de paridad clínica, dosificación y ajuste renal/hepático) |
 | `npm run lint` | 0 errores, 0 advertencias |
 | `npm run build` | OK; service worker con 27 entradas precacheadas |
 | Prueba de humo en navegador (build de producción, 10 rutas + 45 monografías) | 0 errores de consola; service worker registrado; Chart.js, ZingTouch y html2pdf cargan con SRI válido |
@@ -80,3 +80,28 @@ Fuentes: ficha FDA de Zulresso (NDA 211371); ficha Pfizer de Nardil; DailyMed (t
 Sin cambios, a criterio del Owner: rango de trazodona 100–300 mg/día (práctica) frente a 150–400 mg/día (ficha).
 
 `datasetParity.test.js` compara ahora las cifras de dosis, rango, máxima y titulación entre idiomas, y fija las decisiones de seguridad.
+
+## 6. Auditoría de ajuste renal y hepático (2026-12-09)
+
+Revisión de `ajuste_insuficiencia_renal` y `ajuste_insuficiencia_hepatica` de los 45 fármacos. 30 sin discrepancias. Opción A aprobada por el Owner, con verificación propia de las filas no confirmadas en sesión.
+
+| # | Fármaco | Cambio | Fuente |
+|---|---|---|---|
+| 1 | Zuranolona | Renal: 30 mg/día si TFGe <60. Hepática: 30 mg/día en Child-Pugh C | EPAR Zurzuvae |
+| 2 | Fenelzina | Contraindicada con hepatopatía o PFH alteradas y en IR grave | Ficha Pfizer Nardil |
+| 3 | Isocarboxazida | Contraindicada con hepatopatía o PFH alteradas y en IR grave | DailyMed Marplan |
+| 4 | Venlafaxina | Renal: −25–50% leve/moderada, ≥50% grave/diálisis. Hepática: −50%, >50% en grave/cirrosis | DailyMed / Effexor XR |
+| 5 | Desvenlafaxina | Renal: ClCr 30–50 máx. 50 mg; <30 o diálisis 25 mg/día o 50 mg días alternos. Hepática: 50 mg/día, máx. 100 | Ficha FDA |
+| 6 | Levomilnacipran | ClCr 30–59 máx. 80 mg; 15–29 máx. 40 mg; no recomendado en ERC terminal | Ficha Fetzima |
+| 7 | Bupropión | IH moderada/grave: máx. 150 mg en días alternos (no contraindicado) | Ficha Wellbutrin XL |
+| 8 | Paroxetina | IR o IH grave: inicio 10 mg, máx. 40 mg | Ficha Paxil |
+| 9 | Citalopram / escitalopram | IH: máx. 20 mg / 10 mg | Fichas FDA |
+| 10 | Vortioxetina | Sin ajuste, incluida IH grave | Ficha Trintellix |
+| 11 | Vilazodona / selegilina TDS | Sin ajuste (Child-Pugh 5–15 / 5–9) | Fichas FDA |
+| 12 | Brexanolona | Evitar en ERC terminal (TFGe <15), por acumulación de excipiente | DailyMed Zulresso |
+| 13 | Lofepramina | Precaución; contraindicada en IR grave según algunas fichas | SmPC (emc), discrepantes |
+
+**Código:** `ajusteView.js` mostraba "No requiere ajuste significativo" cuando faltaba el dato renal. Ahora muestra "Consultar ficha técnica" para ambos campos. El test exige además que ningún fármaco tenga estos campos vacíos.
+
+**Inglés:** alineado al español en ambos campos (antes, 19 discrepancias; p. ej., EN decía "No adjustment required" en tricíclicos y trazodona).
+

@@ -284,4 +284,25 @@ describe('Paridad clínica ES/EN (revisión pre-lanzamiento 2026-12)', () => {
     }
     expect(esById.ADP_RAPID_03.titulacion_paso).toMatch(/^Infusión continua de 60 h/);
   });
+
+  test('ajuste renal y hepático: cifras idénticas en ambos idiomas y sin campos vacíos', () => {
+    const nums = (v) => String(v ?? '').match(/\d+(?:\.\d+)?/g) ?? [];
+    for (const id of Object.keys(esById)) {
+      for (const k of ['ajuste_insuficiencia_renal', 'ajuste_insuficiencia_hepatica']) {
+        expect([id, k, Boolean(String(esById[id][k] ?? '').trim())]).toEqual([id, k, true]);
+        expect([id, k, nums(enById[id][k])]).toEqual([id, k, nums(esById[id][k])]);
+      }
+    }
+  });
+
+  test('decisiones de ajuste renal/hepático del Owner (2026-12-09)', () => {
+    expect(esById.ADP_RAPID_04.ajuste_insuficiencia_renal).toMatch(/30 mg\/día .*TFGe <60/);
+    for (const id of ['ADP_MAOI_01', 'ADP_MAOI_03']) {
+      expect([id, esById[id].ajuste_insuficiencia_hepatica]).toEqual([id, expect.stringMatching(/^Contraindicada/)]);
+      expect([id, esById[id].ajuste_insuficiencia_renal]).toEqual([id, expect.stringMatching(/^Contraindicada/)]);
+    }
+    expect(esById.ADP_ATYP_01.ajuste_insuficiencia_hepatica).toMatch(/150 mg en días alternos/);
+    expect(esById.ADP_SSRI_04.ajuste_insuficiencia_hepatica).toMatch(/20 mg/);
+    expect(esById.ADP_SSRI_05.ajuste_insuficiencia_hepatica).toMatch(/10 mg/);
+  });
 });

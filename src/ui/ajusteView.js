@@ -106,13 +106,13 @@ export function renderAjuste(view) {
                     <!-- Hepático -->
                     <div class="field-box">
                         <div class="field-box__label">${i18n.t("hepatic_impairment_short")}</div>
-                        <div class="text-sm" style="font-weight:600; margin-top:4px;">${escapeHtml(f.ajuste_insuficiencia_hepatica || "Consultar ficha")}</div>
+                        <div class="text-sm" style="font-weight:600; margin-top:4px;">${escapeHtml(f.ajuste_insuficiencia_hepatica || (i18n.getLocale() === 'en' ? "Check the product label" : "Consultar ficha técnica"))}</div>
                     </div>
 
                     <!-- Renal -->
                     <div class="field-box">
                         <div class="field-box__label">${i18n.t("renal_impairment_short")}</div>
-                        <div class="text-sm" style="font-weight:600; margin-top:4px;">${escapeHtml(f.ajuste_insuficiencia_renal || (i18n.getLocale() === 'en' ? "No significant adjustment required" : "No requiere ajuste significativo"))}</div>
+                        <div class="text-sm" style="font-weight:600; margin-top:4px;">${escapeHtml(f.ajuste_insuficiencia_renal || (i18n.getLocale() === 'en' ? "Check the product label" : "Consultar ficha técnica"))}</div>
                     </div>
 
                     <!-- Geriátrico -->
