@@ -166,4 +166,6 @@ Criterio: añadir solo lo que respalda la ficha técnica o fuentes que la resume
 
 **Asimetría documentada.** Nortriptilina y desipramina sí conservan linezolid y azul de metileno IV, porque sus fichas de la FDA los contraindican expresamente (Pamelor, Norpramin 2018: "Starting … in a patient who is being treated with MAOIs such as linezolid or intravenous methylene blue"). Dosulepina y lofepramina solo se comercializan en el Reino Unido y su ficha no nombra estos agentes. La diferencia refleja las fichas, no un criterio clínico distinto. Conviene revisarla si cambia el etiquetado británico.
 
-**Sin confirmar para la moclobemida:** bupropión y triptanes figuran en la lista británica (emc) de "no coadministrar", pero no se pudo leer el texto completo de la ficha. Quedan fuera hasta que se confirmen.
+**Moclobemida: bupropión y triptanes.** Se añadieron tras confirmarlos el Owner en la sección 4.3 de la ficha española (CIMA/AEMPS). Coinciden con la ficha francesa (ANSM) y con la lista británica (emc) de "no coadministrar".
+
+**Moclobemida: azul de metileno IV (no añadido).** No figura en ninguna ficha de moclobemida consultada (española, irlandesa ni canadiense), así que queda fuera por el criterio "solo ficha técnica". El riesgo farmacológico, sin embargo, es real: el azul de metileno es un inhibidor potente de la MAO-A (Ki ≈ 27 nM), y su combinación con un IMAO-A puede precipitar toxicidad serotoninérgica grave. Pendiente de reevaluar si el etiquetado cambia o si se adopta un criterio farmacológico.

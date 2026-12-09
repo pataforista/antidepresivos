@@ -365,7 +365,7 @@ describe('Interacciones y CYP450 (revisión pre-lanzamiento 2026-12)', () => {
     }
     // Pendientes S1 (Opción B): moclobemida según SmPC; maprotilina y amoxapina; dosulepina y lofepramina sin cambio
     expect(items(esById.ADP_MAOI_05.interacciones_contraindicadas))
-      .toEqual(expect.arrayContaining(['Selegilina', 'Linezolid', 'Meperidina', 'Tramadol', 'Dextrometorfano']));
+      .toEqual(expect.arrayContaining(['Selegilina', 'Linezolid', 'Bupropión', 'Triptanes', 'Meperidina', 'Tramadol', 'Dextrometorfano']));
     expect(esById.ADP_MAOI_05.interacciones_contraindicadas).not.toMatch(/Azul de metileno/);
     for (const id of ['ADP_TCA_07', 'ADP_TCA_08']) {
       expect([id, items(esById[id].interacciones_contraindicadas)]).toEqual([id, expect.arrayContaining(['Linezolid', 'Azul de metileno IV'])]);

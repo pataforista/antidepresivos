@@ -1590,7 +1590,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Selegilina; Linezolid; Meperidina; Tramadol; Dextrometorfano; Citalopram; Clomipramina; ISRS/IRSN (riesgo de síndrome serotoninérgico); Simpaticomiméticos",
+      "interacciones_contraindicadas": "Selegilina; Linezolid; Bupropión; Triptanes; Meperidina; Tramadol; Dextrometorfano; Citalopram; Clomipramina; ISRS/IRSN (riesgo de síndrome serotoninérgico); Simpaticomiméticos",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -7447,6 +7447,16 @@
       "id": "INT_041",
       "nombre": "Selegilina",
       "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_042",
+      "nombre": "Bupropión",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_043",
+      "nombre": "Triptanes",
+      "tipo": "farmaco_o_sustancia"
     }
   ],
   "bridge_farmaco_interaccion": [
@@ -7757,6 +7767,14 @@
     {
       "farmaco_id": "ADP_MAOI_05",
       "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_042"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_043"
     },
     {
       "farmaco_id": "ADP_MAOI_05",

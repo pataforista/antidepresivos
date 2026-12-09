@@ -1566,7 +1566,7 @@
       "carga_aec": "Low",
       "riesgo_siadh": "Low",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Selegiline; Linezolid; Meperidine (pethidine); Tramadol; Dextromethorphan; Citalopram; Clomipramine; SSRIs/SNRIs (serotonin syndrome risk); Sympathomimetics",
+      "interacciones_contraindicadas": "Selegiline; Linezolid; Bupropion; Triptans; Meperidine (pethidine); Tramadol; Dextromethorphan; Citalopram; Clomipramine; SSRIs/SNRIs (serotonin syndrome risk); Sympathomimetics",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
