@@ -255,4 +255,16 @@ describe('Paridad clínica ES/EN (revisión pre-lanzamiento 2026-12)', () => {
     expect(esById.ADP_RAPID_04.autorizado_ema).toBe(true); // Zurzuvae, 17/09/2025
     expect(esById.ADP_ATYP_05.autorizado_ema).toBe(false); // vilazodona: sin autorización UE
   });
+
+  test('decisiones clínicas del Owner (2026-12-09)', () => {
+    // IMAO irreversibles y selegilina TDS: sin señal QT publicada.
+    for (const id of ['ADP_MAOI_01', 'ADP_MAOI_02', 'ADP_MAOI_03', 'ADP_MAOI_04']) {
+      expect([id, esById[id].riesgo_prolongacion_qt]).toEqual([id, 'Bajo']);
+    }
+    // IRSN de vida media corta: abstinencia alta, como paroxetina.
+    for (const id of ['ADP_SNRI_01', 'ADP_SNRI_02', 'ADP_SNRI_03', 'ADP_SSRI_03']) {
+      expect([id, esById[id].riesgo_sindrome_abstinencia]).toEqual([id, 'Alto']);
+    }
+    expect(esById.ADP_ATYP_03.fecha_aprobacion_fda).toBe('1981-12-24'); // Drugs@FDA NDA 018207
+  });
 });

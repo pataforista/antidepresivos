@@ -6,7 +6,7 @@ Revisión asistida por IA. Los cambios en datos clínicos requieren validación 
 
 | Verificación | Resultado |
 |---|---|
-| `npm test` | 138/138 en verde (5 tests nuevos de paridad clínica) |
+| `npm test` | 139/139 en verde (6 tests nuevos de paridad clínica) |
 | `npm run lint` | 0 errores, 0 advertencias |
 | `npm run build` | OK; service worker con 27 entradas precacheadas |
 | Prueba de humo en navegador (build de producción, 10 rutas + 45 monografías) | 0 errores de consola; service worker registrado; Chart.js, ZingTouch y html2pdf cargan con SRI válido |
@@ -38,15 +38,17 @@ Revisión asistida por IA. Los cambios en datos clínicos requieren validación 
 | Imipramina | Uso pediátrico aprobado | No | Sí | Ficha FDA: enuresis ≥ 6 años (mismo criterio que clomipramina) |
 | Escitalopram | Fecha FDA | 2002-12-14 | 2002-08-14 | NDA 021323 (Orange Book) |
 | Mirtazapina | Fecha FDA | 1996-09-06 | 1996-06-14 | NDA 020415 (Federal Register 1997) |
-| Trazodona | Fecha FDA | 1981-02-19 | 1981-12-24 | Diciembre 1981 según fuente secundaria; **confirmar en Drugs@FDA** |
+| Trazodona | Fecha FDA | 1981-02-19 | 1981-12-24 | Drugs@FDA, NDA 018207 (ORIG-1), confirmado por el Owner |
 | Brexanolona | Disfunción sexual | (vacío) | No reportado | — |
 | 5 fármacos sin autorización UE | Indicaciones EMA | N/D | No autorizado en la UE | — |
 
-### Se mantiene ES, sin evidencia concluyente (revisar)
+### Decisiones del Owner (2026-12-09)
 
-- QT "Moderado" en IMAO irreversibles y selegilina transdérmica: no se localizó señal QT publicada ni listado CredibleMeds; EN decía "Bajo".
-- Fechas FDA con marcador `AAAA-01-01` (imipramina, amitriptilina, nortriptilina, clomipramina). No se muestran en la interfaz.
-- Venlafaxina, riesgo de abstinencia "Moderado": habitualmente se agrupa con paroxetina (ES: "Alto"). Recomendable revisar.
+| Fármaco | Campo | Antes | Después | Fuente aportada |
+|---|---|---|---|---|
+| Fenelzina, tranilcipromina, isocarboxazida, selegilina TDS | Riesgo QT | Moderado | Bajo | Metaanálisis de antidepresivos y QTc (Univ. Groningen, cap. 7): sin evidencia de prolongación con IMAO |
+| Venlafaxina, desvenlafaxina, duloxetina | Riesgo de abstinencia | Moderado | Alto | Psychiatric News 2025 (doi:10.1176/appi.pn.2025.09.9.1); Cleveland Clin J Med 2022. Coherente con `switching_matrix.json`, que ya indicaba alto riesgo para venlafaxina |
+| Imipramina, amitriptilina, nortriptilina, clomipramina | Fecha FDA | AAAA-01-01 | Sin cambio | Marcador de año; no se muestra en la interfaz |
 
 ### Prevención
 
@@ -56,6 +58,7 @@ Revisión asistida por IA. Los cambios en datos clínicos requieren validación 
 
 - Esketamina, `restricciones_ue`: menciona "Programa REMS", que es un mecanismo de la FDA, no de la UE.
 - Isocarboxazida: `vida_media_parental` = "N/D".
+- Nortriptilina: las fuentes discrepan en el año de aprobación FDA (1964 frente a 1992); sin impacto en la interfaz.
 - `/farmaco/sertralina` devuelve "No encontrado"; la app solo genera URLs `/farmaco/ADP_*`.
 - La CSP de `_headers` está en `Report-Only`; la meta CSP de `index.html` sí se aplica.
 - Secrets `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`: confirmarlos en GitHub Actions (no se pueden verificar desde aquí).
