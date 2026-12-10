@@ -74,7 +74,7 @@
     ],
     "warnings": [
       "Cuidado en pacientes con alta ansiedad o insomnio (Bupropión puede activarlos).",
-      "El Bupropión reduce el umbral convulsivo (evitar en epilepsia o TCA)."
+      "El Bupropión reduce el umbral convulsivo (evitar en epilepsia o trastornos de la conducta alimentaria)."
     ],
     "warnings_en": [
       "Caution in patients with high anxiety or insomnia (Bupropion can activate them).",
@@ -187,7 +187,7 @@
       "Venlafaxina",
       "Desvenlafaxina",
       "Duloxetina",
-      "Milnacipran",
+      "Levomilnacipran",
       "Litio (Carbonato)"
     ],
     "require": [
@@ -199,29 +199,31 @@
       "potenciador"
     ],
     "type": "synergy",
-    "description": "Estrategia de potenciación con Nivel de Evidencia 1 (CANMAT 2023, Maudsley) para depresión mayor resistente al tratamiento.",
-    "description_en": "Augmentation strategy with Level 1 evidence (CANMAT 2023, Maudsley) for treatment-resistant major depression.",
+    "description": "Estrategia de potenciación para depresión mayor resistente: Nivel 2 y segunda línea en CANMAT (2016/2023); primera línea en Maudsley y NICE.",
+    "description_en": "Augmentation strategy for treatment-resistant major depression: Level 2 and second-line in CANMAT (2016/2023); first-line in Maudsley and NICE.",
     "mechanism": "Aumenta la neurotransmisión serotoninérgica presináptica, modula la señalización intracelular del inositol y la glucógeno sintasa quinasa-3 (GSK-3beta), facilitando la plasticidad neuronal y revertiendo la resistencia a antidepresivos.",
     "mechanism_en": "Increases presynaptic serotonergic neurotransmission, modulates intracellular inositol and glycogen synthase kinase-3 (GSK-3beta) signaling, facilitating neuronal plasticity and reversing antidepressant resistance.",
     "clinical_benefits": [
-      "Evidencia sólida de Nivel 1 en prevención de recaídas y remisión en depresión unipolar resistente.",
+      "Evidencia consistente en remisión y prevención de recaídas en depresión unipolar resistente (Nivel 2 en CANMAT).",
       "Efecto antisuicida intrínseco demostrado en trastornos del estado de ánimo.",
       "Respuesta sinérgica observada habitualmente entre las semanas 2 y 4 de alcanzar niveles terapéuticos."
     ],
     "clinical_benefits_en": [
-      "Strong Level 1 evidence for relapse prevention and remission in resistant unipolar depression.",
+      "Consistent evidence for remission and relapse prevention in resistant unipolar depression (Level 2 in CANMAT).",
       "Intrinsic anti-suicidal effect demonstrated in mood disorders.",
       "Synergistic response usually observed between weeks 2 and 4 after reaching therapeutic levels."
     ],
     "warnings": [
       "Litemia diana terapéutica en depresión unipolar: 0.6 – 0.8 mEq/L (rango más estrecho que en manía aguda bipolar).",
       "Monitorización obligatoria: función renal (creatinina, filtrado glomerular), TSH tiroidea, electrolitos y litemia periódica a las 12 h post-dosis.",
-      "Vigilar signos precoces de toxicidad: temblor fino acentuado, diarrea, ataxia, visión borrosa."
+      "Vigilar signos precoces de toxicidad: temblor fino acentuado, diarrea, ataxia, visión borrosa.",
+      "Riesgo (raro) de síndrome serotoninérgico con ISRS/IRSN: vigilar especialmente al iniciar el litio (ficha técnica FDA)."
     ],
     "warnings_en": [
       "Target serum lithium in unipolar depression: 0.6 – 0.8 mEq/L (narrower range than in acute bipolar mania).",
       "Mandatory monitoring: renal function (creatinine, glomerular filtration rate), thyroid TSH, electrolytes and periodic serum lithium 12 h post-dose.",
-      "Watch for early signs of toxicity: accentuated fine tremor, diarrhea, ataxia, blurred vision."
+      "Watch for early signs of toxicity: accentuated fine tremor, diarrhea, ataxia, blurred vision.",
+      "Rare risk of serotonin syndrome with SSRIs/SNRIs: monitor especially when starting lithium (FDA labeling)."
     ],
     "sources": [
       "CANMAT Clinical Guidelines for Depression (2023 Update).",
@@ -248,7 +250,7 @@
       "Venlafaxina",
       "Desvenlafaxina",
       "Duloxetina",
-      "Milnacipran",
+      "Levomilnacipran",
       "Aripiprazol"
     ],
     "require": [
@@ -275,12 +277,12 @@
       "Formally FDA-approved as adjunctive therapy in major depressive disorder."
     ],
     "warnings": [
-      "Dosis baja recomendada: 2 – 5 mg/día (máximo 10 mg/día en depresión unipolar; dosis mayores no aumentan eficacia y elevan efectos adversos).",
+      "Dosis: iniciar 2 – 5 mg/día; dosis recomendada 5 – 10 mg/día; máximo 15 mg/día (ficha técnica FDA). Las dosis bajas suelen bastar y se toleran mejor.",
       "Efecto adverso frecuente: ACATISIA (15–25% de pacientes; inquietud motora y desasosiego interior que requiere monitorización cercana y posible ajuste de dosis).",
       "Leve riesgo de ganancia ponderal y disquinesia tardía con uso prolongado."
     ],
     "warnings_en": [
-      "Recommended low dose: 2 – 5 mg/day (maximum 10 mg/day in unipolar depression; higher doses do not increase efficacy and increase adverse effects).",
+      "Dose: start 2 – 5 mg/day; recommended 5 – 10 mg/day; maximum 15 mg/day (FDA labeling). Low doses are often sufficient and better tolerated.",
       "Frequent adverse effect: AKATHISIA (15–25% of patients; motor restlessness and inner unease requiring close monitoring and possible dose adjustment).",
       "Slight risk of weight gain and tardive dyskinesia with prolonged use."
     ],
@@ -309,7 +311,7 @@
       "Venlafaxina",
       "Desvenlafaxina",
       "Duloxetina",
-      "Milnacipran",
+      "Levomilnacipran",
       "Quetiapina"
     ],
     "require": [
@@ -397,12 +399,12 @@
     ],
     "warnings": [
       "Dosis de potenciación: 25 – 50 µg/día en toma única matutina (iniciar a 25 µg/d).",
-      "Nivel de evidencia 2 (respaldo moderado frente al Nivel 1 de Litio o Aripiprazol).",
+      "Nivel de evidencia 2 en CANMAT, como el litio (el aripiprazol es Nivel 1).",
       "Precaución cardiovascular: descartar arritmias o cardiopatía isquémica previa; vigilar taquicardia y riesgo de pérdida de densidad mineral ósea en tratamientos muy prolongados."
     ],
     "warnings_en": [
       "Augmentation dose: 25 – 50 µg/day as a single morning dose (start at 25 µg/d).",
-      "Level 2 evidence (moderate support compared with Level 1 for Lithium or Aripiprazole).",
+      "Level 2 evidence in CANMAT, like lithium (aripiprazole is Level 1).",
       "Cardiovascular caution: rule out prior arrhythmias or ischemic heart disease; monitor tachycardia and the risk of bone mineral density loss with very prolonged treatment."
     ],
     "sources": [

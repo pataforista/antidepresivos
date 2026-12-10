@@ -420,3 +420,31 @@ describe('Embarazo y sedación (revisión pre-lanzamiento 2026-12)', () => {
     expect([esById.ADP_RAPID_04.nivel_sedacion, enById.ADP_RAPID_04.nivel_sedacion]).toEqual(['3', '3']); // Z1
   });
 });
+
+describe('Contenido estático y quiz (revisión pre-lanzamiento 2026-12)', () => {
+  const guias = load('guias_clinicas.json');
+  const byId = Object.fromEntries(synergies.map(s => [s.id, s]));
+  const allText = (o) => JSON.stringify(o);
+
+  test('decisiones del Owner sobre combinaciones y guías (2026-12-10)', async () => {
+    const { isSubsetList } = await import('../src/lib/quizUtils.js');
+    const peri = guias.conditions.find(c => c.id === 'perinatal');                 // G1
+    expect(allText(peri)).toMatch(/brexanolona se retiró/);
+    expect(allText(peri)).toMatch(/brexanolone was withdrawn/);
+    expect(byId.welloft_heroic.warnings.join(' ')).not.toMatch(/\bTCA\b/);         // SY1
+    expect(byId.ssri_snri_lithium.description).toMatch(/Nivel 2/);                 // SY2
+    expect(allText(byId.ssri_snri_lithium)).not.toMatch(/Nivel (de Evidencia )?1|Level 1/i);
+    expect(byId.ssri_snri_lithium.warnings.join(' ')).toMatch(/síndrome serotoninérgico/); // SY3
+    expect(byId.ssri_snri_lithium.warnings_en.join(' ')).toMatch(/serotonin syndrome/);
+    expect(byId.ssri_snri_aripiprazole.warnings[0]).toMatch(/máximo 15 mg\/día/);  // SY4
+    expect(allText(synergies)).not.toMatch(/"Milnacipran"/);                       // SY5
+    expect(isSubsetList('IMAO', 'IMAO; Linezolid; Azul de metileno IV')).toBe(true); // Q1
+    expect(isSubsetList('IMAO; Pimozida', 'IMAO; Linezolid; Azul de metileno IV')).toBe(false);
+    expect(isSubsetList('Alto', 'Moderado')).toBe(false);
+  });
+
+  test('las combinaciones solo nombran fármacos del dataset', () => {
+    const names = new Set(es.map(f => f.nombre_generico));
+    for (const s of synergies) for (const d of s.drugs ?? []) expect([s.id, d, names.has(d)]).toEqual([s.id, d, true]);
+  });
+});

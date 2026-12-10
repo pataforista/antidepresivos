@@ -219,3 +219,25 @@ Lactancia: **Insufficient data**. El dataset no tiene un campo de lactancia.
 - misma estructura en ES y EN;
 - ninguna categoría FDA A/B/C/D/X;
 - las decisiones P1–P7 y Z1.
+
+## 10. Contenido estático y quiz (2026-12-10)
+
+Revisión de `synergies.json` (8 combinaciones), `guias_clinicas.json` (7 condiciones), las perlas del Interacciómetro y la lógica del quiz. Opción A aprobada por el Owner.
+
+| # | Dónde | Cambio | Fuente |
+|---|---|---|---|
+| G1 | Guía perinatal | Se recomendaba la brexanolona. Ahora: zuranolona; la brexanolona se retiró del mercado estadounidense en 2025 | NDA de Zulresso retirada (decisión del Owner, §5) |
+| SY1 | Sertralina + bupropión | "TCA" (ambiguo) pasa a "trastornos de la conducta alimentaria" | Ficha Wellbutrin |
+| SY2 | ISRS/IRSN + litio | Decía "Nivel 1 (CANMAT 2023)". Ahora: Nivel 2 y segunda línea en CANMAT; primera línea en Maudsley/NICE. Se corrigió también la comparación en la tarjeta de T3 | CANMAT 2016/2023 |
+| SY3 | ISRS/IRSN + litio | Añadido: riesgo (raro) de síndrome serotoninérgico; vigilar al iniciar el litio | Ficha FDA del litio |
+| SY4 | ISRS/IRSN + aripiprazol | Decía "máximo 10 mg/día". Ahora: inicio 2–5, recomendado 5–10, máximo 15 mg/día | Ficha Abilify |
+| SY5 | Combinaciones ISRS/IRSN | "Milnacipran" (no está en el dataset) pasa a "Levomilnacipran" | Dataset |
+| Q1 | Quiz | Se descartan los distractores cuyos elementos están todos en la respuesta correcta (p. ej., "IMAO" frente a "IMAO; Linezolid; …"). Nueva función `isSubsetList` en `src/lib/quizUtils.js` | Código |
+
+`missing_pearls.json` no lo usa el código; no tiene impacto.
+
+**Prevención:**
+- tests de las decisiones G1, SY1–SY5 y Q1;
+- un test que exige que toda combinación nombre solo fármacos del dataset.
+
+**Comprobación en navegador:** 16 preguntas de quiz generadas (modos especialista y clínico) sin errores; la guía perinatal muestra el texto nuevo.
