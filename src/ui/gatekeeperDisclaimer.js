@@ -27,6 +27,9 @@ export function mountLegalModal() {
   const modal = document.createElement("div");
   modal.className = "gatekeeper animate-fade-in";
   modal.style.zIndex = "3000";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-labelledby", "legalModalTitle");
   modal.innerHTML = `
     <div class="gatekeeper__card" style="position:relative; padding:0; overflow:hidden;">
       <div class="gatekeeper__card-header">
@@ -34,7 +37,7 @@ export function mountLegalModal() {
         <button type="button" class="btn btn--circle btn--ghost legalModalClose" aria-label="${en ? "Close legal notice" : "Cerrar aviso legal"}" style="width:24px; height:24px; font-size:0.75rem; border:none; box-shadow:none; color:var(--text-main); background:none; margin:0; padding:0; min-width:auto; cursor:pointer;">✕</button>
       </div>
       <div class="gatekeeper__card-body" style="padding:20px;">
-        <h2 class="h2" style="margin-top:0; font-size:1.5rem;">${en ? "Legal Notice" : "Aviso Legal"}</h2>
+        <h2 id="legalModalTitle" class="h2" style="margin-top:0; font-size:1.5rem;">${en ? "Legal Notice" : "Aviso Legal"}</h2>
         <div class="alert alert--warning" style="margin-bottom: 24px; text-align: left; font-size: 0.85rem; line-height: 1.5;">
             ${disclaimerBodyHtml()}
         </div>
@@ -44,9 +47,12 @@ export function mountLegalModal() {
 
   // Cierre sin manejadores inline (la CSP bloquea onclick=""): botón ✕,
   // clic en el fondo o tecla Escape.
+  const opener = document.activeElement;
   function closeModal() {
     document.removeEventListener("keydown", onKeydown);
     modal.remove();
+    // Devuelve el foco al control que abrió el aviso
+    if (opener && typeof opener.focus === "function" && document.contains(opener)) opener.focus();
   }
   function onKeydown(e) {
     if (e.key === "Escape") closeModal();
@@ -58,6 +64,7 @@ export function mountLegalModal() {
   document.addEventListener("keydown", onKeydown);
 
   document.body.appendChild(modal);
+  modal.querySelector(".legalModalClose").focus();
 }
 
 export function mountDisclaimerGate({ rootEl, onAllow }) {
@@ -70,14 +77,14 @@ export function mountDisclaimerGate({ rootEl, onAllow }) {
   function renderDisclaimer() {
     const en = isEn();
     rootEl.innerHTML = `
-      <div class="gatekeeper">
-        <div class="gatekeeper__card" style="padding:0; overflow:hidden;">
+      <div class="gatekeeper" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateBody">
+        <div class="gatekeeper__card" tabindex="-1" style="padding:0; overflow:hidden;">
           <div class="gatekeeper__card-header">
             <span>${icon("warn")} ${en ? "Clinical support notice" : "Aviso de soporte clínico"}</span>
           </div>
           <div class="gatekeeper__card-body" style="padding:20px;">
-            <h2 class="h2" style="margin-top:0; font-size:1.5rem;">${en ? "Notice and limitations of use" : "Aviso y limitaciones de uso"}</h2>
-            <div class="alert alert--warning" style="margin-bottom: 24px; text-align: left; font-size: 0.85rem; line-height: 1.5;">
+            <h2 id="gateTitle" class="h2" style="margin-top:0; font-size:1.5rem;">${en ? "Notice and limitations of use" : "Aviso y limitaciones de uso"}</h2>
+            <div id="gateBody" class="alert alert--warning" style="margin-bottom: 24px; text-align: left; font-size: 0.85rem; line-height: 1.5;">
                ${disclaimerBodyHtml()}
             </div>
             <div style="display:flex;justify-content:flex-end;gap:8px">
@@ -89,6 +96,10 @@ export function mountDisclaimerGate({ rootEl, onAllow }) {
         </div>
       </div>
     `;
+
+    // El foco entra en el aviso (en la tarjeta, no en el botón, para que la
+    // lectura empiece por el título y no salte al final en pantallas pequeñas)
+    rootEl.querySelector(".gatekeeper__card")?.focus({ preventScroll: true });
 
     const btn = document.getElementById("btnAcceptDisclaimer");
     if (btn) {

@@ -14,7 +14,7 @@ export function renderDetail(view, id) {
    if (!item) {
       view.innerHTML = `
       <div style="padding:var(--space-8); text-align:center">
-        <h2 class="h2">${i18n.t("data_not_found")}</h2>
+        <h1 class="h2">${i18n.t("data_not_found")}</h1>
         <p class="text-muted">${i18n.t("drug_not_found")} <b>${escapeHtml(id)}</b>.</p>
         <a href="/" class="btn btn--primary" style="margin-top:var(--space-6)">${i18n.t("back_to_list")}</a>
       </div>

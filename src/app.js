@@ -386,9 +386,17 @@ function renderRoute(route) {
     else if (route.name === "guias") renderGuias(view);
     else if (route.name === "glosario") renderGlosario(view);
     else view.innerHTML = "<p>Ruta no reconocida.</p>";
+    updateDocumentTitle(view, route);
   };
 
   withViewTransition(doRender);
+}
+
+/** Título de pestaña por vista: los lectores de pantalla anuncian el cambio de ruta (WCAG 2.4.2). */
+const BASE_TITLE = document.title;
+function updateDocumentTitle(view, route) {
+  const heading = view.querySelector("h1")?.textContent?.trim();
+  document.title = route.name === "list" || !heading ? BASE_TITLE : `${heading} — Antidepresivos`;
 }
 
 /* ============================================================
@@ -789,12 +797,12 @@ function renderCompare(view) {
   if (!rows.length) {
     view.innerHTML = `
       <div class="animate-fade-in" style="text-align:center; padding:var(--space-8);">
-        <h2 class="h2">${i18n.t("compare_empty_title")}</h2>
+        <h1 class="h2">${i18n.t("compare_empty_title")}</h1>
         <p class="text-muted" style="margin-bottom:var(--space-6)">${i18n.t("compare_empty_msg")}</p>
 
         <!-- Empty State Dropdown -->
         <div style="max-width:300px; margin:0 auto var(--space-6);">
-            <select id="selCompareEmpty" class="btn btn--outline" style="width:100%; text-align:left; padding:12px;">
+            <select id="selCompareEmpty" aria-label="${escapeHtml(i18n.t("compare_add_drug_empty").replace(/^\+\s*/, ""))}" class="btn btn--outline" style="width:100%; text-align:left; padding:12px;">
                 <option value="">${i18n.t("compare_add_drug_empty")}</option>
                 ${availableDrugs.map(d => `<option value="${escapeHtml(d.id_farmaco)}">${escapeHtml(d.nombre_generico)}</option>`).join('')}
             </select>
@@ -857,7 +865,7 @@ function renderCompare(view) {
   view.innerHTML = `
     <div class="animate-fade-in">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6); gap:var(--space-4); flex-wrap:wrap;">
-        <h2 class="h2" style="margin:0">${i18n.t("compare_title")}</h2>
+        <h1 class="h2" style="margin:0">${i18n.t("compare_title")}</h1>
         <a href="/" class="btn btn--outline text-xs" style="font-weight:700">${i18n.t("compare_back")}</a>
       </div>
 

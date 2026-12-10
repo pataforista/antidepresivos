@@ -30,7 +30,7 @@ export function renderAjuste(view) {
             <!-- Cabecera -->
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6); gap:var(--space-4); flex-wrap:wrap;">
                 <div>
-                    <h2 class="h2" style="margin:0">${i18n.t("dose_adjustment")}</h2>
+                    <h1 class="h2" style="margin:0">${i18n.t("dose_adjustment")}</h1>
                     <p class="text-muted" style="margin-top:var(--space-2); margin-bottom:0;">
                         ${i18n.t("adjustment_subtitle")}
                     </p>
@@ -48,7 +48,8 @@ export function renderAjuste(view) {
 
             <!-- Buscador -->
             <div class="card glass-effect" style="padding: var(--space-5); margin-bottom: var(--space-6);">
-                <input type="text" id="ajusteSearch" placeholder="${i18n.t("search_drug_placeholder")}" class="btn btn--outline"
+                <label class="field-box__label" for="ajusteSearch">${i18n.getLocale() === "en" ? "Search drug" : "Buscar fármaco"}</label>
+                <input type="search" id="ajusteSearch" placeholder="${i18n.t("search_drug_placeholder")}" class="btn btn--outline"
                     style="width:100%; text-align:left; background:var(--color-surface); font-size:1rem; padding:14px; font-family:var(--font-body);">
             </div>
 

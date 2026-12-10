@@ -16,7 +16,7 @@ export function renderGuias(view) {
   if (!conditions.length) {
     view.innerHTML = `
       <div class="animate-fade-in" style="text-align:center; padding:var(--space-8);">
-        <h2 class="h2">${t("Guías Clínicas", "Clinical Guidelines")}</h2>
+        <h1 class="h2">${t("Guías Clínicas", "Clinical Guidelines")}</h1>
         <p class="text-muted">${t("No se pudieron cargar las guías.", "Could not load the guidelines.")}</p>
         <a href="/" class="btn btn--primary" style="margin-top:var(--space-6)">${t("Volver", "Back")}</a>
       </div>`;
@@ -50,7 +50,7 @@ export function renderGuias(view) {
     <div class="animate-fade-in">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6); gap:var(--space-4); flex-wrap:wrap;">
         <div>
-          <h2 class="h2" style="margin:0">${t("Guías Clínicas", "Clinical Guidelines")}</h2>
+          <h1 class="h2" style="margin:0">${t("Guías Clínicas", "Clinical Guidelines")}</h1>
           <p class="text-sm text-muted" style="margin-top:var(--space-2);">${t("Orientaciones de primera línea por trastorno (NICE · APA · CANMAT · ACOG).", "First-line orientations by disorder (NICE · APA · CANMAT · ACOG).")}</p>
         </div>
         <a href="/" class="btn btn--outline text-xs" style="font-weight:700">← ${i18n.t("btn_back")} ${i18n.t("btn_list")}</a>
