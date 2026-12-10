@@ -448,3 +448,42 @@ describe('Contenido estático y quiz (revisión pre-lanzamiento 2026-12)', () =>
     for (const s of synergies) for (const d of s.drugs ?? []) expect([s.id, d, names.has(d)]).toEqual([s.id, d, true]);
   });
 });
+
+describe('Farmacogenómica y boxed warning (revisión pre-lanzamiento 2026-12)', () => {
+  // black_box_warning = «¿tiene boxed warning en su ficha técnica estadounidense (FDA)?»
+  // true / false / null (sin ficha FDA: el campo no aplica).
+  const SIN_FICHA_FDA = ['ADP_ATYP_06', 'ADP_ATYP_07', 'ADP_ATYP_08', 'ADP_NRI_01', 'ADP_MAOI_05', 'ADP_TCA_09', 'ADP_TCA_10'];
+
+  test('fármacos sin ficha FDA tienen black_box_warning null en ambos idiomas', () => {
+    for (const id of SIN_FICHA_FDA) {
+      expect([id, esById[id].black_box_warning, enById[id].black_box_warning]).toEqual([id, null, null]);
+      expect(esById[id].fecha_aprobacion_fda).toBe('Nunca_aprobado');
+    }
+  });
+
+  test('fármacos con ficha FDA tienen black_box_warning booleano', () => {
+    for (const d of es) {
+      if (SIN_FICHA_FDA.includes(d.id_farmaco)) continue;
+      expect([d.id_farmaco, typeof d.black_box_warning]).toEqual([d.id_farmaco, 'boolean']);
+    }
+    expect(esById.ADP_RAPID_01.black_box_warning).toBe(false); // ketamina: ficha FDA sin boxed warning
+    expect(esById.ADP_AUG_06.black_box_warning).toBe(false);   // modafinilo
+  });
+
+  test('null no muestra la alerta de caja negra', () => {
+    const [d] = normalizeDatasetItems([{ black_box_warning: null }]);
+    expect(d._norm.flags.black_box_warning).toBeNull();
+  });
+
+  test('paroxetina: CYP2D6 con recomendación CPIC 2023 (PMID 37032427)', () => {
+    expect(esById.ADP_SSRI_03.polimorfismos_relevantes).toMatch(/^CYP2D6 \(CPIC 2023/);
+    expect(enById.ADP_SSRI_03.polimorfismos_relevantes).toMatch(/^CYP2D6 \(CPIC 2023/);
+  });
+
+  test('ningún fármaco deja vacío el campo de farmacogenómica', () => {
+    for (const d of [...es, ...en]) {
+      expect([d.id_farmaco, String(d.polimorfismos_relevantes ?? '').trim().length > 0]).toEqual([d.id_farmaco, true]);
+    }
+    expect(esById.ADP_AUG_05.polimorfismos_relevantes).toBe('Sin guía CPIC aplicable');
+  });
+});

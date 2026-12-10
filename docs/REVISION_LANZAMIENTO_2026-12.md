@@ -241,3 +241,28 @@ Revisión de `synergies.json` (8 combinaciones), `guias_clinicas.json` (7 condic
 - un test que exige que toda combinación nombre solo fármacos del dataset.
 
 **Comprobación en navegador:** 16 preguntas de quiz generadas (modos especialista y clínico) sin errores; la guía perinatal muestra el texto nuevo.
+
+## 11. Farmacogenómica y boxed warning (2026-12-10)
+
+Decisiones del Owner. Fuente farmacogenómica: Bousman CA et al. CPIC Guideline for CYP2D6, CYP2C19, CYP2B6, SLC6A4 and HTR2A and serotonin reuptake inhibitor antidepressants. *Clin Pharmacol Ther* 2023;114(1):51-68. PMID 37032427, doi:10.1002/cpt.2903.
+
+| # | Campo | Cambio |
+|---|---|---|
+| PG1 | Paroxetina, `polimorfismos_relevantes` | Decía "No" (ES). Ahora (ES/EN): CYP2D6; en metabolizador lento, CPIC 2023 sugiere dosis inicial más baja y titulación lenta, o una alternativa que no dependa de CYP2D6 |
+| PG2 | Liotironina, `polimorfismos_relevantes` | Campo vacío. Ahora: "Sin guía CPIC aplicable" / "No applicable CPIC guideline" |
+| BB1 | `black_box_warning` | **Definición:** ¿tiene la ficha técnica estadounidense (FDA) una *boxed warning*? Tres estados: `true`, `false`, o `null` cuando el fármaco no tiene ficha FDA y la pregunta no aplica |
+| BB2 | Agomelatina, mianserina, tianeptina, reboxetina, moclobemida, dosulepina, lofepramina | Pasan a `null` (ES/EN). Antes, mianserina y reboxetina mostraban la alerta (`true`) y los otros cinco decían `false`. Ketamina y modafinilo siguen en `false`: tienen ficha FDA sin boxed warning |
+
+La interfaz ya trataba `null` como "sin alerta" (`parseSiNoDesconocido`). Comprobado en el navegador: el distintivo desaparece en mianserina, reboxetina y agomelatina, y sigue apareciendo en paroxetina. 0 errores de página.
+
+**Prevención:**
+- los fármacos sin ficha FDA deben tener `null`, y el resto un booleano;
+- `polimorfismos_relevantes` no puede quedar vacío en ningún idioma;
+- test de la decisión PG1.
+
+**Pendiente de decisión del Owner (barrido final):**
+- `nivel_sedacion` difiere entre ES y EN en 11 fármacos;
+- `perfil_activacion` no coincide en vortioxetina ni en fluvoxamina;
+- el texto de `polimorfismos_relevantes` no coincide entre ES y EN en fluvoxamina, levomilnacipran, sertralina, los IMAO, mirtazapina y trazodona.
+
+La interfaz no muestra el volumen de distribución ni la excreción renal o fecal de la liotironina (campos vacíos), así que no hay impacto visible.

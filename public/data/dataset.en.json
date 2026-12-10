@@ -845,7 +845,7 @@
       "fecha_aprobacion_fda": "Never_approved",
       "indicaciones_aprobadas_fda": "Never FDA approved for depression",
       "estado_comercial_fda": "N/D",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "MDD",
       "restricciones_ue": "Liver function tests (LFTs) required at baseline and 3, 6, 12 and 24 weeks",
@@ -868,7 +868,7 @@
           "perfil_activacion_ord": 0
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -936,7 +936,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Not approved in the US",
       "estado_comercial_fda": "N/A",
-      "black_box_warning": true,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depression",
       "restricciones_ue": "Blood count monitoring (risk of dyscrasias)",
@@ -959,7 +959,7 @@
           "perfil_activacion_ord": 0
         },
         "flags": {
-          "black_box_warning": true,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1027,7 +1027,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Not approved in the US (controlled substance in some states)",
       "estado_comercial_fda": "N/A",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depression (national authorizations in France, etc.)",
       "restricciones_ue": "Monitoring for abuse potential",
@@ -1050,7 +1050,7 @@
           "perfil_activacion_ord": 1
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1113,7 +1113,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Rejected by the FDA over efficacy concerns",
       "estado_comercial_fda": "N/A",
-      "black_box_warning": true,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depression",
       "restricciones_ue": "Avoid if high cardiovascular risk",
@@ -1136,7 +1136,7 @@
           "perfil_activacion_ord": 2
         },
         "flags": {
-          "black_box_warning": true,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1553,7 +1553,7 @@
       "fecha_aprobacion_fda": "Never_approved",
       "indicaciones_aprobadas_fda": "N/A",
       "estado_comercial_fda": "N/D",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "MDD; Social Anxiety Disorder",
       "restricciones_ue": "Take after meals; generally does not require strict tyramine diet (at normal doses)",
@@ -1576,7 +1576,7 @@
           "perfil_activacion_ord": 1
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1801,7 +1801,7 @@
       "inhibicion_enzimatica_relevante": "Strong CYP2D6 inhibitor",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "N/A",
-      "polimorfismos_relevantes": "CYP2D6 variability",
+      "polimorfismos_relevantes": "CYP2D6 (CPIC 2023: poor metabolizer → consider a lower starting dose and slower titration, or an alternative not dependent on CYP2D6)",
       "ajuste_insuficiencia_hepatica": "Severe HI: start 10 mg/day; max 40 mg/day",
       "ajuste_insuficiencia_renal": "Severe RI (CrCl <30 mL/min): start 10 mg/day; max 40 mg/day",
       "dosis_inicio_adulto": "20 mg/day",
@@ -3210,7 +3210,7 @@
       "fecha_aprobacion_fda": "Never_approved",
       "indicaciones_aprobadas_fda": "Never FDA approved",
       "estado_comercial_fda": "N/D",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "MDD",
       "restricciones_ue": "Yes / Removed in some markets due to toxicity in overdose",
@@ -3233,7 +3233,7 @@
           "perfil_activacion_ord": 0
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -3296,7 +3296,7 @@
       "fecha_aprobacion_fda": "Never_approved",
       "indicaciones_aprobadas_fda": "Never FDA approved",
       "estado_comercial_fda": "N/D",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "MDD",
       "restricciones_ue": "Yes",
@@ -3319,7 +3319,7 @@
           "perfil_activacion_ord": 1
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -3763,7 +3763,8 @@
         ]
       },
       "sustrato_enzimatico_principal": "Tissue deiodination (non-CYP)",
-      "inhibicion_enzimatica_relevante": "None"
+      "inhibicion_enzimatica_relevante": "None",
+      "polimorfismos_relevantes": "No applicable CPIC guideline"
     },
     {
       "id_farmaco": "ADP_AUG_06",

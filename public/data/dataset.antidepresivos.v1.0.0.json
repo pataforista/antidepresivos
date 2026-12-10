@@ -860,7 +860,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Nunca aprobado FDA",
       "estado_comercial_fda": "Nunca_aprobado",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depresión",
       "restricciones_ue": "Monitoreo obligatorio de transaminasas",
@@ -883,7 +883,7 @@
           "perfil_activacion_ord": 0
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -951,7 +951,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "No aprobado en EE.UU.",
       "estado_comercial_fda": "N/A",
-      "black_box_warning": true,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depresión",
       "restricciones_ue": "Monitorización hemograma (riesgo discrasias)",
@@ -974,7 +974,7 @@
           "perfil_activacion_ord": 0
         },
         "flags": {
-          "black_box_warning": true,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1042,7 +1042,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "No aprobado en EE.UU. (sustancia controlada en algunos estados)",
       "estado_comercial_fda": "N/A",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depresión (autorizaciones nacionales en Francia, etc.)",
       "restricciones_ue": "Vigilancia por potencial de abuso",
@@ -1065,7 +1065,7 @@
           "perfil_activacion_ord": 1
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1128,7 +1128,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Rechazado por FDA por dudas sobre eficacia",
       "estado_comercial_fda": "N/A",
-      "black_box_warning": true,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depresión",
       "restricciones_ue": "Evitar si hay riesgo CV alto",
@@ -1151,7 +1151,7 @@
           "perfil_activacion_ord": 2
         },
         "flags": {
-          "black_box_warning": true,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1578,7 +1578,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Nunca aprobado FDA",
       "estado_comercial_fda": "N/D",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Trastorno depresivo mayor; Trastorno de ansiedad social",
       "restricciones_ue": "Tomar tras las comidas; en general no requiere dieta estricta baja en tiramina a dosis habituales",
@@ -1601,7 +1601,7 @@
           "perfil_activacion_ord": 1
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1826,7 +1826,7 @@
       "inhibicion_enzimatica_relevante": "Inhibidor potente CYP2D6",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
-      "polimorfismos_relevantes": "No",
+      "polimorfismos_relevantes": "CYP2D6 (CPIC 2023: metabolizador lento → considerar dosis inicial más baja y titulación lenta, o alternativa no dependiente de CYP2D6)",
       "ajuste_insuficiencia_hepatica": "IH grave: inicio 10 mg/día; máx. 40 mg/día",
       "ajuste_insuficiencia_renal": "IR grave (ClCr <30 mL/min): inicio 10 mg/día; máx. 40 mg/día",
       "dosis_inicio_adulto": "20 mg/día",
@@ -3250,7 +3250,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Nunca aprobado FDA",
       "estado_comercial_fda": "N/D",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Trastorno depresivo mayor",
       "restricciones_ue": "Sí / Retirado en algunos mercados por toxicidad en sobredosis",
@@ -3273,7 +3273,7 @@
           "perfil_activacion_ord": 0
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -3336,7 +3336,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Nunca aprobado FDA",
       "estado_comercial_fda": "N/D",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Trastorno depresivo mayor",
       "restricciones_ue": "Sí",
@@ -3359,7 +3359,7 @@
           "perfil_activacion_ord": 1
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -3803,7 +3803,8 @@
         ]
       },
       "sustrato_enzimatico_principal": "Desyodación tisular (no CYP)",
-      "inhibicion_enzimatica_relevante": "Nula"
+      "inhibicion_enzimatica_relevante": "Nula",
+      "polimorfismos_relevantes": "Sin guía CPIC aplicable"
     },
     {
       "id_farmaco": "ADP_AUG_06",
