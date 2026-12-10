@@ -260,9 +260,26 @@ La interfaz ya trataba `null` como "sin alerta" (`parseSiNoDesconocido`). Compro
 - `polimorfismos_relevantes` no puede quedar vacío en ningún idioma;
 - test de la decisión PG1.
 
-**Pendiente de decisión del Owner (barrido final):**
-- `nivel_sedacion` difiere entre ES y EN en 11 fármacos;
-- `perfil_activacion` no coincide en vortioxetina ni en fluvoxamina;
-- el texto de `polimorfismos_relevantes` no coincide entre ES y EN en fluvoxamina, levomilnacipran, sertralina, los IMAO, mirtazapina y trazodona.
+**Barrido final: sedación, activación y farmacogenómica (opción A del Owner)**
+
+| # | Campo | Cambio | Fuente |
+|---|---|---|---|
+| SD1 | `nivel_sedacion`: sertralina, citalopram, escitalopram, venlafaxina, desvenlafaxina, duloxetina | EN decía 0. Ahora 1 en ambos idiomas | Somnolencia en fichas FDA: sertralina 13 % frente a 6–7 % con placebo; citalopram 18 % frente a 10 %; venlafaxina 17–20 % frente a 8 %; duloxetina 10 % frente a 3 % |
+| SD2 | `nivel_sedacion`: imipramina 2, nortriptilina 1, fenelzina 1, isocarboxazida 1 | EN valía un punto más. Se adopta el valor ES | Maudsley (imipramina ++, nortriptilina +); sin fuente que respalde un 2 para los IMAO |
+| SD3 | `nivel_sedacion`: clomipramina | Valía 2 (ES) y 3 (EN). Ahora **3** en ambos | Ficha FDA en TOC: somnolencia del 54 % frente a 16 % con placebo. Maudsley la sitúa en "++"; el Owner prioriza el dato de la ficha |
+| AC1 | `perfil_activacion`: vortioxetina | Ahora Neutro / Neutral | Ficha EMA: efecto nulo o insignificante sobre la conducción |
+| AC2 | `perfil_activacion`: fluvoxamina | Ahora Bajo / Low, coherente con su sedación de 2 | Farmaco-EEG; comparaciones con amitriptilina y fluoxetina |
+| PG3 | Fluvoxamina | Decía CYP1A2 en ES; eso describe la inhibición y el efecto del tabaco, no un polimorfismo. Ahora: CYP2D6, con la recomendación CPIC para metabolizador lento | CPIC 2023 |
+| PG4 | Sertralina | Ahora CYP2C19 y CYP2B6; para CYP2B6 la recomendación es opcional | CPIC 2023 |
+| PG5 | Levomilnacipran, fenelzina, tranilcipromina, isocarboxazida, selegilina, mirtazapina, trazodona | Ahora "Sin guía CPIC" / "No CPIC guideline". Resuelve la contradicción en los IMAO: ES decía "alta variabilidad" y EN "Low variability" | CPIC 2023 |
+| PG6 | Vortioxetina y clomipramina (EN) | Se completa la traducción para igualarla al texto ES | Paridad |
+
+La moclobemida conserva "Variabilidad CYP2C19 / CYP2C19 variability": ES y EN coinciden y CPIC no la cubre.
+
+**Prevención:**
+- tests que exigen el mismo `nivel_sedacion` y los mismos ordinales en ES y EN;
+- tests de los valores SD1–SD3, AC1–AC2 y PG3–PG5.
+
+**Comprobación en navegador:** en la ficha de clomipramina, sertralina y fluvoxamina, ES y EN muestran el mismo nivel de sedación. 0 errores de página.
 
 La interfaz no muestra el volumen de distribución ni la excreción renal o fecal de la liotironina (campos vacíos), así que no hay impacto visible.

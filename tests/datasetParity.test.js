@@ -487,3 +487,36 @@ describe('Farmacogenómica y boxed warning (revisión pre-lanzamiento 2026-12)',
     expect(esById.ADP_AUG_05.polimorfismos_relevantes).toBe('Sin guía CPIC aplicable');
   });
 });
+
+describe('Sedación, activación y farmacogenómica alineadas ES/EN (decisión del Owner 2026-12-10)', () => {
+  test('nivel_sedacion y perfil_activacion_ord idénticos en ambos idiomas', () => {
+    for (const d of es) {
+      const n = enById[d.id_farmaco];
+      expect([d.id_farmaco, String(n.nivel_sedacion)]).toEqual([d.id_farmaco, String(d.nivel_sedacion)]);
+    }
+    const esN = Object.fromEntries(normalizeDatasetItems(es).map(d => [d.id_farmaco, d._norm.ord]));
+    for (const d of normalizeDatasetItems(en)) expect([d.id_farmaco, d._norm.ord]).toEqual([d.id_farmaco, esN[d.id_farmaco]]);
+  });
+
+  test('valores de sedación decididos (fichas FDA / Maudsley)', () => {
+    const exp = { ADP_SSRI_01: '1', ADP_SSRI_04: '1', ADP_SSRI_05: '1', ADP_SNRI_01: '1', ADP_SNRI_02: '1', ADP_SNRI_03: '1',
+      ADP_TCA_01: '2', ADP_TCA_03: '1', ADP_TCA_06: '3', ADP_MAOI_01: '1', ADP_MAOI_03: '1' };
+    for (const [id, v] of Object.entries(exp)) expect([id, String(esById[id].nivel_sedacion)]).toEqual([id, v]);
+  });
+
+  test('activación: vortioxetina neutra, fluvoxamina baja', () => {
+    expect([esById.ADP_ATYP_04.perfil_activacion, enById.ADP_ATYP_04.perfil_activacion]).toEqual(['Neutro', 'Neutral']);
+    expect([esById.ADP_SSRI_06.perfil_activacion, enById.ADP_SSRI_06.perfil_activacion]).toEqual(['Bajo', 'Low']);
+  });
+
+  test('farmacogenómica según CPIC 2023', () => {
+    expect(esById.ADP_SSRI_06.polimorfismos_relevantes).toMatch(/^CYP2D6/);
+    expect(enById.ADP_SSRI_06.polimorfismos_relevantes).toMatch(/^CYP2D6/);
+    expect(esById.ADP_SSRI_01.polimorfismos_relevantes).toMatch(/CYP2C19 y CYP2B6/);
+    expect(enById.ADP_SSRI_01.polimorfismos_relevantes).toMatch(/CYP2C19 and CYP2B6/);
+    for (const id of ['ADP_SNRI_04', 'ADP_MAOI_01', 'ADP_MAOI_02', 'ADP_MAOI_03', 'ADP_MAOI_04', 'ADP_ATYP_02', 'ADP_ATYP_03']) {
+      expect([id, esById[id].polimorfismos_relevantes]).toEqual([id, expect.stringMatching(/^Sin guía CPIC/)]);
+      expect([id, enById[id].polimorfismos_relevantes]).toEqual([id, expect.stringMatching(/^No CPIC guideline/)]);
+    }
+  });
+});
