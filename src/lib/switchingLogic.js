@@ -117,14 +117,16 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
   const curated = findCuratedPair(fromDrug, toDrug, matrix);
 
   if (curated) {
-    const isMaoiContraindication = Array.isArray(curated.contraindications) &&
-      curated.contraindications.some(c => /imao|maoi/i.test(c));
+    // La lista "contraindications" del par (p. ej. "IMAO") describe con qué NO combinar,
+    // no el riesgo del cambio. La alerta roja se reserva para lavados obligatorios
+    // o transiciones en las que interviene un IMAO.
+    const isHighRisk = curated.strategy === 'washout' || isMAOI(fromDrug) || isMAOI(toDrug);
 
     return {
       strategy: curated.strategy,
       taper_days: curated.taper_days || 0,
       washout_days: curated.washout_days || 0,
-      isHighRisk: isMaoiContraindication,
+      isHighRisk,
       source: 'matrix',
       desc: isEn
         ? `Curated guideline protocol: ${curated.taper_days || 0} days reduction, ${curated.washout_days || 0} days washout.`
@@ -138,7 +140,41 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
 
   // 3. Reglas clínicas basadas en evidencia (Fallback)
 
-  // Caso 3.1: Moclobemida (RIMA) de origen (Moclobemida -> cualquier serotoninérgico)
+  // Caso 3.1a: Moclobemida -> IMAO irreversible (NHS SPS: 24 h, plazo final a criterio del especialista)
+  if (isRIMA(fromDrug) && isIrreversibleMAOI(toDrug)) {
+    const notes = [
+      isEn
+        ? "Gradually reduce and stop moclobemide; wait at least 24 hours before starting the MAOI. The specialist decides the final washout case by case, depending on the MAOI being started (NHS Specialist Pharmacy Service)."
+        : "Reducir moclobemida gradualmente y suspender; esperar al menos 24 horas antes de iniciar el IMAO. El especialista decide el lavado definitivo caso por caso según el IMAO que se inicia (NHS Specialist Pharmacy Service).",
+      isEn
+        ? "Do NOT cross-taper: high risk of serotonin syndrome and hypertensive crisis."
+        : "NO realizar reducción cruzada: riesgo alto de síndrome serotoninérgico y crisis hipertensiva.",
+      isEn
+        ? "Start the dietary tyramine restriction before the first dose of the irreversible MAOI."
+        : "Iniciar la restricción dietética de tiramina antes de la primera dosis del IMAO irreversible."
+    ];
+    if (/tranilcipromina|tranylcypromine/i.test(toDrug.nombre_generico || '')) {
+      notes.push(isEn
+        ? "Tranylcypromine: consider starting at half the usual dose during the first week (NHS SPS)."
+        : "Tranilcipromina: considerar iniciar a la mitad de la dosis habitual durante la primera semana (NHS SPS).");
+    }
+    return {
+      strategy: 'washout',
+      taper_days: 0,
+      washout_days: 1,
+      isHighRisk: true,
+      source: 'clinical_rule',
+      desc: isEn
+        ? "Specialist switch: stop moclobemide and wait at least 24 hours before starting the irreversible MAOI; the specialist sets the final washout."
+        : "Cambio con supervisión del especialista: suspender moclobemida y esperar al menos 24 horas antes de iniciar el IMAO irreversible; el especialista fija el lavado definitivo.",
+      rationale: isEn
+        ? "Moclobemide is short-acting and reversible, but adding an irreversible MAOI combines two MAO inhibitors; timing must be individualized."
+        : "Moclobemida es reversible y de acción corta, pero al iniciar un IMAO irreversible se suman dos inhibidores de la MAO; el plazo debe individualizarse.",
+      notes
+    };
+  }
+
+  // Caso 3.1b: Moclobemida (RIMA) de origen (Moclobemida -> antidepresivo no IMAO)
   if (isRIMA(fromDrug)) {
     return {
       strategy: 'washout',
@@ -166,7 +202,19 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
   // Caso 3.2: Entrada a Moclobemida (Cualquier serotoninérgico -> Moclobemida)
   if (isRIMA(toDrug)) {
     const isFluox = isFluoxetine(fromDrug);
-    const washoutDays = isFluox ? 35 : 14;
+    const isVortiox = isVortioxetine(fromDrug);
+    const washoutDays = isFluox ? 35 : isVortiox ? 21 : 14;
+    const extraNotes = [];
+    if (isVortiox) {
+      extraNotes.push(isEn
+        ? "Vortioxetine → moclobemide: at least 21 days after the last vortioxetine dose; the label applies to every MAOI used in psychiatry, including moclobemide (FDA labeling)."
+        : "Vortioxetina → moclobemida: al menos 21 días tras la última dosis de vortioxetina; la ficha aplica a todo IMAO de uso psiquiátrico, incluida la moclobemida (Ficha técnica FDA).");
+    }
+    if (isIrreversibleMAOI(fromDrug)) {
+      extraNotes.push(isEn
+        ? "Continue the dietary tyramine restriction for 14 days after stopping the irreversible MAOI."
+        : "Mantener la restricción dietética de tiramina durante 14 días tras suspender el IMAO irreversible.");
+    }
     return {
       strategy: 'washout',
       taper_days: 0,
@@ -176,10 +224,10 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
       desc: isEn
         ? (isFluox
             ? "Requires a 5-week (35 days) drug-free washout period due to long norfluoxetine half-life."
-            : "Requires a strict drug-free washout period of at least 14 days before starting moclobemide.")
+            : `Requires a strict drug-free washout period of at least ${washoutDays} days before starting moclobemide.`)
         : (isFluox
             ? "Requiere un periodo de lavado libre de fármaco de 5 semanas (35 días) por la vida media prolongada de la norfluoxetina."
-            : "Requiere un periodo de lavado estricto de al menos 14 días antes de iniciar moclobemida."),
+            : `Requiere un periodo de lavado estricto de al menos ${washoutDays} días antes de iniciar moclobemida.`),
       rationale: isEn
         ? "Transitioning to any MAO inhibitor (including RIMA) requires clearing circulating serotonin reuptake inhibitors to avoid serotonin toxicity."
         : "La transición hacia cualquier inhibidor de la MAO (incluyendo RIMA) exige eliminar los fármacos serotoninérgicos previos para prevenir el síndrome serotoninérgico.",
@@ -189,7 +237,8 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
           : `Lavado estricto de ${washoutDays} días requerido antes de iniciar moclobemida.`,
         isEn
           ? "Monitor closely for emerging depressive symptoms or withdrawal during washout."
-          : "Vigilar estrechamente la reaparición de síntomas depresivos o de discontinuación durante el lavado."
+          : "Vigilar estrechamente la reaparición de síntomas depresivos o de discontinuación durante el lavado.",
+        ...extraNotes
       ]
     };
   }
@@ -226,6 +275,14 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
         isEn
           ? "Clomipramine → MAOI: FDA label states 14 days, but clinical guidelines (NHS, Keks et al.) recommend considering 21 days; individualize carefully."
           : "Clomipramina → IMAO: Ficha técnica indica 14 días, pero guías clínicas (NHS, Keks et al.) recomiendan considerar 21 días; individualizar cuidadosamente."
+      );
+    }
+
+    if (isIrreversibleMAOI(fromDrug) && !isSelegiline(fromDrug)) {
+      notes.push(
+        isEn
+          ? "Continue the dietary tyramine restriction for 14 days after stopping the MAOI."
+          : "Mantener la restricción dietética de tiramina durante 14 días tras suspender el IMAO."
       );
     }
 

@@ -169,3 +169,26 @@ Criterio: añadir solo lo que respalda la ficha técnica o fuentes que la resume
 **Moclobemida: bupropión y triptanes.** Se añadieron tras confirmarlos el Owner en la sección 4.3 de la ficha española (CIMA/AEMPS). Coinciden con la ficha francesa (ANSM) y con la lista británica (emc) de "no coadministrar".
 
 **Moclobemida: azul de metileno IV (no añadido).** No figura en ninguna ficha de moclobemida consultada (española, irlandesa ni canadiense), así que queda fuera por el criterio "solo ficha técnica". El riesgo farmacológico, sin embargo, es real: el azul de metileno es un inhibidor potente de la MAO-A (Ki ≈ 27 nM), y su combinación con un IMAO-A puede precipitar toxicidad serotoninérgica grave. Pendiente de reevaluar si el etiquetado cambia o si se adopta un criterio farmacológico.
+
+## 8. Auditoría de la matriz de cambio (switching) (2026-12-10)
+
+Revisión de los 21 pares curados de `switching_matrix.json` y de las reglas de `switchingLogic.js`. Ya eran correctos:
+- 14 días de lavado con IMAO irreversibles;
+- 35 días desde fluoxetina hacia IMAO o moclobemida;
+- 21 días desde vortioxetina hacia IMAO irreversible;
+- nota de 21 días para clomipramina;
+- 24 h tras moclobemida;
+- vigilancia hepática con agomelatina.
+
+Opción A aprobada por el Owner.
+
+| # | Cambio | Fuente |
+|---|---|---|
+| W1 | **Bug de interfaz.** Todos los pares curados salían como alerta roja, porque la lista `contraindications` del par incluía "IMAO". Ahora la alerta roja solo aparece si hay lavado obligatorio o interviene un IMAO. | Código |
+| W2 | Vortioxetina → moclobemida: 21 días (antes 14). | Ficha Trintellix (FDA/DailyMed): "within 21 days of stopping" para todo IMAO de uso psiquiátrico |
+| W3 | Moclobemida → IMAO irreversible: 24 h, alerta roja, plazo final a criterio del especialista. Con tranilcipromina, mitad de dosis la primera semana. | NHS SPS |
+| W4 | Tras suspender fenelzina, tranilcipromina o isocarboxazida: mantener la dieta sin tiramina 14 días. Antes solo se avisaba para la selegilina. | Queensland Health; fichas de IMAO |
+| W5 | Par sertralina → bupropión: "TCA" (ambiguo, porque se lee "tricíclico") pasa a "trastornos de la conducta alimentaria". | Ficha Wellbutrin (bulimia/anorexia) |
+| W6 | ISRS → moclobemida: se mantienen 14 días (opción conservadora). | El SPS y NHS GG&C indican 7 días (sertralina 7–14). La opción B (7/14/21/35 días) queda como posible ajuste futuro. |
+
+**Prevención:** el bloque 7 de `tests/switchingMatrix.test.js` fija W1–W6.
