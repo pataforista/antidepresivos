@@ -26,6 +26,7 @@ const ICONS = {
   quiz: svg('<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>'),
   settings: svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),
   info: svg('<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'),
+  drug: svg('<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>'),
   legal: svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'),
 };
 
@@ -55,6 +56,7 @@ const ROUTE_TO_ITEM = { detail: "list" };
 const SUPPORT_URL = "https://buymeacoffee.com/herramente";
 
 let shell = null;
+let palette = null;
 let handlers = null;
 
 const t = (key) => i18n.t(key);
@@ -107,6 +109,47 @@ function onSelect(item) {
   else handlers.navigate(def.path);
 }
 
+/* Paleta Ctrl+K: secciones de la app y, al buscar, los fármacos del dataset activo. */
+function paletteItems() {
+  const sections = ITEMS.map((it) => ({
+    id: `nav:${it.id}`,
+    navId: it.id,
+    label: t(it.label),
+    desc: t(it.desc),
+    group: it.group === "general" ? "" : t(`nav_group_${it.group}`),
+    icon: ICONS[it.id],
+  }));
+  const drugs = (store.getState().data?.dataset?.farmacos ?? []).map((d) => ({
+    id: `drug:${d.id_farmaco}`,
+    drugId: d.id_farmaco,
+    label: d.nombre_generico ?? String(d.id_farmaco),
+    desc: d.clase_terapeutica ?? "",
+    group: t("palette_group_drugs"),
+    icon: ICONS.drug,
+    searchExtra: [d.codigo_atc, d._search].filter(Boolean).join(" "),
+    onlyOnSearch: true,
+  }));
+  return [...sections, ...drugs];
+}
+
+function paletteLabels() {
+  return {
+    placeholder: t("palette_placeholder"),
+    aria: t("palette_aria"),
+    navigate: t("palette_navigate"),
+    open: t("palette_open"),
+    close: t("palette_close"),
+    empty: t("palette_empty"),
+    trigger: t("palette_trigger"),
+  };
+}
+
+function onPaletteSelect(item) {
+  handlers.haptic();
+  if (item.drugId != null) handlers.navigate(`/farmaco/${encodeURIComponent(item.drugId)}`);
+  else onSelect({ id: item.navId });
+}
+
 /**
  * Monta el shell una sola vez; las llamadas siguientes (cambio de idioma) sólo lo actualizan.
  * @param {{ navigate: (path: string) => void, openAction: (id: string) => void,
@@ -143,6 +186,15 @@ export function mountAppShell(h) {
     onBrand: () => handlers.navigate("/"),
   });
   renderExtras();
+
+  if (!window.HumanoPalette) {
+    throw new Error("La paleta común no cargó (/shared/humano-palette.js).");
+  }
+  palette = window.HumanoPalette.mount({
+    items: paletteItems,
+    onSelect: onPaletteSelect,
+    labels: paletteLabels(),
+  });
   return shell;
 }
 
@@ -157,6 +209,7 @@ export function refreshAppShell() {
     support: { href: SUPPORT_URL, label: t("aria_support_project") },
   });
   renderExtras();
+  palette?.update({ labels: paletteLabels() });
 }
 
 /** Marca como activo el ítem de la ruta actual. */

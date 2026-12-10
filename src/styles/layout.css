@@ -7,6 +7,9 @@ html, body {
     background-color: var(--color-bg);
 }
 
+/* El botón de búsqueda (Ctrl+K) se fija arriba a la derecha: el header le reserva el hueco. */
+:root { --hs-header-end-gap: 48px; }
+
 /* ── App Shell ────────────────────────────────────────────── */
 #app {
     /* El header del shell común (sticky, fuera de #app) ocupa --hs-header-h. */
