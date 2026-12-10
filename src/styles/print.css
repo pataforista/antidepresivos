@@ -32,6 +32,12 @@
 
   /* Ocultar elementos de navegación, controles interactivos y overlays */
   #dock-container,
+  .hs-header,
+  .hs-sidebar,
+  .hs-backdrop,
+  .hs-bottomnav,
+  .hs-sheet,
+  .hs-sheet-overlay,
   .dock,
   .nav-dock,
   .bottom-dock,

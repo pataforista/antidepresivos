@@ -1,10 +1,11 @@
 // src/ui/switchView.js
 import { store } from "../core/store.js";
-import { escapeHtml } from "../core/utils.js";
+import { escapeHtml, sentenceCase } from "../core/utils.js";
 import { i18n } from "../core/i18n.js";
 import { ensurePdfFooter } from "./pdfFooter.js";
 import { computeSwitchProtocol, isNonSwitchable } from "../lib/switchingLogic.js";
 
+import { icon } from "./icons.js";
 export function renderSwitching(view) {
     const state = store.getState();
     const dataset = state.data?.dataset?.farmacos ?? [];
@@ -47,8 +48,8 @@ export function renderSwitching(view) {
 
                 <p class="text-xs text-muted" style="margin-top: 14px; margin-bottom: 0; line-height: 1.5;">
                     ${isEn
-                        ? "ℹ Augmenting agents (Lithium, Atypical Antipsychotics, T3, Stimulants) and acute/infusion therapies (Ketamine, Esketamine, Brexanolone, Zuranolone) are excluded from the switching calculator as they are adjunctive treatments or require independent specialized protocols."
-                        : "ℹ Los agentes de potenciación (Litio, Antipsicóticos atípicos, T3, Estimulantes) y tratamientos de acción rápida/infusión (Ketamina, Esketamina, Brexanolona, Zuranolona) están excluidos del calculador de switching al tratarse de coadyuvantes o requerir esquemas especializados independientes."}
+                        ? `${icon("info")} Augmenting agents (Lithium, Atypical Antipsychotics, T3, Stimulants) and acute/infusion therapies (Ketamine, Esketamine, Brexanolone, Zuranolone) are excluded from the switching calculator as they are adjunctive treatments or require independent specialized protocols.`
+                        : `${icon("info")} Los agentes de potenciación (Litio, Antipsicóticos atípicos, T3, Estimulantes) y tratamientos de acción rápida/infusión (Ketamina, Esketamina, Brexanolona, Zuranolona) están excluidos del calculador de switching al tratarse de coadyuvantes o requerir esquemas especializados independientes.`}
                 </p>
                 
                 <div id="switchPlanContainer" style="margin-top: 30px; display:none;">
@@ -177,7 +178,7 @@ function updatePlan(fromId, toId, view) {
         srcEl.style.marginBottom = '10px';
     }
 
-    const strategyTitle = protocol.strategy.replace(/_/g, ' ').toUpperCase();
+    const strategyTitle = sentenceCase(protocol.strategy);
     view.querySelector('#strategyTitle').textContent = strategyTitle;
     view.querySelector('#strategyDesc').textContent = protocol.desc;
 
@@ -248,7 +249,7 @@ function renderSwitchChart(entry, fromName, toName) {
             labels: labels,
             datasets: [
                 {
-                    label: fromName.toUpperCase(),
+                    label: fromName,
                     data: fromData,
                     borderColor: 'rgba(239, 68, 68, 1)',
                     backgroundColor: 'rgba(239, 68, 68, 0.05)',
@@ -257,7 +258,7 @@ function renderSwitchChart(entry, fromName, toName) {
                     tension: 0.2
                 },
                 {
-                    label: toName.toUpperCase(),
+                    label: toName,
                     data: toData,
                     borderColor: 'rgba(16, 185, 129, 1)',
                     backgroundColor: 'rgba(16, 185, 129, 0.05)',

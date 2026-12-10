@@ -1,4 +1,5 @@
-/**
+
+import { icon } from "./icons.js";/**
  * coffeePopup.js — Mini popup de apoyo "Buy Me a Coffee"
  *
  * Estrategia no intrusiva:
@@ -149,7 +150,7 @@ function showCoffeePopup() {
        href="${BMAC_URL}"
        target="_blank"
        rel="noopener noreferrer">
-      ☕ Invitar un café
+      ${icon("coffee")} Invitar un café
     </a>
   `;
   document.body.appendChild(el);

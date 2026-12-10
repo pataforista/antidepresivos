@@ -1,7 +1,7 @@
-/* humano-tokens v1.1.0 — fuente: antipsicoticos-v3
+/* humano-tokens v1.2.0 — fuente: antipsicoticos-v3
    Tokens del sistema visual "humano" (paleta, superficies por tema, tipografía,
    forma, sombra y espaciado). Especificación: docs/PLAN_UNIFICACION_ESTETICA.md §3.
-   Se carga después de variables.css y antes de layout.css. Cambiar un token =
+   Se carga después de styles.css y antes de humano.css. Cambiar un token =
    PR aquí primero, subir la versión, luego copiar a las otras apps (§8). */
 
 :root {
@@ -76,6 +76,30 @@
   --viz-3: #B8732A;
   --viz-4: #2B8796;
   --viz-5: #3E9C7F;
+
+  /* Afinidad por receptores (16 receptores y 6 familias): ≥ 3:1 sobre superficies. */
+  --afin-d1: #7C5CE6;
+  --afin-d2: var(--h-raspberry);
+  --afin-d3: #6D48D9;
+  --afin-d4: #5835B8;
+  --afin-5ht1a: #C85A17;
+  --afin-5ht2a: #C93B7B;
+  --afin-5ht2c: #D1345B;
+  --afin-5ht6: #B84A62;
+  --afin-5ht7: #A84478;
+  --afin-h1: #B26B00;
+  --afin-m1: #2E8B6E;
+  --afin-m3: #1E785D;
+  --afin-a1: #2563EB;
+  --afin-a2: #3B76CC;
+  --afin-net: #B85D14;
+  --afin-sert: #9A4A0E;
+  --afin-fam-dopamina: var(--afin-d2);
+  --afin-fam-serotonina: var(--afin-5ht2a);
+  --afin-fam-histamina: var(--afin-h1);
+  --afin-fam-muscarinico: var(--afin-m3);
+  --afin-fam-adrenergico: var(--afin-a1);
+  --afin-fam-transportador: var(--afin-net);
 }
 
 .theme-light,
@@ -132,6 +156,28 @@
   --viz-3: #E8A45C;
   --viz-4: #6CC3D0;
   --viz-5: #4FB596;
+  --afin-d1: #B49CFA;
+  --afin-d2: var(--ritual-red);
+  --afin-d3: #9F7AEA;
+  --afin-d4: #8B6CE0;
+  --afin-5ht1a: #FB923C;
+  --afin-5ht2a: #F472B6;
+  --afin-5ht2c: #FB7185;
+  --afin-5ht6: #FDA4AF;
+  --afin-5ht7: #F9A8D4;
+  --afin-h1: #FBBF24;
+  --afin-m1: #6EE7B7;
+  --afin-m3: #34D399;
+  --afin-a1: #60A5FA;
+  --afin-a2: #93C5FD;
+  --afin-net: #F59E0B;
+  --afin-sert: #FBB040;
+  --afin-fam-dopamina: var(--afin-d2);
+  --afin-fam-serotonina: var(--afin-5ht2a);
+  --afin-fam-histamina: var(--afin-h1);
+  --afin-fam-muscarinico: var(--afin-m3);
+  --afin-fam-adrenergico: var(--afin-a1);
+  --afin-fam-transportador: var(--afin-net);
   /* Cabeceras con blobs en oscuro (hero, modal): fondo y halos de noche. */
   --hero-dark-a: #2A2D4B;
   --hero-dark-b: #2C2742;

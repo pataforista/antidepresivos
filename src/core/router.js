@@ -12,10 +12,16 @@
      /combinaciones          -> combo
      /guias                  -> guias
 
+   Convención común (docs/CONVENCION_URL.md): las rutas de arriba cuelgan de la base de la
+   app y el inglés lleva el prefijo /en (p. ej. /en/switching). La URL manda al navegar con
+   atrás/adelante; al arrancar manda si trae /en y, si no, la preferencia guardada.
+
    Incluye un shim que migra enlaces antiguos basados en hash
    (p.ej. /#/compare?ids=a,b) a las nuevas URLs reales, para no
    romper marcadores ni enlaces ya compartidos.
    ============================================================ */
+
+import { stripBase, withBase, splitLocale, withLocale } from "./urlConvention.js";
 
 export function createRouter(store, opts = {}) {
   const options = {
@@ -63,6 +69,17 @@ export function createRouter(store, opts = {}) {
 
     // 2) Listener popstate (atrás/adelante del navegador)
     window.addEventListener("popstate", () => handleLocationChange({ reason: "router:popstate" }));
+
+    // 2b) Al cambiar el idioma desde la interfaz, la URL pasa a /en/... o vuelve a la forma sin prefijo
+    store.subscribe("state:path:ui", ({ prev, next }) => {
+      if ((prev?.locale ?? null) === (next?.locale ?? null)) return;
+      const route = store.getState().route;
+      if (!route) return;
+      const url = buildPath(route, next?.locale);
+      if (currentUrl() === url) return;
+      replaceUrl(url);
+      store.patch({ route: { ...route, path: url } }, { reason: "router:locale" });
+    });
 
     // 3) Sync store -> URL para compare.ids
     store.subscribe("state:path:compare", ({ next }) => {
@@ -115,6 +132,13 @@ export function createRouter(store, opts = {}) {
     const parsed = parseLocation();
     const fixed = coerceRoute(parsed);
 
+    // El idioma de la URL manda al navegar (atrás/adelante). Al arrancar, app.js ya lo resolvió
+    // (URL con /en, o preferencia guardada si la URL no lleva prefijo).
+    if (meta.reason !== "router:init") {
+      const urlLocale = parsed.locale ?? "es";
+      if (urlLocale !== currentLocale()) store.updatePath("ui.locale", urlLocale);
+    }
+
     // Canonicaliza la URL si difiere de la forma esperada
     const canonical = buildPath(fixed);
     if (currentUrl() !== canonical) {
@@ -148,7 +172,8 @@ export function createRouter(store, opts = {}) {
      ========================= */
 
   function parseLocation() {
-    const pathname = location.pathname || "/";
+    const { locale, path: appPath } = splitLocale(stripBase(location.pathname || "/"));
+    const pathname = appPath.split("?")[0];
     const segs = pathname.split("/").filter(Boolean); // [] | ["comparador"] | ["farmaco","sertralina"]
     const head = segs[0] || "";
 
@@ -167,10 +192,14 @@ export function createRouter(store, opts = {}) {
     }
 
     const query = parseQuery((location.search || "").replace(/^\?/, ""));
-    return { path: currentUrl(), name, params, query };
+    return { path: currentUrl(), name, params, query, locale };
   }
 
-  function buildPath(route) {
+  function currentLocale() {
+    return store.getState().ui?.locale === "en" ? "en" : "es";
+  }
+
+  function buildPath(route, locale = currentLocale()) {
     const name = route?.name ?? "list";
     const q = route?.query ?? {};
     let path;
@@ -183,7 +212,7 @@ export function createRouter(store, opts = {}) {
     }
 
     const qs = buildQuery(q);
-    return qs ? `${path}?${qs}` : path;
+    return withLocale(qs ? `${path}?${qs}` : path, locale);
   }
 
   function coerceRoute(route) {
@@ -236,7 +265,7 @@ export function createRouter(store, opts = {}) {
     }
 
     const url = buildPath(coerceRoute(route));
-    history.replaceState(null, "", url); // limpia el #/ y deja la URL real
+    history.replaceState(null, "", withBase(url)); // limpia el #/ y deja la URL real
   }
 
   // Mapea los nombres antiguos del hash a los nombres de ruta internos
@@ -258,18 +287,19 @@ export function createRouter(store, opts = {}) {
      History writers
      ========================= */
 
+  // Ruta de la app: sin la base del despliegue, con el prefijo /en si lo lleva.
   function currentUrl() {
-    return `${location.pathname}${location.search}`;
+    return `${stripBase(location.pathname)}${location.search}`;
   }
 
   function pushUrl(url) {
     const target = normalizePath(url);
     if (currentUrl() === target) return;
-    history.pushState(null, "", target);
+    history.pushState(null, "", withBase(target));
   }
 
   function replaceUrl(url) {
-    history.replaceState(null, "", normalizePath(url));
+    history.replaceState(null, "", withBase(normalizePath(url)));
   }
 
   function normalizePath(url) {
@@ -279,7 +309,8 @@ export function createRouter(store, opts = {}) {
     if (u.startsWith("/#/")) u = u.slice(2);
     if (u.startsWith("#/")) u = u.slice(1);
     if (!u.startsWith("/")) u = "/" + u;
-    return u;
+    // Cualquier ruta interna adopta el idioma activo (idempotente si ya lo trae).
+    return withLocale(u, currentLocale());
   }
 
   /* =========================

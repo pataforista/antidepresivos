@@ -6,6 +6,7 @@ import { store } from "../core/store.js";
 import * as policy from "../core/policy.js";
 import { i18n } from "../core/i18n.js";
 
+import { icon } from "./icons.js";
 const isEn = () => i18n.getLocale() === "en";
 
 /** Texto del aviso de uso, compartido por la puerta de entrada y el modal legal. */
@@ -29,7 +30,7 @@ export function mountLegalModal() {
   modal.innerHTML = `
     <div class="gatekeeper__card" style="position:relative; padding:0; overflow:hidden;">
       <div class="gatekeeper__card-header">
-        <span>⚖ ${en ? "LEGAL NOTICE" : "AVISO LEGAL"}</span>
+        <span>${icon("scale")} ${en ? "Legal notice" : "Aviso legal"}</span>
         <button type="button" class="btn btn--circle btn--ghost legalModalClose" aria-label="${en ? "Close legal notice" : "Cerrar aviso legal"}" style="width:24px; height:24px; font-size:0.75rem; border:none; box-shadow:none; color:var(--text-main); background:none; margin:0; padding:0; min-width:auto; cursor:pointer;">✕</button>
       </div>
       <div class="gatekeeper__card-body" style="padding:20px;">
@@ -72,7 +73,7 @@ export function mountDisclaimerGate({ rootEl, onAllow }) {
       <div class="gatekeeper">
         <div class="gatekeeper__card" style="padding:0; overflow:hidden;">
           <div class="gatekeeper__card-header">
-            <span>⚠ ${en ? "CLINICAL SUPPORT NOTICE" : "AVISO DE SOPORTE CLÍNICO"}</span>
+            <span>${icon("warn")} ${en ? "Clinical support notice" : "Aviso de soporte clínico"}</span>
           </div>
           <div class="gatekeeper__card-body" style="padding:20px;">
             <h2 class="h2" style="margin-top:0; font-size:1.5rem;">${en ? "Notice and limitations of use" : "Aviso y limitaciones de uso"}</h2>

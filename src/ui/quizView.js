@@ -8,6 +8,7 @@ import { isSubsetList } from '../lib/quizUtils.js';
 import { store } from "../core/store.js";
 import { escapeHtml } from "../core/utils.js";
 import { i18n } from "../core/i18n.js";
+import { icon } from "./icons.js";
 
 /* ── Estado del juego ──────────────────────────────────────── */
 let Q = {
@@ -23,7 +24,7 @@ const getModes = () => ({
     label: i18n.t("quiz_mode_residente"),
     icon: "℞",
     desc: i18n.t("quiz_mode_residente_desc"),
-    color: "#00e5ff",
+    color: "var(--quiz-neon-cyan)",
     templateIds: ["clase", "mecanismo", "sedacion", "peso", "sexual", "utilidad"],
     count: 10,
   },
@@ -32,7 +33,7 @@ const getModes = () => ({
     label: i18n.t("quiz_mode_especialista"),
     icon: "✦",
     desc: i18n.t("quiz_mode_especialista_desc"),
-    color: "#c084fc",
+    color: "var(--quiz-neon-purp)",
     templateIds: ["clase", "mecanismo", "sedacion", "peso", "sexual", "utilidad", "enzima", "interacciones", "abstinencia", "qt"],
     count: 12,
   },
@@ -41,7 +42,7 @@ const getModes = () => ({
     label: i18n.t("quiz_mode_clinico"),
     icon: "⊕",
     desc: i18n.t("quiz_mode_clinico_desc"),
-    color: "#ff6eb4",
+    color: "var(--quiz-neon-pink)",
     templateIds: ["utilidad_inversa", "clase", "mecanismo", "sexual", "peso", "interacciones"],
     count: 10,
   },
@@ -87,7 +88,7 @@ const TEMPLATES = [
   {
     id: "mecanismo",
     category: i18n.getLocale() === 'en' ? "Mechanism" : "Mecanismo de Acción",
-    icon: "⚙",
+    icon: icon("sparkle"),
     difficulty: ["residente", "especialista", "clinico"],
     ask: () => i18n.t("quiz_question_mech"),
     correct: (d) => d.mecanismo_principal,
@@ -120,7 +121,7 @@ const TEMPLATES = [
   {
     id: "sexual",
     category: i18n.getLocale() === 'en' ? "Sexual dysfunction" : "Disfunción Sexual",
-    icon: "♥",
+    icon: icon("heart"),
     difficulty: ["residente", "especialista", "clinico"],
     ask: () => i18n.t("quiz_question_sexual"),
     correct: (d) => d.perfil_disfuncion_sexual,
@@ -142,7 +143,7 @@ const TEMPLATES = [
   {
     id: "enzima",
     category: i18n.getLocale() === 'en' ? "Metabolism" : "Metabolismo Enzimático",
-    icon: "🧪",
+    icon: icon("flask"),
     difficulty: ["especialista"],
     ask: () => i18n.t("quiz_question_enzime"),
     correct: (d) => d.sustrato_enzimatico_principal,
@@ -153,7 +154,7 @@ const TEMPLATES = [
   {
     id: "interacciones",
     category: i18n.getLocale() === 'en' ? "Interactions" : "Interacciones Peligrosas",
-    icon: "⚠",
+    icon: icon("warn"),
     difficulty: ["especialista", "clinico"],
     ask: () => i18n.t("quiz_question_interact"),
     correct: (d) => d.interacciones_contraindicadas,
@@ -164,7 +165,7 @@ const TEMPLATES = [
   {
     id: "abstinencia",
     category: i18n.getLocale() === 'en' ? "Withdrawal" : "Síndrome de Abstinencia",
-    icon: "🔴",
+    icon: icon("info"),
     difficulty: ["especialista"],
     ask: () => i18n.t("quiz_question_withdrawal"),
     correct: (d) => d.riesgo_sindrome_abstinencia,
@@ -175,7 +176,7 @@ const TEMPLATES = [
   {
     id: "qt",
     category: i18n.getLocale() === 'en' ? "QT Risk" : "Riesgo QT",
-    icon: "♥",
+    icon: icon("heart"),
     difficulty: ["especialista"],
     ask: () => i18n.t("quiz_question_qt"),
     correct: (d) => d.riesgo_prolongacion_qt,
@@ -355,7 +356,6 @@ function renderStart(view, allDrugs) {
   const MODES = getModes();
   view.innerHTML = `
     <div class="quiz-view animate-fade-in">
-      <div class="quiz-scanlines" aria-hidden="true"></div>
       <div class="quiz-container">
         <h1 class="quiz-title">${i18n.t("quiz_title").slice(0,6)}<span class="quiz-title-accent">${i18n.t("quiz_title").slice(6)}</span></h1>
         <p class="quiz-subtitle">${i18n.t("quiz_subtitle")}</p>
@@ -420,7 +420,7 @@ function renderQuestion(view) {
   if (!q) { renderResults(view); return; }
 
   const pct = Math.round((Q.idx / Q.total) * 100);
-  const streakDisplay = Q.streak > 1 ? `🔥×${Q.streak}` : "✦";
+  const streakDisplay = Q.streak > 1 ? `${icon("flame")}×${Q.streak}` : "✦";
   const streakClass = Q.streak >= 3 ? "quiz-streak--hot" : "";
   const MODES = getModes();
   const modeConfig = MODES[Q.mode];
@@ -436,7 +436,7 @@ function renderQuestion(view) {
     <div class="quiz-drug-class text-muted">${escapeHtml(q.drug.clase_terapeutica ?? "")}</div>
     <div class="quiz-question-text">${q.tmpl.ask(q.drug)}</div>
   ` : `
-    <div class="quiz-drug-category" style="--mode-color:${modeConfig.color}; background: rgba(255,110,180,0.1); border-color: rgba(255,110,180,0.3); color: var(--quiz-neon-pink);">
+    <div class="quiz-drug-category" style="--mode-color:${modeConfig.color};">
       <span>${q.tmpl.icon}</span>
       <span>${i18n.t("quiz_mode_clinico")}</span>
     </div>
@@ -449,11 +449,10 @@ function renderQuestion(view) {
 
   view.innerHTML = `
     <div class="quiz-view animate-fade-in">
-      <div class="quiz-scanlines" aria-hidden="true"></div>
       <div class="quiz-container">
         <div class="quiz-hud">
           <div class="quiz-hud-left">
-            <span class="quiz-score-badge">⭐ ${Q.score} ${i18n.t("quiz_score")}</span>
+            <span class="quiz-score-badge">${icon("star")} ${Q.score} ${i18n.t("quiz_score")}</span>
           </div>
           <div class="quiz-hud-center">
             <span class="quiz-progress-text">${Q.idx + 1} / ${Q.total}</span>
@@ -540,7 +539,7 @@ function attachOptionListeners(view, q) {
         const bonus = isCorrect ? 10 + Math.max(0, Q.streak - 1) * 5 : 0;
         feedback.className = `quiz-feedback quiz-feedback--${isCorrect ? "ok" : "ko"}`;
         feedback.innerHTML = isCorrect
-          ? `<span class="quiz-feedback-icon">✓</span> ${i18n.t("quiz_correct")} <b>+${bonus} ${i18n.t("quiz_score")}</b>${Q.streak > 2 ? ` <span class="quiz-combo">🔥 ${i18n.t("quiz_combo")} ×${Q.streak}</span>` : ""}`
+          ? `<span class="quiz-feedback-icon">✓</span> ${i18n.t("quiz_correct")} <b>+${bonus} ${i18n.t("quiz_score")}</b>${Q.streak > 2 ? ` <span class="quiz-combo">${icon("flame")} ${i18n.t("quiz_combo")} ×${Q.streak}</span>` : ""}`
           : `<span class="quiz-feedback-icon">✗</span> ${i18n.t("quiz_era")} <b>${escapeHtml(q.tmpl.label(q.correct))}</b>`;
       }
 
@@ -610,13 +609,12 @@ function renderResults(view) {
     </div>
   ` : `
     <div class="quiz-review-section" style="text-align:center; padding:1rem;">
-      <p style="color: #34d399; font-weight:700; font-size:1.1rem;">${i18n.t("quiz_no_errors")}</p>
+      <p style="color: var(--risk-low); font-weight:700; font-size:1.1rem;">${i18n.t("quiz_no_errors")}</p>
     </div>
   `;
 
   view.innerHTML = `
     <div class="quiz-view animate-fade-in">
-      <div class="quiz-scanlines" aria-hidden="true"></div>
       <div class="quiz-container">
         <div class="quiz-result-icon" aria-hidden="true">${resultIconSVG(icon)}</div>
         <h2 class="quiz-results-title">${i18n.t("quiz_results")}</h2>
@@ -629,15 +627,15 @@ function renderResults(view) {
           <p class="quiz-results-msg">${label} — ${i18n.getLocale() === 'en' ? 'Mode' : 'Modo'} ${modeConfig.label}</p>
           <div class="quiz-results-stats">
             <div class="quiz-results-stat">
-              <span class="quiz-results-stat-val" style="color:#34d399">${correctCount}</span>
+              <span class="quiz-results-stat-val" style="color:var(--risk-low)">${correctCount}</span>
               <span class="quiz-results-stat-label">${i18n.t("quiz_correct_stat")}</span>
             </div>
             <div class="quiz-results-stat">
-              <span class="quiz-results-stat-val" style="color:#f87171">${Q.wrong.length}</span>
+              <span class="quiz-results-stat-val" style="color:var(--risk-high)">${Q.wrong.length}</span>
               <span class="quiz-results-stat-label">${i18n.t("quiz_incorrect_stat")}</span>
             </div>
             <div class="quiz-results-stat">
-              <span class="quiz-results-stat-val" style="color:var(--quiz-neon-purp)">🔥×${Q.maxStreak}</span>
+              <span class="quiz-results-stat-val" style="color:var(--quiz-neon-purp)">${icon("flame")}×${Q.maxStreak}</span>
               <span class="quiz-results-stat-label">${i18n.t("quiz_streak_stat")}</span>
             </div>
           </div>
@@ -664,7 +662,7 @@ function renderResults(view) {
             </div>
           </div>
           <div class="alert alert--success" style="margin-bottom:24px; text-align:center;">
-            <div style="font-size:1.5rem; margin-bottom:8px;">★ ${i18n.getLocale() === 'en' ? 'GURU LEVEL REACHED!' : '¡NIVEL GURU ALCANZADO!'} ★</div>
+            <div style="font-size:1.5rem; margin-bottom:8px;">★ ${i18n.getLocale() === 'en' ? 'Guru level reached!' : '¡Nivel Guru alcanzado!'} ★</div>
             <p class="text-sm">${i18n.t("quiz_guru_unlocked")}</p>
             <button id="btnDownloadCert" class="btn btn--primary" style="margin-top:12px; background:var(--quiz-neon-purp); border:none; box-shadow:var(--quiz-glow-md);">
               ${i18n.t("quiz_download_cert")}

@@ -3,10 +3,48 @@
    Home Welcome Hero (humano: hero gradient, 28px radius)
    ============================================================ */
 .home-hero {
-    margin-bottom: var(--space-6);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: none;
+    margin: 0 0 var(--space-5);
+    padding: 36px 20px 28px;
     background: var(--hero-gradient);
     border-radius: 28px;
-    padding: var(--space-6);
+}
+
+/* Formas orgánicas (mismo lenguaje que el hero de antipsicoticos). */
+.home-hero::before,
+.home-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.home-hero::before {
+    width: 280px; height: 280px;
+    right: -90px; top: -120px;
+    background: var(--h-pink);
+    opacity: 0.55;
+}
+.home-hero::after {
+    width: 220px; height: 220px;
+    left: -80px; bottom: -130px;
+    background: var(--h-indigo);
+    opacity: 0.16;
+}
+
+[data-theme="dark"] .home-hero {
+    background: linear-gradient(135deg, var(--hero-dark-a) 0%, var(--hero-dark-b) 100%);
+}
+[data-theme="dark"] .home-hero::before {
+    background: radial-gradient(circle at 35% 35%, var(--blob-dark-pink-a), var(--blob-dark-pink-b));
+    opacity: 0.28;
+}
+[data-theme="dark"] .home-hero::after {
+    background: var(--blob-dark-indigo);
+    opacity: 0.22;
 }
 
 .home-hero__greeting {

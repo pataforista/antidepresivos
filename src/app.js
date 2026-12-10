@@ -12,13 +12,17 @@ import { renderCombo } from "./ui/comboView.js";
 import { renderGuias } from "./ui/guiasView.js";
 import { renderGlosario } from "./ui/glosarioView.js";
 import { mountInfoModal } from "./ui/modalInfo.js";
-import { initCardSpotlight, updateGooeyNav, initEntranceAnimations, initScrollHideHeader, initRippleEffect, haptic, withViewTransition } from "./ui/visuals.js";
+import { initCardSpotlight, updateGooeyNav, initEntranceAnimations, initRippleEffect, haptic, withViewTransition } from "./ui/visuals.js";
 import { escapeHtml } from "./core/utils.js";
 import { isNotableRisk, isHighRisk, sedationLabel, sedationVariant } from "./core/drugNormalization.js";
 import { trackInteraction } from "./ui/coffeePopup.js";
 import { i18n } from "./core/i18n.js";
 import { mountSettingsPanel, applySettingToDOM, applyUiSetting } from "./ui/settingsPanel.js";
+import { BASE, stripBase, localeFromPathname } from "./core/urlConvention.js";
+import { initLinkRebase } from "./core/links.js";
+import { mountAppShell, setAppShellActive, setAppShellBadge } from "./ui/appShell.js";
 
+import { icon } from "./ui/icons.js";
 /* ============================================================
    Event Tracking (Analytics)
    ============================================================ */
@@ -68,7 +72,7 @@ function initLinkInterceptor() {
     // Enlaces internos absolutos (/...): navegación SPA
     if (href.startsWith("/") && appRouter) {
       e.preventDefault();
-      appRouter.navigate(href);
+      appRouter.navigate(stripBase(href));
     }
   });
 }
@@ -89,7 +93,13 @@ async function main() {
   if (!root) throw new Error("#app no encontrado");
 
   // Detect language during first load
-  const initialLocale = store.getState().ui.locale || ((navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es");
+  // Idioma al arrancar (docs/CONVENCION_URL.md): /en manda; un enlace profundo sin prefijo es español
+  // (así un enlace compartido abre igual para todos); sólo la raíz "/" usa la preferencia guardada
+  // y, si no hay, el idioma del navegador.
+  const isEntryUrl = stripBase(location.pathname) === "/";
+  const preferredLocale = store.getState().ui.locale
+    || ((navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es");
+  const initialLocale = localeFromPathname(location.pathname) || (isEntryUrl ? preferredLocale : "es");
   if (store.getState().ui.locale !== initialLocale) {
     store.updatePath("ui.locale", initialLocale);
   }
@@ -138,15 +148,14 @@ async function main() {
         window.appRouter = router;   // navegación programática desde otros módulos
         router.start();
         initLinkInterceptor();       // intercepta clicks en enlaces internos (History API)
+        initLinkRebase(() => (store.getState().ui.locale === "en" ? "en" : "es")); // href reales: base + /en
 
         // Init Visuals
         setTimeout(() => {
           try {
             updateGooeyNav();
             initEntranceAnimations();
-            initScrollHideHeader();
             initRippleEffect();
-            mountDock(document.getElementById("dock-container"));
 
             // Render inicial
             renderRoute(store.getState().route);
@@ -170,10 +179,6 @@ async function main() {
 
         // Re-render completo al cambiar el idioma; aplicar ajustes de UI al DOM
         store.subscribe("state:path:ui", async ({ prev, next }) => {
-          // Sync theme button icon (se busca en cada evento: el shell puede re-montarse)
-          const btnTheme = document.getElementById("btnThemeToggle");
-          if (btnTheme) btnTheme.innerHTML = next.theme === "dark" ? "☀" : "☾";
-
           // Apply non-locale settings immediately to DOM
           if (prev.theme      !== next.theme)      applySettingToDOM("theme",      next.theme);
           if (prev.fontSize   !== next.fontSize)   applySettingToDOM("fontSize",   next.fontSize);
@@ -198,7 +203,6 @@ async function main() {
             mountShell(root);
             attachGlobalListeners();
             updateCompareCount();
-            mountDock(document.getElementById("dock-container"));
             renderRoute(store.getState().route);
             updateHeaderNav(store.getState().route);
           }
@@ -238,7 +242,7 @@ async function main() {
       : (initialLocale === "en" ? "Could not load data. Please reload the page." : "No se pudieron cargar los datos. Por favor, recarga la página.");
     root.innerHTML = `
       <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; gap:24px; padding:40px; text-align:center;">
-        <div style="font-size:3rem;">${isOffline ? "⊘" : "⚠"}</div>
+        <div style="font-size:3rem;">${isOffline ? icon("offline") : icon("warn")}</div>
         <p style="font-family:var(--font-headers); font-weight:700; color:var(--color-danger); font-size:1.25rem; max-width:400px;">${escapeHtml(msg)}</p>
         <button id="btnRetryLoad" type="button" style="padding:12px 28px; border-radius:999px; background:var(--color-primary); color:white; border:none; cursor:pointer; font-weight:700; font-size:1rem;">
           ${initialLocale === "en" ? "Retry" : "Reintentar"}
@@ -254,15 +258,7 @@ async function main() {
 }
 
 function attachGlobalListeners() {
-  // Theme Toggle Logic (header button)
-  const btnTheme = document.getElementById("btnThemeToggle");
-  if (btnTheme) {
-    btnTheme.addEventListener("click", () => {
-      const current = store.getState().ui.theme || "light";
-      const next = current === "light" ? "dark" : "light";
-      applyUiSetting("theme", next);
-    });
-  }
+  // El botón de tema y el de "limpiar comparación" los cablea el shell (ui/appShell.js).
 
   // Listener para el botón de comparar en el header (si existe en mountShell)
   const btnHeaderCompare = document.getElementById("btnHeaderCompare");
@@ -278,37 +274,22 @@ function attachGlobalListeners() {
     });
   }
 
-  // Botón limpiar compare — con Undo
-  const btnClear = document.getElementById("btnClearCompare");
-  if (btnClear) {
-    btnClear.addEventListener("click", () => {
-      const prevIds = store.getState().compare?.ids ?? [];
-      store.setCompareIds([], { reason: "ui:clearCompare" });
-      appRouter?.navigate("/");
-      haptic('light');
-      showUndoToast(i18n.t("clear_compare"), () => {
-        store.setCompareIds(prevIds, { reason: "ui:undoClearCompare" });
-      });
-    });
-  }
+  // Info, Legal y Ajustes se abren desde el shell (ui/appShell.js).
+}
 
-  // Info and Legal modal handled via dock event delegation
+/** Vacía la comparación con opción de deshacer (botón del header). */
+function clearCompare() {
+  const prevIds = store.getState().compare?.ids ?? [];
+  store.setCompareIds([], { reason: "ui:clearCompare" });
+  appRouter?.navigate("/");
+  haptic('light');
+  showUndoToast(i18n.t("clear_compare"), () => {
+    store.setCompareIds(prevIds, { reason: "ui:undoClearCompare" });
+  });
 }
 
 function updateHeaderNav(route) {
-  const routeName = route?.name ?? "";
-
-  // Floating Dock Navigation
-  document.querySelectorAll(".dock-link").forEach(el => {
-    el.classList.remove("active");
-    el.removeAttribute("aria-current");
-    const id = el.dataset.id;
-    const matches = id === routeName || (routeName === "list" && id === "list");
-    if (matches) {
-      el.classList.add("active");
-      el.setAttribute("aria-current", "page");
-    }
-  });
+  setAppShellActive(route);
 }
 
 /* ============================================================
@@ -322,65 +303,31 @@ function updateHeaderNav(route) {
    ============================================================ */
 
 function mountShell(root) {
-  const state = store.getState();
-  const theme = state.ui?.theme || 'light';
-  const title = i18n.getLocale() === "en" ? "Antidepressants" : (state.data?.schema?.meta?.appTitle ?? "Antidepresivos");
-
   root.innerHTML = `
     <div id="appShell" class="shell">
-      <header class="header">
-        <div class="header__brand">
-          <div class="header__logo" title="${escapeHtml(title)}">A</div>
-          <span class="header__title">${escapeHtml(title)}</span>
-        </div>
-
-        <div class="header__actions">
-          <button id="btnClearCompare" type="button" class="btn btn--ghost text-xs" aria-label="${i18n.t("aria_clear_compare")}" style="display:none;">
-            ${i18n.t("clear_compare")}
-          </button>
-          <button id="btnThemeToggle" type="button" aria-label="${i18n.t("aria_theme_toggle")}" class="btn btn--circle btn--ghost" style="width: 44px; height: 44px; font-size: 1.25rem;">
-            ${theme === 'dark' ? '☀' : '☾'}
-          </button>
-          <div id="compareCount" class="chip chip--active text-xs" aria-label="${i18n.t("aria_compare_count")}" role="status" style="display:none;"></div>
-        </div>
-      </header>
-
       <main id="appView" class="main" tabindex="-1"></main>
 
       <footer class="footer">
         <div class="footer__inner">
-          <span class="text-xs text-muted" style="font-weight:600">${i18n.getLocale() === "en" ? "CLINICAL SUPPORT" : "SOPORTE CLÍNICO"} · DR. CELADA</span>
+          <span class="text-xs text-muted" style="font-weight:600">${i18n.getLocale() === "en" ? "Clinical support" : "Soporte clínico"} · Dr. Celada</span>
         </div>
       </footer>
-
-      <!-- Floating Support Button -->
-      <a href="https://buymeacoffee.com/herramente" target="_blank" rel="noopener noreferrer" class="bmac-floating-btn" title="${i18n.t("aria_support_project")}" aria-label="${i18n.t("aria_support_project")}">
-        <span aria-hidden="true">☕</span>
-      </a>
-
-      <style>
-        .bmac-floating-btn {
-          position: fixed; bottom: calc(var(--dock-height, 82px) + 16px); left: 20px; z-index: 900;
-          width: 50px; height: 50px; background: #FFDD00;
-          border-radius: 50%; display: flex; align-items: center; justify-content: center;
-          text-decoration: none; font-size: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-          transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
-          border: 2px solid rgba(0,0,0,0.08);
-        }
-        .bmac-floating-btn:hover { transform: scale(1.1) rotate(-10deg); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
-        .bmac-floating-btn:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
-        /* Se retira al hacer scroll hacia abajo (misma lógica que el header)
-           para no tapar el contenido de las tarjetas. */
-        .bmac-floating-btn--hidden { transform: translateX(-140%); pointer-events: none; }
-        @media (max-width: 640px) {
-          .bmac-floating-btn { width: 42px; height: 42px; font-size: 1.2rem; left: 12px; }
-        }
-        @media (min-width: 1024px) {
-          .bmac-floating-btn { bottom: calc(var(--dock-height, 82px) + 20px); left: 30px; width: 60px; height: 60px; font-size: 1.8rem; }
-        }
-      </style>
     </div>
   `;
+
+  // Header, barra lateral y barra inferior: shell común (se monta una vez; al cambiar de idioma sólo se repinta).
+  mountAppShell({
+    navigate: (path) => appRouter?.navigate(path),
+    openAction: (id) => {
+      if (id === "info") mountInfoModal();
+      else if (id === "legal") mountLegalModal();
+      else if (id === "settings") mountSettingsPanel();
+    },
+    setTheme: (next) => applyUiSetting("theme", next),
+    setLocale: (code) => applyUiSetting("locale", code),
+    onClearCompare: clearCompare,
+    haptic: () => haptic('tap'),
+  });
 }
 
 function updateCompareCount() {
@@ -399,12 +346,8 @@ function updateCompareCount() {
     btnClear.style.display = ids.length ? "inline-block" : "none";
   }
 
-  // M3 Nav badge on "Comparar" item
-  const navBadge = document.getElementById("navCompareBadge");
-  if (navBadge) {
-    navBadge.textContent = ids.length;
-    navBadge.style.display = ids.length ? "flex" : "none";
-  }
+  // Insignia del ítem "Comparar" en la navegación
+  setAppShellBadge(ids.length);
 }
 
 /* ============================================================
@@ -478,9 +421,9 @@ function getTaskFilters() {
   return [
     { id: "low_sedation",   label: i18n.t("filter_sedation"),     icon: "S",
       test: d => parseInt(d.nivel_sedacion) <= 1 },
-    { id: "low_sexual",     label: i18n.t("filter_sexual"),    icon: "♥",
+    { id: "low_sexual",     label: i18n.t("filter_sexual"),    icon: icon("heart"),
       test: d => /bajo|leve|mínima|minima|nula|low|mild|none/i.test(d.perfil_disfuncion_sexual || "") },
-    { id: "low_qt",         label: i18n.t("filter_qt"),    icon: "♥",
+    { id: "low_qt",         label: i18n.t("filter_qt"),    icon: icon("heart"),
       test: d => /bajo|leve|mínimo|minimo|nulo|low|mild|none/i.test(d.riesgo_prolongacion_qt || "") },
     { id: "low_weight",     label: i18n.t("filter_weight"), icon: "W",
       test: d => /neutro|bajo|pérdida|perdida|neutral|low|loss/i.test(d.perfil_impacto_peso || "") },
@@ -565,7 +508,7 @@ function renderSmartTip() {
   const tip = glossary[Math.floor(Math.random() * glossary.length)];
   return `
     <div class="smart-tip animate-on-scroll" style="margin-top:var(--space-8); padding:var(--space-6); border-radius:var(--radius-xl); background:var(--color-surface-raised); border:1px solid var(--color-border); display:flex; gap:var(--space-4); align-items:center;">
-      <div style="font-size:2rem;">☀</div>
+      <div style="font-size:2rem;">${icon("sun")}</div>
       <div>
         <div style="font-family:var(--font-headers); font-weight:600; font-size:0.75rem; color:var(--color-primary); letter-spacing:normal; margin-bottom:4px;">${i18n.t("smart_tip_title")}</div>
         <div style="font-weight:700; font-size:1rem; margin-bottom:2px;">${escapeHtml(tip.term)}</div>
@@ -650,15 +593,14 @@ function renderList(view) {
       ${heroHTML}
 
       <!-- Hero search protagonista -->
-      <div class="search-hero brutalist-container" role="search">
-        <span class="search-hero__icon-left" aria-hidden="true">⌕</span>
-        <input type="search" id="inputSearch" class="search-hero__input brutalist-input smooth-type"
-          placeholder=" "
-          aria-label="${i18n.t("search_placeholder")}"
+      <div class="search-hero" role="search">
+        <svg class="search-hero__icon-left" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="inputSearch" class="search-hero__input smooth-type"
+          placeholder="${escapeHtml(i18n.t("search_placeholder"))}"
+          aria-label="${escapeHtml(i18n.t("search_placeholder"))}"
           enterkeyhint="search"
           value="${escapeHtml(state.filters.q || "")}"
           autocomplete="off" autocorrect="off" spellcheck="false" />
-        <label class="brutalist-label" for="inputSearch">${i18n.t("search_placeholder")}</label>
       </div>
 
       <!-- Task chips (filtros por tarea clínica) -->
@@ -673,7 +615,7 @@ function renderList(view) {
       <div class="list-header">
         <span class="list-header__count">${items.length} ${items.length !== 1 ? i18n.t("drug_count_plural") : i18n.t("drug_count_singular")}</span>
         <button id="btnGoCompare" type="button" class="m3-fab" ${compareIds.length === 0 ? "disabled" : ""}>
-          ⚖ ${compareIds.length ? `${i18n.t("btn_compare")} (${compareIds.length})` : i18n.t("btn_compare")}
+          ${icon("scale")} ${compareIds.length ? `${i18n.t("btn_compare")} (${compareIds.length})` : i18n.t("btn_compare")}
         </button>
       </div>
 
@@ -801,7 +743,7 @@ function attachFilterListeners(view) {
       if (go) {
         const newIds = [...set];
         go.disabled = newIds.length === 0;
-        go.textContent = newIds.length ? `⚖ ${i18n.t("btn_compare")} (${newIds.length})` : `⚖ ${i18n.t("btn_compare")}`;
+        go.innerHTML = `${icon("scale")} ${escapeHtml(i18n.t("btn_compare"))}${newIds.length ? ` (${newIds.length})` : ""}`;
       }
     });
   });
@@ -953,7 +895,7 @@ function renderCompare(view) {
                   <th style="padding:var(--space-4) var(--space-5); color:var(--color-primary); background:var(--color-bg); font-family:var(--font-headers); font-size:0.75rem; letter-spacing:0.1em; border-bottom:2px solid var(--color-border);" scope="col">${i18n.t("compare_col_trait")}</th>
                   ${rows.map((d, i) => {
     const color = colors[i % colors.length];
-    return `<th style="padding:var(--space-4) var(--space-5); background:var(--color-bg); font-family:var(--font-headers); font-weight:600; border-bottom:2px solid ${color}; min-width:180px; color:${color}">${escapeHtml(d.nombre_generico)}</th>`
+    return `<th style="padding:var(--space-4) var(--space-5); background:var(--color-bg); font-family:var(--font-headers); font-weight:600; border-bottom:3px solid ${color}; min-width:180px; color:var(--color-text-main)">${escapeHtml(d.nombre_generico)}</th>`
   }).join("")}
                 </tr>
               </thead>
@@ -1056,7 +998,7 @@ function renderRadarChart(data, colors) {
     const dist = r + 30;
     const x = c + dist * Math.cos(ang);
     const y = c + dist * Math.sin(ang);
-    return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="900" font-family="var(--font-headers)" fill="var(--color-text-muted)" letter-spacing="0.05em">${lbl.toUpperCase()}</text>`;
+    return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="600" font-family="var(--font-headers)" fill="var(--color-text-muted)">${escapeHtml(lbl)}</text>`;
   }).join("");
 
   const polygonsSVG = data.map((d, idx) => {
@@ -1108,74 +1050,6 @@ function renderRadarChart(data, colors) {
   `;
 }
 
-function mountDock() {
-  const navItems = [
-    { id: "list",      label: i18n.t("nav_home"),    icon: "⌂",  hash: "/",      isRoute: true },
-    { id: "compare",   label: i18n.t("btn_compare"), icon: "⚖",  hash: "/comparador",   isRoute: true },
-    { id: "switching", label: i18n.t("btn_switching"), icon: "⇄",  hash: "/switching", isRoute: true },
-    { id: "ajuste",    label: i18n.t("btn_ajuste"), icon: "℞",  hash: "/ajuste",    isRoute: true },
-    { id: "combo",     label: i18n.t("btn_combo"), icon: "+",  hash: "/combinaciones",     isRoute: true },
-    { id: "interact",  label: i18n.t("btn_interact"), icon: "⚡",  hash: "/interacciones",  isRoute: true },
-    { id: "quiz",      label: i18n.t("btn_quiz"),     icon: "?",  hash: "/quiz",      isRoute: true },
-    { id: "guias",     label: i18n.t("btn_guias"), icon: "≡",  hash: "/guias",     isRoute: true },
-    { id: "glosario",  label: i18n.t("btn_glosario"), icon: "Aa", hash: "/glosario",  isRoute: true },
-  ];
-  const actionItems = [
-    { id: "legal",    label: i18n.t("nav_legal"),    icon: "§", hash: "#", isRoute: false, action: "legal"    },
-    { id: "info",     label: i18n.t("nav_credits"), icon: "i", hash: "#", isRoute: false, action: "info"     },
-    { id: "settings", label: i18n.t("btn_settings"), icon: "⚙", hash: "#", isRoute: false, action: "settings" },
-  ];
-
-  let navBar = document.getElementById("floating-dock");
-  if (!navBar) {
-    navBar = document.createElement("nav");
-    navBar.id = "floating-dock";
-    navBar.className = "floating-dock";
-    navBar.setAttribute("aria-label", i18n.t("aria_main_nav"));
-
-    // Haptic on any dock tap
-    navBar.addEventListener("click", (e) => {
-      const item = e.target.closest(".dock-nav-item");
-      if (item) haptic('tap');
-    }, { passive: true });
-
-    // Event delegation for action buttons
-    navBar.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-action]");
-      if (!btn) return;
-      e.preventDefault();
-      const action = btn.dataset.action;
-      if (action === "info") mountInfoModal();
-      else if (action === "legal") mountLegalModal();
-      else if (action === "settings") mountSettingsPanel();
-    });
-
-    document.body.appendChild(navBar);
-  }
-
-  function renderItem(item) {
-    return `
-      <a href="${item.hash}"
-         class="dock-nav-item ${item.isRoute ? 'dock-link' : ''}"
-         data-id="${item.id}"
-         ${item.action ? `data-action="${item.action}"` : ""}
-         ${!item.isRoute ? 'role="button"' : ""}>
-        <span class="dock-nav-item__indicator">
-          <span class="dock-nav-item__icon">${item.icon}</span>
-          ${item.id === "compare" ? `<span class="dock-nav-item__badge" id="navCompareBadge" style="display:none"></span>` : ""}
-        </span>
-        <span class="dock-nav-item__label">${item.label}</span>
-      </a>
-    `;
-  }
-
-  navBar.innerHTML =
-    navItems.map(renderItem).join("") +
-    `<span class="dock-separator" aria-hidden="true"></span>` +
-    actionItems.map(renderItem).join("");
-}
-
-
 /* ============================================================
    Feedback & Motivation (Playful)
    ============================================================ */
@@ -1211,7 +1085,7 @@ function showToast(message, type = 'info', duration = 3500) {
     container.firstElementChild.remove();
   }
 
-  const icons = { info: 'ℹ', success: '✓', warning: '⚠', error: '✕', motivational: '→' };
+  const icons = { info: icon("info"), success: '✓', warning: icon("warn"), error: '✕', motivational: '→' };
 
   const toast = document.createElement("div");
   toast.className = `toast toast--${type}`;
@@ -1262,7 +1136,7 @@ import {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker
-      .register('/sw.js', { scope: '/' })
+      .register(`${BASE}/sw.js`, { scope: `${BASE}/` })
       .then((registration) => {
         // Registrar el handler del banner de update
         registerUpdateHandler(registration)

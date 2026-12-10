@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <!-- Base para URLs reales (History API): ancla todos los recursos relativos a la raíz -->
-  <base href="/" />
+  <base href="%BASE_URL%" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://antidepresivos.drcelada.com; connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://buymeacoffee.com; worker-src 'self' blob:;">
@@ -121,6 +121,9 @@
   <link rel="stylesheet" href="./src/styles/variables.css" />
   <link rel="stylesheet" href="/shared/humano-tokens.css" />
   <link rel="stylesheet" href="./src/styles/humano-alias.css" />
+  <!-- Shell común (header, barra lateral, barra inferior): copia de antipsicoticos-v3, ver docs/SHELL_COMPARTIDO.md -->
+  <link rel="stylesheet" href="/shared/humano-shell.css" />
+  <link rel="stylesheet" href="/shared/humano-palette.css" />
   <link rel="stylesheet" href="./src/styles/layout.css" />
   <link rel="stylesheet" href="./src/styles/components.css" />
   <link rel="stylesheet" href="./src/styles/playful.css" />
@@ -139,13 +142,14 @@
 
   <!-- Anti-FOUC: applies persisted theme/fontSize before first paint (synchronous, no defer) -->
   <script src="/theme-bootstrap.js"></script>
+  <script src="/shared/humano-shell.js" defer></script>
+  <script src="/shared/humano-palette.js" defer></script>
 </head>
 
 <body>
   <a href="#appView" class="skip-link" id="skipLink">Saltar al contenido principal</a>
-  <div id="dock-container"></div>
 
-  <div id="app" style="position:relative; z-index:1;">
+  <div id="app" class="hs-content" style="position:relative; z-index:1;">
     <div id="appShell" class="shell">
       <!-- Splash de carga estático: se reemplaza cuando arranca la app (mejora la percepción de velocidad) -->
       <div id="appSplash" role="status" aria-live="polite" style="display:flex; min-height:100vh; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; padding:24px;">

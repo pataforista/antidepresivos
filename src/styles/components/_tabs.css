@@ -15,7 +15,7 @@
     color: var(--color-text-muted);
     background: none;
     border: none;
-    border-bottom: 2px solid transparent;
+    border-bottom: 2px solid transparent; /* lista negra: subrayado de pestaña, no borde duro */
     cursor: pointer;
     transition: all var(--transition-normal);
     font-size: 0.82rem;

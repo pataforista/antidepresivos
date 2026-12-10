@@ -160,3 +160,9 @@
     background: color-mix(in srgb, var(--h-indigo) 14%, transparent);
     color: var(--h-indigo-deep);
 }
+
+/* Oscuro: los textos de los chips clínicos son tonos oscuros pensados para fondo claro. */
+[data-theme="dark"] .clinical-chip--success { color: color-mix(in srgb, var(--h-mint) 70%, white); }
+[data-theme="dark"] .clinical-chip--warning { color: color-mix(in srgb, var(--h-amber) 60%, white); }
+[data-theme="dark"] .clinical-chip--danger  { color: color-mix(in srgb, var(--h-pink) 75%, white); }
+[data-theme="dark"] .clinical-chip--primary { color: var(--accent); }

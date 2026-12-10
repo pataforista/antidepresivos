@@ -8,6 +8,7 @@ import { store } from "../core/store.js";
 import { i18n } from "../core/i18n.js";
 import { mountBottomSheet } from "./bottomSheet.js";
 
+import { icon } from "./icons.js";
 export function mountSettingsPanel() {
   const ui = store.getState().ui ?? {};
 
@@ -45,16 +46,16 @@ export function mountSettingsPanel() {
       <section class="settings-section">
         <div class="settings-section__label">${t("settings_language")}</div>
         <div class="settings-row">
-          ${optionBtn("locale", "es", "🇪🇸&nbsp;Español", locale === "es")}
-          ${optionBtn("locale", "en", "🇬🇧&nbsp;English", locale === "en")}
+          ${optionBtn("locale", "es", "Español", locale === "es")}
+          ${optionBtn("locale", "en", "English", locale === "en")}
         </div>
       </section>
 
       <section class="settings-section">
         <div class="settings-section__label">${t("settings_theme")}</div>
         <div class="settings-row">
-          ${optionBtn("theme", "light", `☀&nbsp;${t("settings_theme_light")}`, theme === "light")}
-          ${optionBtn("theme", "dark",  `☾&nbsp;${t("settings_theme_dark")}`,  theme === "dark")}
+          ${optionBtn("theme", "light", `${icon("sun")}&nbsp;${t("settings_theme_light")}`, theme === "light")}
+          ${optionBtn("theme", "dark",  `${icon("moon")}&nbsp;${t("settings_theme_dark")}`,  theme === "dark")}
         </div>
       </section>
 
