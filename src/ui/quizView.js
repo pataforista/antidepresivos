@@ -4,6 +4,7 @@
    v2: Modos / Perlas Clínicas / Revisión Final / Anti-ambigüedad
    ============================================================ */
 
+import { isSubsetList } from '../lib/quizUtils.js';
 import { store } from "../core/store.js";
 import { escapeHtml } from "../core/utils.js";
 import { i18n } from "../core/i18n.js";
@@ -199,6 +200,7 @@ const TEMPLATES = [
 ];
 
 /* ── Utilidades de juego ─────────────────────────────────────── */
+
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -247,7 +249,10 @@ function buildQuestion(drug, allDrugs, modeTemplateIds) {
         const vc = correct.toLowerCase().slice(0, 15);
         const vv = String(v).toLowerCase().slice(0, 15);
         return vc !== vv;
-      });
+      })
+      // Anti-ambigüedad en listas ("A; B; C"): un distractor cuyos elementos estén
+      // todos en la respuesta correcta también sería verdadero.
+      .filter(v => !isSubsetList(v, correct));
 
     // Deduplicate normalized
     const seen = new Set();

@@ -43,7 +43,7 @@
       "estado_comercial_fda": "Activo",
       "black_box_warning": false,
       "autorizado_ema": false,
-      "indicaciones_aprobadas_ema": "N/D",
+      "indicaciones_aprobadas_ema": "No autorizado en la UE",
       "restricciones_ue": "No",
       "aprobado_uso_pediatrico": false,
       "riesgo_embarazo_multifuente": "FDA: datos limitados; ACOG: uso excepcional; evaluar riesgo-beneficio",
@@ -54,7 +54,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Nula",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; benzodiacepinas; opioides; depresores SNC",
+      "interacciones_contraindicadas": "Alcohol; Benzodiacepinas; Opioides; Depresores del SNC",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -133,8 +133,8 @@
       "indicaciones_aprobadas_fda": "Trastorno depresivo mayor resistente; ideación suicida (con AD oral)",
       "estado_comercial_fda": "Activo",
       "black_box_warning": true,
-      "autorizado_ema": false,
-      "indicaciones_aprobadas_ema": "N/D",
+      "autorizado_ema": true,
+      "indicaciones_aprobadas_ema": "Trastorno depresivo mayor resistente al tratamiento (con ISRS/IRSN); tratamiento agudo a corto plazo de urgencia psiquiátrica en TDM (con AD oral) — EPAR EMEA/H/C/004535, autorizado 18/12/2019",
       "restricciones_ue": "Programa REMS; administración supervisada; monitoreo ≥2 h",
       "aprobado_uso_pediatrico": false,
       "indicaciones_off_label": "N/D",
@@ -144,7 +144,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Nula",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; benzodiacepinas; opioides; depresores SNC",
+      "interacciones_contraindicadas": "Alcohol; Benzodiacepinas; Opioides; Depresores del SNC",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -162,7 +162,7 @@
       "perfil_impacto_peso_ord": 1,
       "perfil_disfuncion_sexual_ord": 0,
       "riesgo_prolongacion_qt_ord": 0,
-      "riesgo_sindrome_abstinencia_ord": null,
+      "riesgo_sindrome_abstinencia_ord": 0,
       "perfil_activacion_ord": 2,
       "_search": "esketamina (intranasal) adp_rapid_02 antidepresivo de accion rapida antagonista nmda; neuroplasticidad n06ax27 depresion resistente fda: evitar en embarazo; ema: individualizar",
       "perlas_clinicas": "Enantiómero S de la ketamina, aprobado (spray nasal) para depresión resistente y riesgo suicida agudo. Debe administrarse bajo supervisión (REMS) por riesgo de sedación y disociación. Inducción dos veces por semana; puede reducir riesgo de recaída vs placebo. No requiere ajuste por peso.",
@@ -179,7 +179,8 @@
             "quote": "REMS-restricted distribution with in-clinic administration, 2-hour monitoring... Adverse effects... dissociation, dizziness... transient blood pressure increases"
           }
         ]
-      }
+      },
+      "riesgo_embarazo_multifuente": "FDA/EMA: no recomendada en embarazo (toxicidad en animales); anticoncepción eficaz durante el tratamiento"
     },
     {
       "id_farmaco": "ADP_RAPID_03",
@@ -204,13 +205,13 @@
       "metabolito_activo_nombre": "No aplica (sin metabolito activo clínicamente relevante)",
       "polimorfismos_relevantes": "Variabilidad baja",
       "ajuste_insuficiencia_hepatica": "No requiere",
-      "ajuste_insuficiencia_renal": "No requiere",
-      "dosis_inicio_adulto": "Infusión IV continua",
-      "rango_terapeutico_adulto": "Infusión IV continua",
-      "dosis_maxima_autorizada": "Según protocolo",
+      "ajuste_insuficiencia_renal": "Evitar en ERC terminal (TFGe <15 mL/min): acumulación del excipiente sulfobutil éter de betadex",
+      "dosis_inicio_adulto": "30 mcg/kg/h IV (h 0–4)",
+      "rango_terapeutico_adulto": "30–90 mcg/kg/h IV (infusión de 60 h)",
+      "dosis_maxima_autorizada": "90 mcg/kg/h IV (h 24–52; reducir a 60 mcg/kg/h si no se tolera)",
       "frecuencia_administracion": "Infusión 60 h hospitalaria",
       "tiempo_estado_estacionario": "No aplica",
-      "titulacion_paso": "Sedación; somnolencia; mareo",
+      "titulacion_paso": "Infusión continua de 60 h: 30 (0–4 h) → 60 (4–24 h) → 90 (24–52 h) → 60 (52–56 h) → 30 mcg/kg/h (56–60 h)",
       "efectos_muy_frecuentes": "Sequedad bucal; rubor",
       "efectos_frecuentes": "Ansiedad",
       "efectos_poco_frecuentes": "Sedación profunda; pérdida de conciencia; hipoxia",
@@ -220,13 +221,13 @@
       "perfil_activacion": "Bajo",
       "fecha_aprobacion_fda": "2019-03-19",
       "indicaciones_aprobadas_fda": "Depresión posparto",
-      "estado_comercial_fda": "Activo",
+      "estado_comercial_fda": "Retirado (no disponible en EE. UU. desde 01/01/2025)",
       "black_box_warning": true,
       "autorizado_ema": false,
-      "indicaciones_aprobadas_ema": "N/D",
+      "indicaciones_aprobadas_ema": "No autorizado en la UE",
       "restricciones_ue": "Administración en centro monitorizado; oximetría; evaluación sedación",
       "aprobado_uso_pediatrico": false,
-      "riesgo_embarazo_multifuente": "N/D",
+      "riesgo_embarazo_multifuente": "Indicada en el posparto; FDA: datos insuficientes en embarazo, puede causar daño fetal (estudios en animales)",
       "indicaciones_off_label": "N/D",
       "utilidad_sintomatica_clave": "Respuesta rápida y sostenida en PPD con logística hospitalaria",
       "riesgo_sindrome_abstinencia": "Bajo",
@@ -234,7 +235,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Nula",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; opioides; benzodiacepinas; depresores SNC",
+      "interacciones_contraindicadas": "Alcohol; Opioides; Benzodiacepinas; Depresores del SNC",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": null,
@@ -249,11 +250,11 @@
           "autorizado_ema": null
         }
       },
-      "perfil_impacto_peso_ord": null,
+      "perfil_impacto_peso_ord": 1,
       "perfil_disfuncion_sexual_ord": null,
-      "riesgo_prolongacion_qt_ord": null,
+      "riesgo_prolongacion_qt_ord": 0,
       "riesgo_sindrome_abstinencia_ord": 0,
-      "perfil_activacion_ord": null,
+      "perfil_activacion_ord": 0,
       "_search": "brexanolona adp_rapid_03 neuroesteroide gaba-a (iv) modulador alosterico positivo gaba-a n05bx04 bajo respuesta rapida y sostenida en ppd con logistica hospitalaria",
       "perlas_clinicas": "Neuroesteroide modulador GABA-A para depresión posparto. Requiere infusión IV continua de 60 horas bajo monitorización hospitalaria (REMS) por riesgo de sedación excesiva/pérdida de conciencia. Respuesta rápida y sostenida (hasta 30 días).",
       "evidence": {
@@ -269,7 +270,8 @@
             "quote": "rapid and significant improvements... effects lasting for at least 30 days... undetectable in maternal plasma 3 days after infusion"
           }
         ]
-      }
+      },
+      "perfil_disfuncion_sexual": "No reportado (infusión única de 60 h)"
     },
     {
       "id_farmaco": "ADP_RAPID_04",
@@ -293,8 +295,8 @@
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No aplica (sin metabolito activo clínicamente relevante)",
       "polimorfismos_relevantes": "Variabilidad CYP3A4",
-      "ajuste_insuficiencia_hepatica": "Reducir; precaución",
-      "ajuste_insuficiencia_renal": "No requiere",
+      "ajuste_insuficiencia_hepatica": "30 mg/día en IH grave (Child-Pugh C); sin ajuste en leve o moderada",
+      "ajuste_insuficiencia_renal": "30 mg/día durante 14 días si TFGe <60 mL/min",
       "dosis_inicio_adulto": "50 mg/día",
       "rango_terapeutico_adulto": "50 mg/día",
       "dosis_maxima_autorizada": "50 mg/día",
@@ -307,17 +309,17 @@
       "efectos_raros_graves": "Sedación excesiva; ideación suicida",
       "perfil_impacto_peso": "Neutro",
       "perfil_disfuncion_sexual": "Bajo",
-      "nivel_sedacion": "2",
+      "nivel_sedacion": "3",
       "perfil_activacion": "Bajo",
       "fecha_aprobacion_fda": "2023-08-04",
       "indicaciones_aprobadas_fda": "Depresión posparto",
       "estado_comercial_fda": "Activo",
       "black_box_warning": true,
-      "autorizado_ema": false,
-      "indicaciones_aprobadas_ema": "N/D",
+      "autorizado_ema": true,
+      "indicaciones_aprobadas_ema": "Depresión posparto en adultos — EPAR Zurzuvae, autorizado 17/09/2025",
       "restricciones_ue": "Advertencia: deterioro para conducir/actividades; administrar con comida con grasa",
       "aprobado_uso_pediatrico": false,
-      "riesgo_embarazo_multifuente": "FDA: específica PPD; EMA: autorizada (Zurzuvae/Zurzuvae-UE según país)",
+      "riesgo_embarazo_multifuente": "FDA: puede causar daño fetal; anticoncepción eficaz durante el tratamiento y 1 semana después; EMA: autorizada (Zurzuvae)",
       "indicaciones_off_label": "N/D",
       "utilidad_sintomatica_clave": "Tratamiento oral breve para PPD",
       "riesgo_sindrome_abstinencia": "Bajo",
@@ -325,7 +327,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Nula",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Alcohol; opioides; benzodiacepinas; inhibidores CYP3A4; depresores SNC",
+      "interacciones_contraindicadas": "Alcohol; Opioides; Benzodiacepinas; Inhibidores potentes de CYP3A4; Depresores del SNC",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -384,8 +386,8 @@
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Hidroxibupropión",
       "polimorfismos_relevantes": "CYP2B6 (variabilidad de exposición)",
-      "ajuste_insuficiencia_hepatica": "Reducir; evitar en IH grave",
-      "ajuste_insuficiencia_renal": "Ajuste en ERC grave",
+      "ajuste_insuficiencia_hepatica": "IH moderada o grave: máx. 150 mg en días alternos; IH leve: considerar reducir dosis o frecuencia",
+      "ajuste_insuficiencia_renal": "Considerar reducir dosis o frecuencia",
       "dosis_inicio_adulto": "150 mg/día",
       "rango_terapeutico_adulto": "150–300 mg/día",
       "dosis_maxima_autorizada": "450 mg/día",
@@ -416,7 +418,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "≈150 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV; alcohol en exceso",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Alcohol en exceso",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 0,
@@ -474,7 +476,7 @@
       "inhibicion_enzimatica_relevante": "Nula",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "N/D",
-      "polimorfismos_relevantes": "Variabilidad moderada; sedación dosis-dependiente",
+      "polimorfismos_relevantes": "Sin guía CPIC",
       "ajuste_insuficiencia_hepatica": "Reducir; titular lento",
       "ajuste_insuficiencia_renal": "Reducir; titular lento",
       "dosis_inicio_adulto": "15 mg/día",
@@ -491,7 +493,7 @@
       "perfil_disfuncion_sexual": "Bajo",
       "nivel_sedacion": "3",
       "perfil_activacion": "Bajo",
-      "fecha_aprobacion_fda": "1996-09-06",
+      "fecha_aprobacion_fda": "1996-06-14",
       "indicaciones_aprobadas_fda": "Trastorno depresivo mayor",
       "estado_comercial_fda": "Activo",
       "black_box_warning": true,
@@ -507,7 +509,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "≈30 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -565,12 +567,12 @@
       "inhibicion_enzimatica_relevante": "Ninguna reportada (sustrato de CYP3A4)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "mCPP",
-      "polimorfismos_relevantes": "CYP3A4 (variabilidad)",
+      "polimorfismos_relevantes": "Sin guía CPIC (sustrato de CYP3A4)",
       "ajuste_insuficiencia_hepatica": "Reducir; titular lento",
       "ajuste_insuficiencia_renal": "Precaución en ERC avanzada",
-      "dosis_inicio_adulto": "50 mg/día",
+      "dosis_inicio_adulto": "150 mg/día en dosis divididas según ficha; en la práctica, inicio prudente con 50 mg/día",
       "rango_terapeutico_adulto": "100–300 mg/día",
-      "dosis_maxima_autorizada": "400 mg/día",
+      "dosis_maxima_autorizada": "400 mg/día ambulatorio; 600 mg/día hospitalizado",
       "frecuencia_administracion": "1–2 veces al día",
       "tiempo_estado_estacionario": "3–5 días",
       "titulacion_paso": "Incrementos de 50 mg cada 3–7 días",
@@ -582,7 +584,7 @@
       "perfil_disfuncion_sexual": "Bajo",
       "nivel_sedacion": "3",
       "perfil_activacion": "Bajo",
-      "fecha_aprobacion_fda": "1981-02-19",
+      "fecha_aprobacion_fda": "1981-12-24",
       "indicaciones_aprobadas_fda": "Trastorno depresivo mayor",
       "estado_comercial_fda": "Activo",
       "black_box_warning": true,
@@ -598,7 +600,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈150 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -613,7 +615,7 @@
           "autorizado_ema": true
         }
       },
-      "perfil_impacto_peso_ord": 2,
+      "perfil_impacto_peso_ord": 1,
       "perfil_disfuncion_sexual_ord": 0,
       "riesgo_prolongacion_qt_ord": 1,
       "riesgo_sindrome_abstinencia_ord": 0,
@@ -657,7 +659,7 @@
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Nula",
       "polimorfismos_relevantes": "CYP2D6 (ajustar en PM)",
-      "ajuste_insuficiencia_hepatica": "Reducir; titular lento",
+      "ajuste_insuficiencia_hepatica": "No requiere ajuste (incluida IH grave)",
       "ajuste_insuficiencia_renal": "No requiere",
       "dosis_inicio_adulto": "10 mg/día",
       "rango_terapeutico_adulto": "10–20 mg/día",
@@ -672,7 +674,7 @@
       "perfil_impacto_peso": "Neutro",
       "perfil_disfuncion_sexual": "Bajo",
       "nivel_sedacion": "0",
-      "perfil_activacion": "Bajo",
+      "perfil_activacion": "Neutro",
       "fecha_aprobacion_fda": "2013-09-30",
       "indicaciones_aprobadas_fda": "Trastorno depresivo mayor",
       "estado_comercial_fda": "Activo",
@@ -689,7 +691,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈10 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -748,7 +750,7 @@
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Nula",
       "polimorfismos_relevantes": "Variabilidad CYP3A4",
-      "ajuste_insuficiencia_hepatica": "Reducir; titular lento",
+      "ajuste_insuficiencia_hepatica": "No requiere ajuste (IH leve a grave, Child-Pugh 5–15)",
       "ajuste_insuficiencia_renal": "No requiere",
       "dosis_inicio_adulto": "10 mg/día",
       "rango_terapeutico_adulto": "20–40 mg/día",
@@ -768,8 +770,8 @@
       "indicaciones_aprobadas_fda": "Trastorno depresivo mayor",
       "estado_comercial_fda": "Activo",
       "black_box_warning": true,
-      "autorizado_ema": true,
-      "indicaciones_aprobadas_ema": "Depresión",
+      "autorizado_ema": false,
+      "indicaciones_aprobadas_ema": "No autorizado en la UE",
       "restricciones_ue": "Administrar con alimentos",
       "aprobado_uso_pediatrico": false,
       "riesgo_embarazo_multifuente": "FDA: datos limitados; EMA: individualizar; ACOG: individualizar",
@@ -780,7 +782,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈20 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -858,12 +860,12 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Nunca aprobado FDA",
       "estado_comercial_fda": "Nunca_aprobado",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depresión",
       "restricciones_ue": "Monitoreo obligatorio de transaminasas",
       "aprobado_uso_pediatrico": false,
-      "riesgo_embarazo_multifuente": "EMA: contraindicado si ALT/AST elevadas",
+      "riesgo_embarazo_multifuente": "EMA: preferible evitar durante el embarazo (medida de precaución)",
       "indicaciones_off_label": "Trastornos del ritmo circadiano; insomnio",
       "utilidad_sintomatica_clave": "Desregulación circadiana; insomnio",
       "riesgo_sindrome_abstinencia": "Bajo",
@@ -871,7 +873,7 @@
       "carga_aec": "Nula",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "≈25 mg",
-      "interacciones_contraindicadas": "IMAO; fluvoxamina; ciprofloxacino",
+      "interacciones_contraindicadas": "Inhibidores potentes de CYP1A2 (fluvoxamina, ciprofloxacino)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 0,
@@ -881,12 +883,12 @@
           "perfil_activacion_ord": 0
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
       },
-      "perfil_impacto_peso_ord": 0,
+      "perfil_impacto_peso_ord": 1,
       "perfil_disfuncion_sexual_ord": 0,
       "riesgo_prolongacion_qt_ord": 0,
       "riesgo_sindrome_abstinencia_ord": 0,
@@ -949,7 +951,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "No aprobado en EE.UU.",
       "estado_comercial_fda": "N/A",
-      "black_box_warning": true,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depresión",
       "restricciones_ue": "Monitorización hemograma (riesgo discrasias)",
@@ -972,7 +974,7 @@
           "perfil_activacion_ord": 0
         },
         "flags": {
-          "black_box_warning": true,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1024,7 +1026,7 @@
       "ajuste_insuficiencia_hepatica": "No requiere habitualmente",
       "ajuste_insuficiencia_renal": "Reducir dosis si TFG <15 mL/min",
       "dosis_inicio_adulto": "12.5 mg/día",
-      "rango_terapeutico_adulto": "12.5 mg 3 veces al día (TID)",
+      "rango_terapeutico_adulto": "12.5 mg tres veces al día (TID)",
       "dosis_maxima_autorizada": "37.5 mg/día",
       "frecuencia_administracion": "3 veces al día",
       "tiempo_estado_estacionario": "24 h",
@@ -1040,7 +1042,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "No aprobado en EE.UU. (sustancia controlada en algunos estados)",
       "estado_comercial_fda": "N/A",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depresión (autorizaciones nacionales en Francia, etc.)",
       "restricciones_ue": "Vigilancia por potencial de abuso",
@@ -1063,7 +1065,7 @@
           "perfil_activacion_ord": 1
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1109,7 +1111,7 @@
       "polimorfismos_relevantes": "No conocidos",
       "ajuste_insuficiencia_hepatica": "Reducir dosis",
       "ajuste_insuficiencia_renal": "Reducir dosis si TFG <30 mL/min",
-      "dosis_inicio_adulto": "4 mg 2 veces al día",
+      "dosis_inicio_adulto": "4 mg dos veces al día (8 mg/día)",
       "rango_terapeutico_adulto": "8–10 mg/día",
       "dosis_maxima_autorizada": "12 mg/día",
       "frecuencia_administracion": "2 veces al día",
@@ -1126,7 +1128,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Rechazado por FDA por dudas sobre eficacia",
       "estado_comercial_fda": "N/A",
-      "black_box_warning": true,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depresión",
       "restricciones_ue": "Evitar si hay riesgo CV alto",
@@ -1139,7 +1141,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "≈8 mg",
-      "interacciones_contraindicadas": "IMAO; antidepresivos tricíclicos duales (precaución)",
+      "interacciones_contraindicadas": "IMAO; Antidepresivos tricíclicos duales (precaución)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1149,7 +1151,7 @@
           "perfil_activacion_ord": 2
         },
         "flags": {
-          "black_box_warning": true,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1197,10 +1199,10 @@
       "inhibicion_enzimatica_relevante": "Nula",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "N/D",
-      "polimorfismos_relevantes": "Alta variabilidad interindividual; efecto clínico independiente de vida media plasmática",
-      "ajuste_insuficiencia_hepatica": "Reducir; titular lento",
-      "ajuste_insuficiencia_renal": "Reducir; titular lento",
-      "dosis_inicio_adulto": "15 mg/día",
+      "polimorfismos_relevantes": "Sin guía CPIC",
+      "ajuste_insuficiencia_hepatica": "Contraindicada con antecedente de hepatopatía o pruebas hepáticas alteradas",
+      "ajuste_insuficiencia_renal": "Contraindicada en insuficiencia renal grave",
+      "dosis_inicio_adulto": "15 mg tres veces al día (45 mg/día) según ficha; en la práctica, inicio prudente con 15 mg/día",
       "rango_terapeutico_adulto": "45–90 mg/día",
       "dosis_maxima_autorizada": "90 mg/día",
       "frecuencia_administracion": "2–3 veces al día",
@@ -1222,15 +1224,15 @@
       "indicaciones_aprobadas_ema": "Depresión (autorizaciones nacionales variables)",
       "restricciones_ue": "Restricciones dietéticas; alto potencial de interacciones; uso por especialistas",
       "aprobado_uso_pediatrico": false,
-      "riesgo_embarazo_multifuente": "FDA: riesgo neonatal con exposición tardía; EMA: individualizar; ACOG: individualizar (balance recaída-riesgo)",
+      "riesgo_embarazo_multifuente": "FDA/EMA: evitar (riesgo de crisis hipertensiva e interacciones con anestesia y vasopresores obstétricos); reservar para depresión resistente sin alternativas más seguras",
       "indicaciones_off_label": "Depresión atípica; fobia social (selecto)",
       "utilidad_sintomatica_clave": "Depresión atípica; hipersomnia; hiperfagia; sensibilidad interpersonal",
-      "riesgo_sindrome_abstinencia": "Bajo",
-      "riesgo_prolongacion_qt": "Moderado",
+      "riesgo_sindrome_abstinencia": "Alto",
+      "riesgo_prolongacion_qt": "Bajo",
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "IMAO concomitante; linezolid; azul de metileno IV; meperidina; tramadol; dextrometorfano; simpaticomiméticos; ISRS/IRSN/ATC sin lavado; tiramina",
+      "interacciones_contraindicadas": "IMAO concomitante; Linezolid; Azul de metileno IV; Meperidina; Tramadol; Dextrometorfano; Simpaticomiméticos; ISRS/IRSN/ATC sin lavado; Tiramina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -1247,8 +1249,8 @@
       },
       "perfil_impacto_peso_ord": 2,
       "perfil_disfuncion_sexual_ord": 1,
-      "riesgo_prolongacion_qt_ord": 1,
-      "riesgo_sindrome_abstinencia_ord": 0,
+      "riesgo_prolongacion_qt_ord": 0,
+      "riesgo_sindrome_abstinencia_ord": 2,
       "perfil_activacion_ord": 1,
       "_search": "fenelzina adp_maoi_01 imao irreversible no selectivo inhibicion irreversible mao-a y mao-b (↑5-ht; ↑ne; ↑da) n06af03 depresion atipica; hipersomnia; hiperfagia; sensibilidad interpersonal depresion atipica; fobia social (selecto)",
       "perlas_clinicas": "IMAO irreversible no selectivo. Históricamente eficaz en 'depresión atípica' y ansiedad social. Requiere dieta estricta baja en tiramina para evitar crisis hipertensivas. Puede causar hipotensión, aumento de peso y edema. Metabolismo produce metabolitos activos.",
@@ -1288,10 +1290,10 @@
       "inhibicion_enzimatica_relevante": "Nula",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "N/D",
-      "polimorfismos_relevantes": "Alta variabilidad; perfil estimulante independiente de MAO",
+      "polimorfismos_relevantes": "Sin guía CPIC",
       "ajuste_insuficiencia_hepatica": "Reducir; titular lento",
       "ajuste_insuficiencia_renal": "Reducir; titular lento",
-      "dosis_inicio_adulto": "10 mg/día",
+      "dosis_inicio_adulto": "30 mg/día en dosis divididas según ficha; en la práctica, inicio prudente con 10 mg/día",
       "rango_terapeutico_adulto": "20–40 mg/día",
       "dosis_maxima_autorizada": "60 mg/día",
       "frecuencia_administracion": "2 veces al día",
@@ -1313,15 +1315,15 @@
       "indicaciones_aprobadas_ema": "Depresión (autorizaciones nacionales variables)",
       "restricciones_ue": "Restricciones dietéticas; alto potencial de interacciones; precaución CV",
       "aprobado_uso_pediatrico": false,
-      "riesgo_embarazo_multifuente": "FDA: riesgo neonatal con exposición tardía; EMA: individualizar; ACOG: individualizar (balance recaída-riesgo)",
+      "riesgo_embarazo_multifuente": "FDA/EMA: evitar (riesgo de crisis hipertensiva e interacciones con anestesia y vasopresores obstétricos); reservar para depresión resistente sin alternativas más seguras",
       "indicaciones_off_label": "Depresión refractaria; depresión atípica",
       "utilidad_sintomatica_clave": "Depresión con enlentecimiento y fatiga; refractaria con necesidad de activación",
-      "riesgo_sindrome_abstinencia": "Bajo",
-      "riesgo_prolongacion_qt": "Moderado",
+      "riesgo_sindrome_abstinencia": "Alto",
+      "riesgo_prolongacion_qt": "Bajo",
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "IMAO concomitante; linezolid; azul de metileno IV; meperidina; tramadol; dextrometorfano; simpaticomiméticos; ISRS/IRSN/ATC sin lavado; tiramina",
+      "interacciones_contraindicadas": "IMAO concomitante; Linezolid; Azul de metileno IV; Meperidina; Tramadol; Dextrometorfano; Simpaticomiméticos; ISRS/IRSN/ATC sin lavado; Tiramina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1338,8 +1340,8 @@
       },
       "perfil_impacto_peso_ord": 1,
       "perfil_disfuncion_sexual_ord": 1,
-      "riesgo_prolongacion_qt_ord": 1,
-      "riesgo_sindrome_abstinencia_ord": 0,
+      "riesgo_prolongacion_qt_ord": 0,
+      "riesgo_sindrome_abstinencia_ord": 2,
       "perfil_activacion_ord": 2,
       "_search": "tranilcipromina adp_maoi_02 imao irreversible no selectivo inhibicion irreversible mao-a y mao-b; estructura tipo anfetamina n06af04 depresion con enlentecimiento y fatiga; refractaria con necesidad de activacion depresion refractaria; depresion atipica",
       "perlas_clinicas": "IMAO irreversible con estructura similar a la anfetamina; tiende a ser más activador/estimulante que la fenelzina (riesgo de insomnio). Requiere dieta estricta sin tiramina. Riesgo de crisis hipertensiva por interacción con simpaticomiméticos.",
@@ -1379,9 +1381,9 @@
       "inhibicion_enzimatica_relevante": "Nula",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "N/D",
-      "polimorfismos_relevantes": "Alta variabilidad; ventana terapéutica estrecha",
-      "ajuste_insuficiencia_hepatica": "Reducir; titular lento",
-      "ajuste_insuficiencia_renal": "Reducir; titular lento",
+      "polimorfismos_relevantes": "Sin guía CPIC",
+      "ajuste_insuficiencia_hepatica": "Contraindicada con antecedente de hepatopatía o pruebas hepáticas alteradas",
+      "ajuste_insuficiencia_renal": "Contraindicada en insuficiencia renal grave",
       "dosis_inicio_adulto": "10 mg/día",
       "rango_terapeutico_adulto": "30–50 mg/día",
       "dosis_maxima_autorizada": "60 mg/día",
@@ -1404,15 +1406,15 @@
       "indicaciones_aprobadas_ema": "Depresión (autorizaciones nacionales variables)",
       "restricciones_ue": "Restricciones dietéticas; alto potencial de interacciones; uso por especialistas",
       "aprobado_uso_pediatrico": false,
-      "riesgo_embarazo_multifuente": "FDA: riesgo neonatal con exposición tardía; EMA: individualizar; ACOG: individualizar (balance recaída-riesgo)",
+      "riesgo_embarazo_multifuente": "FDA/EMA: evitar (riesgo de crisis hipertensiva e interacciones con anestesia y vasopresores obstétricos); reservar para depresión resistente sin alternativas más seguras",
       "indicaciones_off_label": "Depresión refractaria",
       "utilidad_sintomatica_clave": "Depresión refractaria tras fallo de múltiples líneas",
-      "riesgo_sindrome_abstinencia": "Bajo",
-      "riesgo_prolongacion_qt": "Moderado",
+      "riesgo_sindrome_abstinencia": "Alto",
+      "riesgo_prolongacion_qt": "Bajo",
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "IMAO concomitante; linezolid; azul de metileno IV; meperidina; tramadol; dextrometorfano; simpaticomiméticos; ISRS/IRSN/ATC sin lavado; tiramina",
+      "interacciones_contraindicadas": "IMAO concomitante; Linezolid; Azul de metileno IV; Meperidina; Tramadol; Dextrometorfano; Simpaticomiméticos; ISRS/IRSN/ATC sin lavado; Tiramina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -1429,8 +1431,8 @@
       },
       "perfil_impacto_peso_ord": 2,
       "perfil_disfuncion_sexual_ord": 1,
-      "riesgo_prolongacion_qt_ord": 1,
-      "riesgo_sindrome_abstinencia_ord": 0,
+      "riesgo_prolongacion_qt_ord": 0,
+      "riesgo_sindrome_abstinencia_ord": 2,
       "perfil_activacion_ord": 1,
       "_search": "isocarboxazida adp_maoi_03 imao irreversible no selectivo inhibicion irreversible mao-a y mao-b n06af01 depresion refractaria tras fallo de multiples lineas depresion refractaria",
       "perlas_clinicas": "IMAO irreversible no selectivo de acción prolongada. Perfil similar a fenelzina/tranilcipromina con riesgo de crisis hipertensiva (efecto queso). Reservado para depresión refractaria debido a restricciones dietéticas y de interacciones.",
@@ -1465,8 +1467,8 @@
       "inhibicion_enzimatica_relevante": "Nula",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "N/D",
-      "polimorfismos_relevantes": "Perfil dopaminérgico; sin restricción de tiramina a 6 mg/24 h",
-      "ajuste_insuficiencia_hepatica": "Reducir; titular lento",
+      "polimorfismos_relevantes": "Sin guía CPIC",
+      "ajuste_insuficiencia_hepatica": "No requiere ajuste en IH leve o moderada (Child-Pugh 5–9)",
       "ajuste_insuficiencia_renal": "Reducir; titular lento",
       "dosis_inicio_adulto": "6 mg/24 h",
       "rango_terapeutico_adulto": "6–12 mg/24 h",
@@ -1479,7 +1481,7 @@
       "efectos_poco_frecuentes": "Ansiedad; disfunción sexual",
       "efectos_raros_graves": "Síndrome serotoninérgico; crisis hipertensiva (≥9 mg/24 h); convulsiones",
       "perfil_impacto_peso": "Neutro",
-      "perfil_disfuncion_sexual": "Bajo/Moderado",
+      "perfil_disfuncion_sexual": "Bajo",
       "nivel_sedacion": "0",
       "perfil_activacion": "Alto",
       "fecha_aprobacion_fda": "2006-02-27",
@@ -1487,18 +1489,18 @@
       "estado_comercial_fda": "Activo",
       "black_box_warning": true,
       "autorizado_ema": false,
-      "indicaciones_aprobadas_ema": "N/D",
+      "indicaciones_aprobadas_ema": "No autorizado en la UE",
       "restricciones_ue": "No autorizado en UE como parche para depresión (variable por país)",
       "aprobado_uso_pediatrico": false,
-      "riesgo_embarazo_multifuente": "FDA: riesgo neonatal con exposición tardía; EMA: individualizar; ACOG: individualizar (balance recaída-riesgo)",
+      "riesgo_embarazo_multifuente": "FDA/EMA: evitar (riesgo de crisis hipertensiva e interacciones con anestesia y vasopresores obstétricos); reservar para depresión resistente sin alternativas más seguras",
       "indicaciones_off_label": "Depresión atípica; depresión refractaria",
       "utilidad_sintomatica_clave": "Depresión con mala tolerancia oral; necesidad de evitar primer paso; adherencia con parche",
       "riesgo_sindrome_abstinencia": "Bajo",
-      "riesgo_prolongacion_qt": "Moderado",
+      "riesgo_prolongacion_qt": "Bajo",
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "IMAO concomitante; linezolid; azul de metileno IV; meperidina; tramadol; dextrometorfano; simpaticomiméticos; ISRS/IRSN/ATC sin lavado; tiramina (solo ≥9 mg/24 h)",
+      "interacciones_contraindicadas": "IMAO concomitante; Linezolid; Azul de metileno IV; Meperidina; Tramadol; Dextrometorfano; Ciclobenzaprina; Simpaticomiméticos; ISRS/IRSN/ATC sin lavado; Tiramina (solo ≥9 mg/24 h)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1514,8 +1516,8 @@
         }
       },
       "perfil_impacto_peso_ord": 1,
-      "perfil_disfuncion_sexual_ord": 1,
-      "riesgo_prolongacion_qt_ord": 1,
+      "perfil_disfuncion_sexual_ord": 0,
+      "riesgo_prolongacion_qt_ord": 0,
       "riesgo_sindrome_abstinencia_ord": 0,
       "perfil_activacion_ord": 2,
       "_search": "selegilina (parche transdermico) adp_maoi_04 imao transdermico inhibicion irreversible mao; evita primer paso hepatico; selectividad funcional dosis-dependiente n04bd01 depresion con mala tolerancia oral; necesidad de evitar primer paso; adherencia con parche depresion atipica; depresion refractaria",
@@ -1576,7 +1578,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Nunca aprobado FDA",
       "estado_comercial_fda": "N/D",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Trastorno depresivo mayor; Trastorno de ansiedad social",
       "restricciones_ue": "Tomar tras las comidas; en general no requiere dieta estricta baja en tiramina a dosis habituales",
@@ -1589,7 +1591,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Citalopram; Clomipramina; ISRS/IRSN (riesgo de síndrome serotoninérgico); Simpaticomiméticos",
+      "interacciones_contraindicadas": "Selegilina; Linezolid; Bupropión; Triptanes; Meperidina; Tramadol; Dextrometorfano; Citalopram; Clomipramina; ISRS/IRSN (riesgo de síndrome serotoninérgico); Simpaticomiméticos",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1599,7 +1601,7 @@
           "perfil_activacion_ord": 1
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -1608,7 +1610,7 @@
       "perfil_disfuncion_sexual_ord": 0,
       "riesgo_prolongacion_qt_ord": 0,
       "riesgo_sindrome_abstinencia_ord": 0,
-      "perfil_activacion_ord": 1,
+      "perfil_activacion_ord": 0,
       "_search": "moclobemida adp_maoi_05 imao reversible (rima) inhibicion reversible de la mao-a (rima) n06ag02 fobia social; depresion donde la funcion sexual es prioritaria no aplica",
       "perlas_clinicas": "Inhibidor reversible de la MAO-A (RIMA). En general no requiere dieta estricta baja en tiramina salvo a dosis muy altas (>900 mg). Riesgo muy bajo de disfunción sexual. No aprobado por la FDA. Respetar el intervalo de lavado con agentes serotoninérgicos para evitar el síndrome serotoninérgico.",
       "evidence": {
@@ -1639,10 +1641,10 @@
       "excrecion_fecal": "0.6",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2B6; CYP2C19; CYP2D6",
-      "inhibicion_enzimatica_relevante": "Inhibidor moderado CYP2D6",
+      "inhibicion_enzimatica_relevante": "Inhibidor moderado CYP2D6 (dependiente de dosis)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Desmetilsertralina",
-      "polimorfismos_relevantes": "Polimorfismos CYP2C19 relevantes",
+      "polimorfismos_relevantes": "CYP2C19 y CYP2B6 (CPIC 2023: metabolizador lento → considerar dosis inicial más baja y titulación lenta; para CYP2B6, recomendación opcional)",
       "ajuste_insuficiencia_hepatica": "Ajuste recomendado en insuficiencia hepática moderada-grave",
       "ajuste_insuficiencia_renal": "No requiere ajuste",
       "dosis_inicio_adulto": "50 mg/día",
@@ -1674,7 +1676,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈50 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Pimozida",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Pimozida",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1693,7 +1695,7 @@
       "perfil_disfuncion_sexual_ord": 2,
       "riesgo_prolongacion_qt_ord": 0,
       "riesgo_sindrome_abstinencia_ord": 1,
-      "perfil_activacion_ord": 1,
+      "perfil_activacion_ord": 0,
       "perlas_clinicas": "Inhibidor selectivo de la recaptura de serotonina (ISRS) derivado de la naftilamina. Único ISRS con inhibición leve de la recaptura de dopamina a dosis altas (unión sigma-1), lo que puede aportar un perfil activador leve. Considerado el ISRS de elección en pacientes post-infarto (estudio SADHEART).\n\n⚠️ Criterios AGS Beers 2023: Usar con precaución en adultos mayores; riesgo exacerbado de SIADH e hiponatremia.",
       "evidence": {
         "perlas_clinicas": [
@@ -1730,7 +1732,7 @@
       "excrecion_fecal": "0.5",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C9",
-      "inhibicion_enzimatica_relevante": "Inhibidor potente CYP2D6",
+      "inhibicion_enzimatica_relevante": "Inhibidor potente CYP2D6; inhibidor potente CYP2C19 (norfluoxetina)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Norfluoxetina",
       "polimorfismos_relevantes": "Polimorfismos CYP2D6 relevantes",
@@ -1766,7 +1768,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "20 mg (referencia)",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Pimozida; Tioridazina",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Pimozida; Tioridazina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -1781,7 +1783,7 @@
           "autorizado_ema": true
         }
       },
-      "perfil_impacto_peso_ord": 1,
+      "perfil_impacto_peso_ord": 0,
       "perfil_disfuncion_sexual_ord": 2,
       "riesgo_prolongacion_qt_ord": 0,
       "riesgo_sindrome_abstinencia_ord": 0,
@@ -1824,9 +1826,9 @@
       "inhibicion_enzimatica_relevante": "Inhibidor potente CYP2D6",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
-      "polimorfismos_relevantes": "No",
-      "ajuste_insuficiencia_hepatica": "Ajuste recomendado en insuficiencia hepática",
-      "ajuste_insuficiencia_renal": "Precaución en insuficiencia renal grave",
+      "polimorfismos_relevantes": "CYP2D6 (CPIC 2023: metabolizador lento → considerar dosis inicial más baja y titulación lenta, o alternativa no dependiente de CYP2D6)",
+      "ajuste_insuficiencia_hepatica": "IH grave: inicio 10 mg/día; máx. 40 mg/día",
+      "ajuste_insuficiencia_renal": "IR grave (ClCr <30 mL/min): inicio 10 mg/día; máx. 40 mg/día",
       "dosis_inicio_adulto": "20 mg/día",
       "rango_terapeutico_adulto": "20–50 mg/día",
       "dosis_maxima_autorizada": "50 mg/día",
@@ -1849,7 +1851,7 @@
       "indicaciones_aprobadas_ema": "Depresión mayor; Trastorno de ansiedad social; Trastorno por estrés postraumático (TEPT); Trastorno de ansiedad generalizada; Trastorno obsesivo-compulsivo; Trastorno de pánico",
       "restricciones_ue": "No",
       "aprobado_uso_pediatrico": false,
-      "riesgo_embarazo_multifuente": "FDA: datos limitados; EMA: individualizar; ACOG: individualizar | 🤰 Embarazo (Goyal et al., 2023): Se debe ponderar el riesgo de exposición frente al impacto severo de la depresión materna no tratada (bajo peso al nacer, parto prematuro). Individualizar terapia.",
+      "riesgo_embarazo_multifuente": "FDA: ↑ malformaciones cardiovasculares con exposición en el 1.er trimestre; ACOG: evitar si se planea embarazo; EMA: individualizar | 🤰 Embarazo (Goyal et al., 2023): Se debe ponderar el riesgo de exposición frente al impacto severo de la depresión materna no tratada (bajo peso al nacer, parto prematuro). Individualizar terapia.",
       "indicaciones_off_label": "Ansiedad generalizada",
       "utilidad_sintomatica_clave": "Ansiedad somática; insomnio con ansiedad",
       "riesgo_sindrome_abstinencia": "Alto",
@@ -1857,7 +1859,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈20 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Tioridazina",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Tioridazina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -1912,15 +1914,15 @@
       "excrecion_fecal": "0.6",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2C19; CYP3A4",
-      "inhibicion_enzimatica_relevante": "Mínima",
+      "inhibicion_enzimatica_relevante": "CYP2D6: inhibidor débil",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
       "polimorfismos_relevantes": "Polimorfismos CYP2C19 relevantes",
-      "ajuste_insuficiencia_hepatica": "Ajuste recomendado en insuficiencia hepática",
+      "ajuste_insuficiencia_hepatica": "Máx. 20 mg/día en insuficiencia hepática",
       "ajuste_insuficiencia_renal": "No requiere ajuste",
       "dosis_inicio_adulto": "20 mg/día",
       "rango_terapeutico_adulto": "20–40 mg/día",
-      "dosis_maxima_autorizada": "40 mg/día",
+      "dosis_maxima_autorizada": "40 mg/día; 20 mg/día en mayores de 60 años, insuficiencia hepática o metabolizadores lentos de CYP2C19 (riesgo de QT)",
       "frecuencia_administracion": "Una vez al día",
       "tiempo_estado_estacionario": "7 días",
       "titulacion_paso": "Incrementos de 10–20 mg cada 2 semanas",
@@ -1948,7 +1950,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈20 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Pimozida; Linezolid; Azul de metileno; Dapoxetina",
+      "interacciones_contraindicadas": "IMAO; Pimozida; Linezolid; Azul de metileno IV; Dapoxetina",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2003,11 +2005,11 @@
       "excrecion_fecal": "0.6",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP2C19; CYP3A4",
-      "inhibicion_enzimatica_relevante": "Mínima",
+      "inhibicion_enzimatica_relevante": "CYP2D6: inhibidor débil",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
       "polimorfismos_relevantes": "Polimorfismos CYP2C19 relevantes",
-      "ajuste_insuficiencia_hepatica": "Ajuste recomendado en insuficiencia hepática",
+      "ajuste_insuficiencia_hepatica": "10 mg/día en insuficiencia hepática",
       "ajuste_insuficiencia_renal": "No requiere ajuste",
       "dosis_inicio_adulto": "10 mg/día",
       "rango_terapeutico_adulto": "10–20 mg/día",
@@ -2023,7 +2025,7 @@
       "perfil_disfuncion_sexual": "Moderado–Alto",
       "nivel_sedacion": "1",
       "perfil_activacion": "Neutro",
-      "fecha_aprobacion_fda": "2002-12-14",
+      "fecha_aprobacion_fda": "2002-08-14",
       "indicaciones_aprobadas_fda": "Trastorno depresivo mayor; ansiedad generalizada",
       "estado_comercial_fda": "Activo",
       "black_box_warning": true,
@@ -2039,7 +2041,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈10 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO)",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2097,7 +2099,7 @@
       "inhibicion_enzimatica_relevante": "Inhibidor potente CYP1A2; inhibidor potente CYP2C19; inhibidor moderado CYP2C9; inhibidor moderado CYP3A4",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
-      "polimorfismos_relevantes": "Polimorfismos CYP1A2 relevantes",
+      "polimorfismos_relevantes": "CYP2D6 (CPIC 2023: metabolizador lento → considerar dosis inicial más baja y titulación lenta, o alternativa)",
       "ajuste_insuficiencia_hepatica": "Ajuste recomendado en insuficiencia hepática",
       "ajuste_insuficiencia_renal": "No requiere ajuste",
       "dosis_inicio_adulto": "50 mg/día",
@@ -2113,7 +2115,7 @@
       "perfil_impacto_peso": "Neutro",
       "perfil_disfuncion_sexual": "Moderado",
       "nivel_sedacion": "2",
-      "perfil_activacion": "Neutro",
+      "perfil_activacion": "Bajo",
       "fecha_aprobacion_fda": "1994-12-05",
       "indicaciones_aprobadas_fda": "Trastorno obsesivo-compulsivo",
       "estado_comercial_fda": "Activo",
@@ -2130,7 +2132,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈100 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Tizanidina; Terfenadina; Astemizol",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Tizanidina; Terfenadina; Astemizol",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2175,11 +2177,11 @@
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "O-desmetilvenlafaxina",
       "polimorfismos_relevantes": "CYP2D6 PM: ↑venlafaxina ↓ODV; impacto en tolerabilidad/respuesta",
-      "ajuste_insuficiencia_hepatica": "Reducir y titular lento",
-      "ajuste_insuficiencia_renal": "Ajustar si TFG <30 mL/min",
+      "ajuste_insuficiencia_hepatica": "Reducir dosis diaria 50% en IH leve o moderada; >50% en IH grave o cirrosis",
+      "ajuste_insuficiencia_renal": "Reducir dosis diaria 25–50% en IR leve o moderada; ≥50% en IR grave o diálisis",
       "dosis_inicio_adulto": "37.5–75 mg/día",
       "rango_terapeutico_adulto": "75–225 mg/día",
-      "dosis_maxima_autorizada": "225 mg/día",
+      "dosis_maxima_autorizada": "225 mg/día ambulatorio; 375 mg/día hospitalizado (liberación inmediata)",
       "frecuencia_administracion": "Una vez al día",
       "tiempo_estado_estacionario": "3 días",
       "titulacion_paso": "Incrementos de 37.5–75 mg cada 4–7 días",
@@ -2188,7 +2190,7 @@
       "efectos_poco_frecuentes": "Hipertensión dosis-dependiente; temblor; bruxismo",
       "efectos_raros_graves": "Síndrome serotoninérgico; convulsiones; hiponatremia; sangrado",
       "perfil_impacto_peso": "Neutro",
-      "perfil_disfuncion_sexual": "Moderado",
+      "perfil_disfuncion_sexual": "Alto",
       "nivel_sedacion": "1",
       "perfil_activacion": "Moderado",
       "fecha_aprobacion_fda": "1993-12-28",
@@ -2202,12 +2204,12 @@
       "riesgo_embarazo_multifuente": "FDA/EMA: individualizar; ACOG: individualizar | 🤰 Embarazo (Goyal et al., 2023): Se debe ponderar el riesgo de exposición frente al impacto severo de la depresión materna no tratada (bajo peso al nacer, parto prematuro). Individualizar terapia.",
       "indicaciones_off_label": "Dolor neuropático; bochornos",
       "utilidad_sintomatica_clave": "Depresión con ansiedad y dolor comórbido",
-      "riesgo_sindrome_abstinencia": "Moderado",
+      "riesgo_sindrome_abstinencia": "Alto",
       "riesgo_prolongacion_qt": "Bajo",
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAOs); Riesgo de arritmia cardíaca; Hipertensión no controlada",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Riesgo de arritmia cardíaca; Hipertensión no controlada",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2223,9 +2225,9 @@
         }
       },
       "perfil_impacto_peso_ord": 1,
-      "perfil_disfuncion_sexual_ord": 1,
+      "perfil_disfuncion_sexual_ord": 2,
       "riesgo_prolongacion_qt_ord": 0,
-      "riesgo_sindrome_abstinencia_ord": 1,
+      "riesgo_sindrome_abstinencia_ord": 2,
       "perfil_activacion_ord": 1,
       "perlas_clinicas": "Inhibidor dual (SNRI). A dosis bajas (<150mg) actúa principalmente como un ISRS; la inhibición de la recaptura de noradrenalina se vuelve clínicamente significativa a dosis más altas. Conocido por un síndrome de discontinuación intenso ('chispazos eléctricos') debido a su vida media corta.\n\n⚠️ Criterios AGS Beers 2023: Usar con precaución en adultos mayores; riesgo exacerbado de SIADH e hiponatremia.",
       "evidence": {
@@ -2262,12 +2264,12 @@
       "excrecion_fecal": "19",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "UGT; CYP3A4",
-      "inhibicion_enzimatica_relevante": "CYP2D6: inhibidor débil",
+      "inhibicion_enzimatica_relevante": "Nula relevante (metabolismo principal por conjugación UGT)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
       "polimorfismos_relevantes": "Variabilidad menor (no CYP2D6-dependiente)",
-      "ajuste_insuficiencia_hepatica": "Precaución",
-      "ajuste_insuficiencia_renal": "Reducir si TFG <50 mL/min",
+      "ajuste_insuficiencia_hepatica": "IH moderada o grave (Child-Pugh 7–15): 50 mg/día; máx. 100 mg/día",
+      "ajuste_insuficiencia_renal": "ClCr 30–50 mL/min: máx. 50 mg/día; ClCr <30 o diálisis: 25 mg/día o 50 mg en días alternos",
       "dosis_inicio_adulto": "50 mg/día",
       "rango_terapeutico_adulto": "50–100 mg/día",
       "dosis_maxima_autorizada": "100 mg/día",
@@ -2293,12 +2295,12 @@
       "riesgo_embarazo_multifuente": "FDA/EMA: individualizar; ACOG: individualizar | 🤰 Embarazo (Goyal et al., 2023): Se debe ponderar el riesgo de exposición frente al impacto severo de la depresión materna no tratada (bajo peso al nacer, parto prematuro). Individualizar terapia.",
       "indicaciones_off_label": "Ansiedad; bochornos",
       "utilidad_sintomatica_clave": "Depresión con fatiga/anergia",
-      "riesgo_sindrome_abstinencia": "Moderado",
+      "riesgo_sindrome_abstinencia": "Alto",
       "riesgo_prolongacion_qt": "Bajo",
       "carga_aec": "Bajo",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈50 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAOs)",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2316,7 +2318,7 @@
       "perfil_impacto_peso_ord": 1,
       "perfil_disfuncion_sexual_ord": 1,
       "riesgo_prolongacion_qt_ord": 0,
-      "riesgo_sindrome_abstinencia_ord": 1,
+      "riesgo_sindrome_abstinencia_ord": 2,
       "perfil_activacion_ord": 1,
       "_search": "desvenlafaxina adp_snri_02 antidepresivo dual (snri) inhibidor de la recaptura de serotonina y noradrenalina (isrn/snri) n06ax23 depresion con fatiga/anergia",
       "perlas_clinicas": "\n\n⚠️ Criterios AGS Beers 2023: Usar con precaución en adultos mayores; riesgo exacerbado de SIADH e hiponatremia."
@@ -2370,12 +2372,12 @@
       "riesgo_embarazo_multifuente": "FDA/EMA: individualizar; ACOG: individualizar | 🤰 Embarazo (Goyal et al., 2023): Se debe ponderar el riesgo de exposición frente al impacto severo de la depresión materna no tratada (bajo peso al nacer, parto prematuro). Individualizar terapia.",
       "indicaciones_off_label": "Dolor crónico no diabético",
       "utilidad_sintomatica_clave": "Depresión con dolor somático",
-      "riesgo_sindrome_abstinencia": "Moderado",
+      "riesgo_sindrome_abstinencia": "Alto",
       "riesgo_prolongacion_qt": "Bajo",
       "carga_aec": "Bajo",
       "riesgo_siadh": "Alto",
       "equiv_fluoxetina": "≈60 mg",
-      "interacciones_contraindicadas": "Inhibidores de la Monoaminooxidasa (IMAO); Tioridazina; Glaucoma de ángulo estrecho no controlado; Inhibidores potentes de CYP1A2 (fluvoxamina, ciprofloxacino)",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Tioridazina; Glaucoma de ángulo estrecho no controlado; Inhibidores potentes de CYP1A2 (fluvoxamina, ciprofloxacino)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2393,7 +2395,7 @@
       "perfil_impacto_peso_ord": 1,
       "perfil_disfuncion_sexual_ord": 1,
       "riesgo_prolongacion_qt_ord": 0,
-      "riesgo_sindrome_abstinencia_ord": 1,
+      "riesgo_sindrome_abstinencia_ord": 2,
       "perfil_activacion_ord": 1,
       "perlas_clinicas": "Inhibidor dual (SNRI) con indicación aprobada en dolor neuropático diabético y fibromialgia. A diferencia de venlafaxina, su acción dual es significativa desde las dosis iniciales (60mg). Requiere precaución en hepatopatía y en fumadores (el tabaco induce su metabolismo vía CYP1A2).\n\n⚠️ Criterios AGS Beers 2023: Usar con precaución en adultos mayores; riesgo exacerbado de SIADH e hiponatremia.",
       "evidence": {
@@ -2430,12 +2432,12 @@
       "excrecion_fecal": "22",
       "linealidad_farmacocinetica": "Lineal",
       "sustrato_enzimatico_principal": "CYP3A4",
-      "inhibicion_enzimatica_relevante": "CYP2D6: inhibidor débil",
+      "inhibicion_enzimatica_relevante": "Nula relevante (sustrato de CYP3A4)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
-      "polimorfismos_relevantes": "No",
+      "polimorfismos_relevantes": "Sin guía CPIC (metabolismo predominante por CYP3A4)",
       "ajuste_insuficiencia_hepatica": "No requiere ajuste",
-      "ajuste_insuficiencia_renal": "Ajustar si TFG <60 mL/min",
+      "ajuste_insuficiencia_renal": "ClCr 30–59 mL/min: máx. 80 mg/día; ClCr 15–29: máx. 40 mg/día; no recomendado en ERC terminal",
       "dosis_inicio_adulto": "20 mg/día",
       "rango_terapeutico_adulto": "40–120 mg/día",
       "dosis_maxima_autorizada": "120 mg/día",
@@ -2455,7 +2457,7 @@
       "estado_comercial_fda": "Activo",
       "black_box_warning": true,
       "autorizado_ema": false,
-      "indicaciones_aprobadas_ema": "N/A",
+      "indicaciones_aprobadas_ema": "No autorizado en la UE",
       "restricciones_ue": "Not licensed in the UK/EU for depression",
       "aprobado_uso_pediatrico": false,
       "riesgo_embarazo_multifuente": "FDA/EMA: individualizar; ACOG: balance recaída-riesgo | 🤰 Embarazo (Goyal et al., 2023): Se debe ponderar el riesgo de exposición frente al impacto severo de la depresión materna no tratada (bajo peso al nacer, parto prematuro). Individualizar terapia.",
@@ -2466,7 +2468,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈80 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2507,15 +2509,15 @@
       "excrecion_fecal": "30",
       "linealidad_farmacocinetica": "Funcionalmente no lineal (dependiente CYP2D6)",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C19",
-      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor potente; CYP2D6: inhibidor; CYP1A2: inhibidor; CYP3A4: inhibidor",
+      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor débil; CYP1A2: inhibidor débil; sustrato de CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Desipramina",
       "polimorfismos_relevantes": "CYP2D6 (PM/UM: variabilidad exposición; riesgo toxicidad/ineficacia)",
       "ajuste_insuficiencia_hepatica": "Reducir; titular lento",
       "ajuste_insuficiencia_renal": "Precaución en ERC avanzada; titular lento",
-      "dosis_inicio_adulto": "25–50 mg/día",
+      "dosis_inicio_adulto": "75 mg/día ambulatorio según ficha; en la práctica, inicio prudente con 25–50 mg/día",
       "rango_terapeutico_adulto": "75–200 mg/día",
-      "dosis_maxima_autorizada": "300 mg/día",
+      "dosis_maxima_autorizada": "200 mg/día ambulatorio; 300 mg/día hospitalizado",
       "frecuencia_administracion": "1–2 veces al día",
       "tiempo_estado_estacionario": "5–7 días",
       "titulacion_paso": "Incrementos de 25–50 mg cada 3–7 días",
@@ -2534,7 +2536,7 @@
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Depresión (según país)",
       "restricciones_ue": "Alta toxicidad en sobredosis; evitar en cardiopatía de conducción",
-      "aprobado_uso_pediatrico": false,
+      "aprobado_uso_pediatrico": true,
       "riesgo_embarazo_multifuente": "FDA: riesgo neonatal con exposición tardía; EMA: individualizar; ACOG: preferir alternativas si es posible; balance recaída-riesgo",
       "indicaciones_off_label": "Enuresis nocturna (histórico); dolor neuropático (selecto)",
       "utilidad_sintomatica_clave": "Depresión con dolor; insomnio (si sedación deseada)",
@@ -2543,7 +2545,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -2598,15 +2600,15 @@
       "excrecion_fecal": "30",
       "linealidad_farmacocinetica": "Funcionalmente no lineal (dependiente CYP2D6)",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C19",
-      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor potente; CYP2D6: inhibidor; CYP1A2: inhibidor; CYP2C9: inhibidor; CYP3A4: inhibidor",
+      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor débil; CYP1A2: inhibidor débil; sustrato de CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Nortriptilina",
       "polimorfismos_relevantes": "CYP2D6; CYP2C19 (amitriptilina profármaco funcional parcial vía nortriptilina)",
       "ajuste_insuficiencia_hepatica": "Reducir; titular lento",
       "ajuste_insuficiencia_renal": "Precaución en ERC avanzada; titular lento",
-      "dosis_inicio_adulto": "10–25 mg/día",
+      "dosis_inicio_adulto": "75 mg/día ambulatorio en dosis divididas (o 50–100 mg al acostarse) según ficha; en la práctica, inicio prudente con 10–25 mg/día",
       "rango_terapeutico_adulto": "25–150 mg/día",
-      "dosis_maxima_autorizada": "150 mg/día",
+      "dosis_maxima_autorizada": "150 mg/día ambulatorio; 300 mg/día hospitalizado",
       "frecuencia_administracion": "1 vez al día (nocturna) o dividida",
       "tiempo_estado_estacionario": "7–10 días",
       "titulacion_paso": "Incrementos de 10–25 mg cada 3–7 días",
@@ -2634,7 +2636,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Fase de recuperación del infarto de miocardio",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -2689,7 +2691,7 @@
       "excrecion_fecal": "30",
       "linealidad_farmacocinetica": "Funcionalmente no lineal (dependiente CYP2D6)",
       "sustrato_enzimatico_principal": "CYP2D6",
-      "inhibicion_enzimatica_relevante": "CYP2D6: inhibidor débil",
+      "inhibicion_enzimatica_relevante": "Nula relevante (sustrato de CYP2D6)",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "No",
       "polimorfismos_relevantes": "CYP2D6 (PM/UM: variabilidad exposición; riesgo toxicidad/ineficacia)",
@@ -2725,7 +2727,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈50 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -2816,7 +2818,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -2871,7 +2873,7 @@
       "excrecion_fecal": "30",
       "linealidad_farmacocinetica": "Funcionalmente no lineal (dependiente CYP2D6)",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C19",
-      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor; CYP2D6: inhibidor; CYP1A2: inhibidor; CYP3A4: inhibidor; CYP2C9: inhibidor",
+      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor débil; CYP1A2: inhibidor débil; sustrato de CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Nordoxepina",
       "polimorfismos_relevantes": "CYP2D6; CYP2C19 (variabilidad exposición)",
@@ -2907,7 +2909,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -2962,7 +2964,7 @@
       "excrecion_fecal": "30",
       "linealidad_farmacocinetica": "Funcionalmente no lineal (dependiente CYP2D6)",
       "sustrato_enzimatico_principal": "CYP2D6; CYP2C19",
-      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor potente; CYP2D6: inhibidor; CYP1A2: inhibidor; CYP3A4: inhibidor",
+      "inhibicion_enzimatica_relevante": "CYP2C19: inhibidor débil; CYP1A2: inhibidor débil; sustrato de CYP2D6/2C19",
       "induccion_enzimatica": "No",
       "metabolito_activo_nombre": "Desmetilclomipramina",
       "polimorfismos_relevantes": "CYP2D6; CYP2C19 (variabilidad; riesgo toxicidad)",
@@ -2980,7 +2982,7 @@
       "efectos_raros_graves": "Arritmias; convulsiones; delirium anticolinérgico; síndrome serotoninérgico; muerte en sobredosis",
       "perfil_impacto_peso": "Aumento",
       "perfil_disfuncion_sexual": "Alto",
-      "nivel_sedacion": "2",
+      "nivel_sedacion": "3",
       "perfil_activacion": "Bajo",
       "fecha_aprobacion_fda": "1989-01-01",
       "indicaciones_aprobadas_fda": "Trastorno obsesivo-compulsivo",
@@ -2998,7 +3000,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; linezolid; azul de metileno IV",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3089,7 +3091,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; fármacos que disminuyen umbral convulsivo",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV; Fármacos que disminuyen el umbral convulsivo",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3164,7 +3166,7 @@
       "estado_comercial_fda": "Activo",
       "black_box_warning": true,
       "autorizado_ema": false,
-      "indicaciones_aprobadas_ema": "N/D",
+      "indicaciones_aprobadas_ema": "No autorizado en la UE",
       "restricciones_ue": "Vigilar SEP/Discinesia tardía",
       "aprobado_uso_pediatrico": false,
       "riesgo_embarazo_multifuente": "FDA: individualizar; Riesgo bajo reportado",
@@ -3175,7 +3177,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈100 mg",
-      "interacciones_contraindicadas": "IMAO",
+      "interacciones_contraindicadas": "IMAO; Linezolid; Azul de metileno IV",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3248,7 +3250,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Nunca aprobado FDA",
       "estado_comercial_fda": "N/D",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Trastorno depresivo mayor",
       "restricciones_ue": "Sí / Retirado en algunos mercados por toxicidad en sobredosis",
@@ -3261,7 +3263,7 @@
       "carga_aec": "Alto",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈75 mg",
-      "interacciones_contraindicadas": "IMAO; fase de recuperación del infarto de miocardio",
+      "interacciones_contraindicadas": "IMAO; Fase de recuperación del infarto de miocardio",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3271,7 +3273,7 @@
           "perfil_activacion_ord": 0
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
@@ -3316,7 +3318,7 @@
       "metabolito_activo_nombre": "Desipramina",
       "polimorfismos_relevantes": "Variabilidad CYP2D6",
       "ajuste_insuficiencia_hepatica": "Contraindicado en enfermedad hepática grave",
-      "ajuste_insuficiencia_renal": "No requiere ajuste",
+      "ajuste_insuficiencia_renal": "Precaución; contraindicada en IR grave según algunas fichas técnicas",
       "dosis_inicio_adulto": "70 mg dos veces al día",
       "rango_terapeutico_adulto": "140–210 mg/día",
       "dosis_maxima_autorizada": "210 mg/día",
@@ -3334,7 +3336,7 @@
       "fecha_aprobacion_fda": "Nunca_aprobado",
       "indicaciones_aprobadas_fda": "Nunca aprobado FDA",
       "estado_comercial_fda": "N/D",
-      "black_box_warning": false,
+      "black_box_warning": null,
       "autorizado_ema": true,
       "indicaciones_aprobadas_ema": "Trastorno depresivo mayor",
       "restricciones_ue": "Sí",
@@ -3347,7 +3349,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Moderado",
       "equiv_fluoxetina": "≈140 mg",
-      "interacciones_contraindicadas": "IMAO; enfermedad hepática",
+      "interacciones_contraindicadas": "IMAO; Enfermedad hepática",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -3357,16 +3359,16 @@
           "perfil_activacion_ord": 1
         },
         "flags": {
-          "black_box_warning": false,
+          "black_box_warning": null,
           "aprobado_uso_pediatrico": false,
           "autorizado_ema": true
         }
       },
-      "perfil_impacto_peso_ord": 1,
+      "perfil_impacto_peso_ord": 2,
       "perfil_disfuncion_sexual_ord": 1,
       "riesgo_prolongacion_qt_ord": 1,
       "riesgo_sindrome_abstinencia_ord": 2,
-      "perfil_activacion_ord": 1,
+      "perfil_activacion_ord": 0,
       "_search": "lofepramina adp_tca_10 antidepresivo triciclico (tca) inhibicion potente de net; inhibicion leve de sert n06aa07 tca con menor perfil de cardiotoxicidad no aplica",
       "perlas_clinicas": "⚠️ Criterios AGS Beers 2023: EVITAR en adultos mayores por potente efecto anticolinérgico, sedación y riesgo de hipotensión ortostática.\n\nTCA muy lipófilo que se comporta como profármaco de la desipramina. Es notablemente menos cardiotóxico que la amitriptilina o la imipramina. Sin embargo, se asocia de forma característica con riesgo de hepatotoxicidad.",
       "evidence": {
@@ -3433,7 +3435,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Nula absoluta (precaución con inhibidores CYP)",
+      "interacciones_contraindicadas": "Sin contraindicaciones absolutas (precaución con inhibidores de CYP)",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -3448,7 +3450,7 @@
           "autorizado_ema": true
         }
       },
-      "perfil_impacto_peso_ord": 1,
+      "perfil_impacto_peso_ord": 2,
       "perfil_disfuncion_sexual_ord": 0,
       "riesgo_prolongacion_qt_ord": 0,
       "riesgo_sindrome_abstinencia_ord": 0,
@@ -3519,7 +3521,7 @@
       "carga_aec": "Moderado",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Inhibidores potentes CYP3A4",
+      "interacciones_contraindicadas": "Inhibidores potentes de CYP3A4",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 2,
@@ -3605,7 +3607,7 @@
       "carga_aec": "Bajo",
       "riesgo_siadh": "Bajo",
       "equiv_fluoxetina": "N/A",
-      "interacciones_contraindicadas": "Inhibidores potentes CYP2D6/3A4",
+      "interacciones_contraindicadas": "Inhibidores potentes de CYP2D6/3A4",
       "_norm": {
         "ord": {
           "perfil_impacto_peso_ord": 1,
@@ -3620,7 +3622,7 @@
           "autorizado_ema": true
         }
       },
-      "perfil_impacto_peso_ord": 1,
+      "perfil_impacto_peso_ord": 2,
       "perfil_disfuncion_sexual_ord": 0,
       "riesgo_prolongacion_qt_ord": 0,
       "riesgo_sindrome_abstinencia_ord": 0,
@@ -3708,7 +3710,7 @@
       },
       "perfil_impacto_peso_ord": 2,
       "perfil_disfuncion_sexual_ord": 0,
-      "riesgo_prolongacion_qt_ord": 0,
+      "riesgo_prolongacion_qt_ord": 1,
       "riesgo_sindrome_abstinencia_ord": 0,
       "perfil_activacion_ord": 0,
       "_search": "litio (carbonato) adp_aug_04 estatibilizador del ánimo / potenciador inhibición de gsk-3; modulación de sistemas de 2dos mensajeros; neuroprotección n05an01 riesgo suicida deprresistente",
@@ -3761,7 +3763,7 @@
       "indicaciones_aprobadas_ema": "Hipotiroidismo (No autorizada para depresión mayor)",
       "restricciones_ue": "Vigilar función cardíaca",
       "aprobado_uso_pediatrico": false,
-      "riesgo_embarazo_multifuente": "FDA/EMA: individualizar (categoría A habitualmente)",
+      "riesgo_embarazo_multifuente": "Compatible; ajustar según función tiroidea",
       "indicaciones_off_label": "Potenciación en Depresión Mayor Resistente (TRD)",
       "utilidad_sintomatica_clave": "Depresión resistente con síntomas de hipotiroidismo subclínico o lentitud",
       "riesgo_sindrome_abstinencia": "Bajo",
@@ -3800,7 +3802,9 @@
           }
         ]
       },
-      "sustrato_enzimatico_principal": "Desyodación tisular (no CYP)"
+      "sustrato_enzimatico_principal": "Desyodación tisular (no CYP)",
+      "inhibicion_enzimatica_relevante": "Nula",
+      "polimorfismos_relevantes": "Sin guía CPIC aplicable"
     },
     {
       "id_farmaco": "ADP_AUG_06",
@@ -3848,7 +3852,7 @@
       "indicaciones_aprobadas_ema": "Narcolepsia (No autorizada para depresión mayor)",
       "restricciones_ue": "Vigilar reacciones cutáneas",
       "aprobado_uso_pediatrico": false,
-      "riesgo_embarazo_multifuente": "FDA: individualizar (Riesgo bajo); EMA: evitar",
+      "riesgo_embarazo_multifuente": "Registro de embarazo: ↑ malformaciones congénitas mayores; EMA: no usar en embarazo; anticoncepción eficaz",
       "indicaciones_off_label": "Fatiga asociada a depresión mayor resistente",
       "utilidad_sintomatica_clave": "Depresión con somnolencia residual y fatiga cognitiva severa",
       "riesgo_sindrome_abstinencia": "Bajo",
@@ -3871,7 +3875,7 @@
           "autorizado_ema": true
         }
       },
-      "perfil_impacto_peso_ord": 1,
+      "perfil_impacto_peso_ord": 0,
       "perfil_disfuncion_sexual_ord": 0,
       "riesgo_prolongacion_qt_ord": 0,
       "riesgo_sindrome_abstinencia_ord": 0,
@@ -7238,143 +7242,223 @@
   "interacciones": [
     {
       "id": "INT_000",
-      "nombre": "Alcohol"
+      "nombre": "Alcohol",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_001",
-      "nombre": "benzodiacepinas"
+      "nombre": "Benzodiacepinas",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_002",
-      "nombre": "opioides"
+      "nombre": "Opioides",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_003",
-      "nombre": "depresores SNC"
+      "nombre": "Depresores del SNC",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_004",
-      "nombre": "Bajo"
+      "nombre": "Inhibidores potentes de CYP3A4",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_005",
-      "nombre": "inhibidores CYP3A4"
+      "nombre": "IMAO",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_006",
-      "nombre": "IMAO"
+      "nombre": "Linezolid",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_007",
-      "nombre": "linezolid"
+      "nombre": "Azul de metileno IV",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_008",
-      "nombre": "azul de metileno IV"
+      "nombre": "Alcohol en exceso",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_009",
-      "nombre": "alcohol en exceso"
+      "nombre": "Inhibidores potentes de CYP1A2 (fluvoxamina, ciprofloxacino)",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_010",
-      "nombre": "fluvoxamina"
+      "nombre": "Antidepresivos tricíclicos duales (precaución)",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_011",
-      "nombre": "ciprofloxacino"
+      "nombre": "IMAO concomitante",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_012",
-      "nombre": "IMAO concomitante"
+      "nombre": "Meperidina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_013",
-      "nombre": "meperidina"
+      "nombre": "Tramadol",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_014",
-      "nombre": "tramadol"
+      "nombre": "Dextrometorfano",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_015",
-      "nombre": "dextrometorfano"
+      "nombre": "Simpaticomiméticos",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_016",
-      "nombre": "simpaticomiméticos"
+      "nombre": "ISRS/IRSN/ATC sin lavado",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_017",
-      "nombre": "ISRS/IRSN/ATC sin lavado"
+      "nombre": "Tiramina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_018",
-      "nombre": "tiramina"
+      "nombre": "Ciclobenzaprina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_019",
-      "nombre": "tiramina (solo ≥9 mg/24 h)"
+      "nombre": "Tiramina (solo ≥9 mg/24 h)",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_020",
-      "nombre": "Inhibidores de la Monoaminooxidasa (IMAO)"
+      "nombre": "Citalopram",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_021",
-      "nombre": "Pimozida"
+      "nombre": "Clomipramina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_022",
-      "nombre": "Tioridazina"
+      "nombre": "ISRS/IRSN (riesgo de síndrome serotoninérgico)",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_023",
-      "nombre": "Linezolid"
+      "nombre": "Pimozida",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_024",
-      "nombre": "Azul de metileno"
+      "nombre": "Tioridazina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_025",
-      "nombre": "Uroquinasa"
+      "nombre": "Dapoxetina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_026",
-      "nombre": "Dapoxetina"
+      "nombre": "Tizanidina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_027",
-      "nombre": "Tizanidina"
+      "nombre": "Terfenadina",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_028",
-      "nombre": "Terfenadina"
+      "nombre": "Astemizol",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_029",
-      "nombre": "Astemizol"
+      "nombre": "Riesgo de arritmia cardíaca",
+      "tipo": "condicion_clinica"
     },
     {
       "id": "INT_030",
-      "nombre": "Inhibidores de la Monoaminooxidasa (IMAOs)"
+      "nombre": "Hipertensión no controlada",
+      "tipo": "condicion_clinica"
     },
     {
       "id": "INT_031",
-      "nombre": "Riesgo de arritmia cardíaca"
+      "nombre": "Glaucoma de ángulo estrecho no controlado",
+      "tipo": "condicion_clinica"
     },
     {
       "id": "INT_032",
-      "nombre": "Hipertensión no controlada"
+      "nombre": "Fase de recuperación del infarto de miocardio",
+      "tipo": "condicion_clinica"
     },
     {
       "id": "INT_033",
-      "nombre": "Glaucoma de ángulo estrecho no controlado"
+      "nombre": "Fármacos que disminuyen el umbral convulsivo",
+      "tipo": "farmaco_o_sustancia"
     },
     {
       "id": "INT_034",
-      "nombre": "Inhibidores potentes de CYP1A2 (fluvoxamina, ciprofloxacino)"
+      "nombre": "Enfermedad hepática",
+      "tipo": "condicion_clinica"
+    },
+    {
+      "id": "INT_035",
+      "nombre": "Inhibidores potentes de CYP2D6/3A4",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_036",
+      "nombre": "AINEs",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_037",
+      "nombre": "Diuréticos tiazídicos",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_038",
+      "nombre": "IECAs (↑niveles litio)",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_039",
+      "nombre": "Anticoagulantes (precaución)",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_040",
+      "nombre": "Anticonceptivos orales (disminuye su eficacia)",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_041",
+      "nombre": "Selegilina",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_042",
+      "nombre": "Bupropión",
+      "tipo": "farmaco_o_sustancia"
+    },
+    {
+      "id": "INT_043",
+      "nombre": "Triptanes",
+      "tipo": "farmaco_o_sustancia"
     }
   ],
   "bridge_farmaco_interaccion": [
@@ -7396,7 +7480,35 @@
     },
     {
       "farmaco_id": "ADP_RAPID_02",
-      "interaccion_id": "INT_004"
+      "interaccion_id": "INT_000"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_02",
+      "interaccion_id": "INT_001"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_02",
+      "interaccion_id": "INT_002"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_02",
+      "interaccion_id": "INT_003"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_03",
+      "interaccion_id": "INT_000"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_03",
+      "interaccion_id": "INT_002"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_03",
+      "interaccion_id": "INT_001"
+    },
+    {
+      "farmaco_id": "ADP_RAPID_03",
+      "interaccion_id": "INT_003"
     },
     {
       "farmaco_id": "ADP_RAPID_04",
@@ -7412,7 +7524,7 @@
     },
     {
       "farmaco_id": "ADP_RAPID_04",
-      "interaccion_id": "INT_005"
+      "interaccion_id": "INT_004"
     },
     {
       "farmaco_id": "ADP_RAPID_04",
@@ -7420,6 +7532,10 @@
     },
     {
       "farmaco_id": "ADP_ATYP_01",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_01",
       "interaccion_id": "INT_006"
     },
     {
@@ -7431,92 +7547,88 @@
       "interaccion_id": "INT_008"
     },
     {
-      "farmaco_id": "ADP_ATYP_01",
+      "farmaco_id": "ADP_ATYP_02",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_02",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_02",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_03",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_03",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_03",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_04",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_04",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_04",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_05",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_05",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_05",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_ATYP_06",
       "interaccion_id": "INT_009"
     },
     {
-      "farmaco_id": "ADP_ATYP_02",
-      "interaccion_id": "INT_006"
+      "farmaco_id": "ADP_ATYP_07",
+      "interaccion_id": "INT_005"
     },
     {
-      "farmaco_id": "ADP_ATYP_02",
-      "interaccion_id": "INT_007"
+      "farmaco_id": "ADP_ATYP_08",
+      "interaccion_id": "INT_005"
     },
     {
-      "farmaco_id": "ADP_ATYP_02",
-      "interaccion_id": "INT_008"
+      "farmaco_id": "ADP_NRI_01",
+      "interaccion_id": "INT_005"
     },
     {
-      "farmaco_id": "ADP_ATYP_03",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_03",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_03",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_04",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_04",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_04",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_05",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_05",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_05",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_06",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_06",
+      "farmaco_id": "ADP_NRI_01",
       "interaccion_id": "INT_010"
     },
     {
-      "farmaco_id": "ADP_ATYP_06",
+      "farmaco_id": "ADP_MAOI_01",
       "interaccion_id": "INT_011"
     },
     {
-      "farmaco_id": "ADP_ATYP_07",
+      "farmaco_id": "ADP_MAOI_01",
       "interaccion_id": "INT_006"
     },
     {
-      "farmaco_id": "ADP_ATYP_07",
+      "farmaco_id": "ADP_MAOI_01",
       "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_ATYP_07",
-      "interaccion_id": "INT_008"
     },
     {
       "farmaco_id": "ADP_MAOI_01",
       "interaccion_id": "INT_012"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_01",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_01",
-      "interaccion_id": "INT_008"
     },
     {
       "farmaco_id": "ADP_MAOI_01",
@@ -7539,152 +7651,216 @@
       "interaccion_id": "INT_017"
     },
     {
-      "farmaco_id": "ADP_MAOI_01",
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_011"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_012"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_013"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_014"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_015"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_016"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_02",
+      "interaccion_id": "INT_017"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_011"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_012"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_013"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_014"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_015"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_016"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_03",
+      "interaccion_id": "INT_017"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_011"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_012"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_013"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
+      "interaccion_id": "INT_014"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_04",
       "interaccion_id": "INT_018"
     },
     {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_012"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_013"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_014"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_015"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_016"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_017"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_02",
-      "interaccion_id": "INT_018"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_012"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_013"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_014"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_015"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_016"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_017"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_03",
-      "interaccion_id": "INT_018"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_012"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_013"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_014"
-    },
-    {
       "farmaco_id": "ADP_MAOI_04",
       "interaccion_id": "INT_015"
     },
     {
       "farmaco_id": "ADP_MAOI_04",
       "interaccion_id": "INT_016"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_04",
-      "interaccion_id": "INT_017"
     },
     {
       "farmaco_id": "ADP_MAOI_04",
       "interaccion_id": "INT_019"
     },
     {
-      "farmaco_id": "ADP_SSRI_01",
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_041"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_042"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_043"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_012"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_013"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_014"
+    },
+    {
+      "farmaco_id": "ADP_MAOI_05",
       "interaccion_id": "INT_020"
     },
     {
-      "farmaco_id": "ADP_SSRI_01",
+      "farmaco_id": "ADP_MAOI_05",
       "interaccion_id": "INT_021"
     },
     {
-      "farmaco_id": "ADP_SSRI_02",
-      "interaccion_id": "INT_020"
-    },
-    {
-      "farmaco_id": "ADP_SSRI_02",
-      "interaccion_id": "INT_021"
-    },
-    {
-      "farmaco_id": "ADP_SSRI_02",
+      "farmaco_id": "ADP_MAOI_05",
       "interaccion_id": "INT_022"
     },
     {
-      "farmaco_id": "ADP_SSRI_03",
-      "interaccion_id": "INT_020"
+      "farmaco_id": "ADP_MAOI_05",
+      "interaccion_id": "INT_015"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_01",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_01",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_01",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_01",
+      "interaccion_id": "INT_023"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_02",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_02",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_02",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_02",
+      "interaccion_id": "INT_023"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_02",
+      "interaccion_id": "INT_024"
     },
     {
       "farmaco_id": "ADP_SSRI_03",
-      "interaccion_id": "INT_022"
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_03",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_03",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_03",
+      "interaccion_id": "INT_024"
     },
     {
       "farmaco_id": "ADP_SSRI_04",
-      "interaccion_id": "INT_020"
-    },
-    {
-      "farmaco_id": "ADP_SSRI_04",
-      "interaccion_id": "INT_021"
+      "interaccion_id": "INT_005"
     },
     {
       "farmaco_id": "ADP_SSRI_04",
@@ -7692,23 +7868,43 @@
     },
     {
       "farmaco_id": "ADP_SSRI_04",
-      "interaccion_id": "INT_024"
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_04",
+      "interaccion_id": "INT_007"
     },
     {
       "farmaco_id": "ADP_SSRI_04",
       "interaccion_id": "INT_025"
     },
     {
-      "farmaco_id": "ADP_SSRI_04",
-      "interaccion_id": "INT_026"
+      "farmaco_id": "ADP_SSRI_05",
+      "interaccion_id": "INT_005"
     },
     {
       "farmaco_id": "ADP_SSRI_05",
-      "interaccion_id": "INT_020"
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_05",
+      "interaccion_id": "INT_007"
     },
     {
       "farmaco_id": "ADP_SSRI_06",
-      "interaccion_id": "INT_020"
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_06",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_06",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SSRI_06",
+      "interaccion_id": "INT_026"
     },
     {
       "farmaco_id": "ADP_SSRI_06",
@@ -7719,7 +7915,19 @@
       "interaccion_id": "INT_028"
     },
     {
-      "farmaco_id": "ADP_SSRI_06",
+      "farmaco_id": "ADP_SNRI_01",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_01",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_01",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_01",
       "interaccion_id": "INT_029"
     },
     {
@@ -7727,132 +7935,204 @@
       "interaccion_id": "INT_030"
     },
     {
-      "farmaco_id": "ADP_SNRI_01",
-      "interaccion_id": "INT_031"
-    },
-    {
-      "farmaco_id": "ADP_SNRI_01",
-      "interaccion_id": "INT_032"
+      "farmaco_id": "ADP_SNRI_02",
+      "interaccion_id": "INT_005"
     },
     {
       "farmaco_id": "ADP_SNRI_02",
-      "interaccion_id": "INT_030"
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_02",
+      "interaccion_id": "INT_007"
     },
     {
       "farmaco_id": "ADP_SNRI_03",
-      "interaccion_id": "INT_020"
+      "interaccion_id": "INT_005"
     },
     {
       "farmaco_id": "ADP_SNRI_03",
-      "interaccion_id": "INT_022"
+      "interaccion_id": "INT_006"
     },
     {
       "farmaco_id": "ADP_SNRI_03",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_03",
+      "interaccion_id": "INT_024"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_03",
+      "interaccion_id": "INT_031"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_03",
+      "interaccion_id": "INT_009"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_04",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_04",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_SNRI_04",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_01",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_01",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_01",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_02",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_02",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_02",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_02",
+      "interaccion_id": "INT_032"
+    },
+    {
+      "farmaco_id": "ADP_TCA_03",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_03",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_03",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_04",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_04",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_04",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_05",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_05",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_05",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_06",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_06",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_06",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_07",
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_07",
+      "interaccion_id": "INT_006"
+    },
+    {
+      "farmaco_id": "ADP_TCA_07",
+      "interaccion_id": "INT_007"
+    },
+    {
+      "farmaco_id": "ADP_TCA_07",
       "interaccion_id": "INT_033"
     },
     {
-      "farmaco_id": "ADP_SNRI_03",
-      "interaccion_id": "INT_034"
+      "farmaco_id": "ADP_TCA_08",
+      "interaccion_id": "INT_005"
     },
     {
-      "farmaco_id": "ADP_SNRI_04",
+      "farmaco_id": "ADP_TCA_08",
       "interaccion_id": "INT_006"
     },
     {
-      "farmaco_id": "ADP_SNRI_04",
+      "farmaco_id": "ADP_TCA_08",
       "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_SNRI_04",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_01",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_01",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_01",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_02",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_02",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_02",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_03",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_03",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_03",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_04",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_04",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_04",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_05",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_05",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_05",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_TCA_06",
-      "interaccion_id": "INT_006"
-    },
-    {
-      "farmaco_id": "ADP_TCA_06",
-      "interaccion_id": "INT_007"
-    },
-    {
-      "farmaco_id": "ADP_TCA_06",
-      "interaccion_id": "INT_008"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_05",
-      "interaccion_id": "INT_017"
-    },
-    {
-      "farmaco_id": "ADP_MAOI_05",
-      "interaccion_id": "INT_016"
     },
     {
       "farmaco_id": "ADP_TCA_09",
-      "interaccion_id": "INT_006"
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_09",
+      "interaccion_id": "INT_032"
     },
     {
       "farmaco_id": "ADP_TCA_10",
-      "interaccion_id": "INT_006"
+      "interaccion_id": "INT_005"
+    },
+    {
+      "farmaco_id": "ADP_TCA_10",
+      "interaccion_id": "INT_034"
+    },
+    {
+      "farmaco_id": "ADP_AUG_02",
+      "interaccion_id": "INT_004"
+    },
+    {
+      "farmaco_id": "ADP_AUG_03",
+      "interaccion_id": "INT_035"
+    },
+    {
+      "farmaco_id": "ADP_AUG_04",
+      "interaccion_id": "INT_036"
+    },
+    {
+      "farmaco_id": "ADP_AUG_04",
+      "interaccion_id": "INT_037"
+    },
+    {
+      "farmaco_id": "ADP_AUG_04",
+      "interaccion_id": "INT_038"
+    },
+    {
+      "farmaco_id": "ADP_AUG_05",
+      "interaccion_id": "INT_039"
+    },
+    {
+      "farmaco_id": "ADP_AUG_06",
+      "interaccion_id": "INT_040"
+    },
+    {
+      "farmaco_id": "ADP_AUG_07",
+      "interaccion_id": "INT_005"
     }
   ],
   "enzimas": [

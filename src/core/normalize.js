@@ -98,7 +98,8 @@ function mapLowModHigh(v) {
   // Se toma el nivel más alto mencionado, como en "Moderado–Alto".
   if (/alto|high/.test(t)) return 2;
   if (/moderad|moderat/.test(t)) return 1;
-  if (/bajo|low|minim/.test(t)) return 0;
+  // "Neutro"/"Neutral" en estos ejes equivale a ausencia de efecto: nivel 0.
+  if (/bajo|low|minim|neutr/.test(t)) return 0;
   return null;
 }
 

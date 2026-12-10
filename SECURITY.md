@@ -16,7 +16,7 @@
 
 **NO abras un issue público.** Usa nuestro canal privado:
 
-**Único canal**: email a `seguridad@drcelada.com`
+**Único canal**: email a `miniappsminisoluciones@gmail.com`
    - Asunto: `[SECURITY] Antidepresivos — <resumen>`
    - Cifrado (opcional): PGP disponible bajo petición
 
@@ -87,6 +87,6 @@ Agradecemos a quienes reportan vulnerabilidades de forma responsable. Con tu per
 
 ---
 
-**Contacto de seguridad**: Dr. Celada — `seguridad@drcelada.com`
-**Última revisión**: 2026-03-25
-**Próxima revisión**: 2026-09-25
+**Contacto de seguridad**: Dr. Celada — `miniappsminisoluciones@gmail.com`
+**Última revisión**: 2026-12-09
+**Próxima revisión**: 2027-06-09

@@ -298,4 +298,49 @@ describe('Switching Logic & Matrix - Reglas Clínicas Validadas', () => {
       expect(protocol.notes.some(n => n.includes('CYP2D6'))).toBe(true);
     });
   });
+
+  describe('7. Revisión pre-lanzamiento 2026-12 (decisión del Owner, opción A)', () => {
+    test('W1: pares curados sin lavado ni IMAO no se marcan como alto riesgo', () => {
+      for (const [a, b] of [[sertralina, escitalopram], [paroxetina, sertralina], [sertralina, agomelatina]]) {
+        const p = computeSwitchProtocol(a, b, switchingMatrix);
+        expect(p.source).toBe('matrix');
+        expect([b.nombre_generico, p.isHighRisk]).toEqual([b.nombre_generico, false]);
+      }
+    });
+
+    test('W2: vortioxetina → moclobemida exige 21 días', () => {
+      const p = computeSwitchProtocol(vortioxetina, moclobemida, switchingMatrix);
+      expect(p.washout_days).toBe(21);
+      expect(p.isHighRisk).toBe(true);
+    });
+
+    test('W3: moclobemida → IMAO irreversible: 24 h, alto riesgo y criterio del especialista', () => {
+      const p = computeSwitchProtocol(moclobemida, tranilcipromina, switchingMatrix);
+      expect(p.washout_days).toBe(1);
+      expect(p.isHighRisk).toBe(true);
+      expect(p.notes.join(' ')).toMatch(/especialista/);
+      expect(p.notes.join(' ')).toMatch(/mitad de la dosis/);
+      const pf = computeSwitchProtocol(moclobemida, fenelzina, switchingMatrix);
+      expect(pf.notes.join(' ')).not.toMatch(/mitad de la dosis/);
+    });
+
+    test('W4: restricción de tiramina 14 días tras suspender un IMAO irreversible', () => {
+      for (const to of [sertralina, moclobemida]) {
+        const p = computeSwitchProtocol(fenelzina, to, switchingMatrix);
+        expect([to.nombre_generico, p.notes.some(n => /tiramina durante 14 días/.test(n))]).toEqual([to.nombre_generico, true]);
+      }
+    });
+
+    test('W5: la nota de bupropión no usa la sigla ambigua "TCA"', () => {
+      const r = switchingMatrix.find(m => m.from === 'sertralina' && m.to === 'bupropión');
+      expect(r.notes.join(' ')).toMatch(/trastornos de la conducta alimentaria/);
+      expect(r.notes.join(' ')).not.toMatch(/\bTCA\b/);
+    });
+
+    test('W6: ISRS → moclobemida mantiene 14 días (opción conservadora)', () => {
+      for (const from of [citalopram, escitalopram, paroxetina, sertralina]) {
+        expect([from.nombre_generico, computeSwitchProtocol(from, moclobemida, switchingMatrix).washout_days]).toEqual([from.nombre_generico, 14]);
+      }
+    });
+  });
 });
