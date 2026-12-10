@@ -385,3 +385,38 @@ describe('Interacciones y CYP450 (revisión pre-lanzamiento 2026-12)', () => {
     expect(parseCypPotency(enById.ADP_SSRI_02.inhibicion_enzimatica_relevante, ENZ['3A4'])).toBe('-');
   });
 });
+
+describe('Embarazo y sedación (revisión pre-lanzamiento 2026-12)', () => {
+  const esById = Object.fromEntries(es.map(f => [f.id_farmaco, f]));
+  const enById = Object.fromEntries(en.map(f => [f.id_farmaco, f]));
+  const K = 'riesgo_embarazo_multifuente';
+  const seg = (v) => String(v ?? '').split(/;| \| /).length;
+
+  test('embarazo: sin campos vacíos y misma estructura en ES y EN', () => {
+    for (const id of Object.keys(esById)) {
+      expect([id, /^(undefined|N\/D|N\/A|)$/.test(String(esById[id][K] ?? '').trim())]).toEqual([id, false]);
+      expect([id, seg(enById[id][K])]).toEqual([id, seg(esById[id][K])]);
+    }
+  });
+
+  test('embarazo: sin categorías FDA A/B/C/D/X (abolidas por la PLLR en 2015)', () => {
+    for (const f of [...es, ...en]) expect([f.id_farmaco, /categor(í|i)a [ABCDX]\b|category [ABCDX]\b/i.test(f[K])]).toEqual([f.id_farmaco, false]);
+  });
+
+  test('decisiones de embarazo y sedación del Owner (2026-12-10)', () => {
+    expect(esById.ADP_SSRI_03[K]).toMatch(/malformaciones cardiovasculares/);          // P1
+    expect(enById.ADP_SSRI_03[K]).toMatch(/cardiovascular malformations/);
+    expect(esById.ADP_RAPID_02[K]).toMatch(/no recomendada/);                          // P2
+    expect(esById.ADP_RAPID_03[K]).toMatch(/posparto/);                                // P3
+    expect(esById.ADP_ATYP_06[K]).toMatch(/preferible evitar/);                        // P4
+    expect(esById.ADP_ATYP_06[K]).not.toMatch(/ALT|AST/);
+    expect(esById.ADP_AUG_06[K]).toMatch(/malformaciones congénitas mayores/);          // P5
+    expect(esById.ADP_AUG_06[K]).not.toMatch(/Riesgo bajo/i);
+    expect(esById.ADP_RAPID_04[K]).toMatch(/daño fetal/);                              // P6
+    for (const id of ['ADP_MAOI_01', 'ADP_MAOI_02', 'ADP_MAOI_03', 'ADP_MAOI_04']) {   // P7
+      expect([id, esById[id][K]]).toEqual([id, expect.stringMatching(/^FDA\/EMA: evitar/)]);
+      expect([id, enById[id][K]]).toEqual([id, expect.stringMatching(/^FDA\/EMA: avoid/)]);
+    }
+    expect([esById.ADP_RAPID_04.nivel_sedacion, enById.ADP_RAPID_04.nivel_sedacion]).toEqual(['3', '3']); // Z1
+  });
+});

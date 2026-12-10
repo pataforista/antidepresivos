@@ -192,3 +192,30 @@ Opción A aprobada por el Owner.
 | W6 | ISRS → moclobemida: se mantienen 14 días (opción conservadora). | El SPS y NHS GG&C indican 7 días (sertralina 7–14). La opción B (7/14/21/35 días) queda como posible ajuste futuro. |
 
 **Prevención:** el bloque 7 de `tests/switchingMatrix.test.js` fija W1–W6.
+
+## 9. Auditoría de embarazo y sedación (2026-12-10)
+
+Revisión de `riesgo_embarazo_multifuente` y `nivel_sedacion` de los 45 fármacos. Opción A aprobada por el Owner, que verificó las filas no confirmadas.
+
+| # | Fármaco | Cambio | Fuente |
+|---|---|---|---|
+| P1 | Paroxetina | ↑ malformaciones cardiovasculares con exposición en el 1.er trimestre; ACOG: evitar si se planea embarazo | Ficha FDA de Paxil; ACOG 2006 |
+| P2 | Esketamina | Antes vacío en ES. Ahora: no recomendada en embarazo; anticoncepción eficaz | Ficha Spravato |
+| P3 | Brexanolona | Antes N/D. Ahora: indicada en el posparto; datos insuficientes en embarazo; posible daño fetal (estudios en animales) | Ficha Zulresso |
+| P4 | Agomelatina | El texto hablaba de ALT/AST (contraindicación hepática). Ahora: preferible evitar durante el embarazo | Ficha técnica de Valdoxan (CIMA/EMA) |
+| P5 | Modafinilo | Decía "riesgo bajo". Ahora: ↑ malformaciones congénitas mayores en el registro de embarazo; EMA: no usar en embarazo | Registro de embarazo; EMA/Health Canada |
+| P6 | Zuranolona | Puede causar daño fetal; anticoncepción eficaz durante el tratamiento y 1 semana después | Ficha Zurzuvae |
+| P7 | Fenelzina, tranilcipromina, isocarboxazida, selegilina TDS | ES decía "individualizar" y EN "avoid". Ahora ambos: evitar (crisis hipertensiva; anestesia y vasopresores obstétricos); reservar para depresión resistente | StatPearls; práctica estándar |
+| P8 | Mirtazapina, trazodona, vortioxetina, vilazodona, tricíclicos 01–03 y 06 | EN alineado al ES | — |
+| P9 | Liotironina | Se quitó "categoría A". Las categorías A/B/C/D/X de la FDA desaparecieron con la regla PLLR (2015) | FDA PLLR |
+| Z1 | Zuranolona | Sedación de 2 a 3 | Ficha Zurzuvae: advertencia destacada por depresión del SNC y conducción |
+
+Sedación: el resto de los niveles no presenta discrepancias.
+
+Lactancia: **Insufficient data**. El dataset no tiene un campo de lactancia.
+
+**Prevención:** nuevo bloque de tests "Embarazo y sedación":
+- campos no vacíos;
+- misma estructura en ES y EN;
+- ninguna categoría FDA A/B/C/D/X;
+- las decisiones P1–P7 y Z1.
