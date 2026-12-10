@@ -11,7 +11,7 @@
     width: 100%;
     padding: 18px 52px 18px 52px;
     border: 1px solid transparent;
-    border-radius: 28px;
+    border-radius: 999px;
     font-size: 1rem;
     font-family: var(--font-body);
     font-weight: 500;
@@ -52,8 +52,8 @@
     top: 50%;
     transform: translateY(-50%);
     color: var(--color-text-muted);
-    font-size: 1.1rem;
     pointer-events: none;
+    display: block;
 }
 
 .search-hero__icon-right {

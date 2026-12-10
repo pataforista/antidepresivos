@@ -583,15 +583,14 @@ function renderList(view) {
       ${heroHTML}
 
       <!-- Hero search protagonista -->
-      <div class="search-hero brutalist-container" role="search">
-        <span class="search-hero__icon-left" aria-hidden="true">⌕</span>
-        <input type="search" id="inputSearch" class="search-hero__input brutalist-input smooth-type"
-          placeholder=" "
-          aria-label="${i18n.t("search_placeholder")}"
+      <div class="search-hero" role="search">
+        <svg class="search-hero__icon-left" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="inputSearch" class="search-hero__input smooth-type"
+          placeholder="${escapeHtml(i18n.t("search_placeholder"))}"
+          aria-label="${escapeHtml(i18n.t("search_placeholder"))}"
           enterkeyhint="search"
           value="${escapeHtml(state.filters.q || "")}"
           autocomplete="off" autocorrect="off" spellcheck="false" />
-        <label class="brutalist-label" for="inputSearch">${i18n.t("search_placeholder")}</label>
       </div>
 
       <!-- Task chips (filtros por tarea clínica) -->

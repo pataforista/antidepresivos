@@ -93,8 +93,6 @@ body.hs-sheet-open { overflow: hidden; }
 .hs-brand--rich > * { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hs-brand:hover { opacity: 0.8; }
 .hs-brand:active { transform: scale(0.95); }
-.hs-brand::first-letter { color: var(--h-raspberry); }
-[data-theme="dark"] .hs-brand::first-letter { color: var(--h-pink); }
 
 /* Tema: ambos íconos en el DOM, el atributo de <html> decide cuál se ve. */
 .hs-theme {
@@ -199,6 +197,7 @@ html:not([data-theme="dark"]) .hs-theme__sun { display: none; }
 
 /* ---- Barra lateral (escritorio) ------------------------------------------------------ */
 .hs-sidebar {
+  line-height: normal;
   position: fixed;
   top: var(--hs-header-h);
   left: 0;
@@ -219,7 +218,8 @@ body.hs-collapsed .hs-sidebar { width: var(--hs-side-w-collapsed); }
 .hs-sidebar::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 2px; }
 .hs-sidebar::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-.hs-group--break { margin-top: 24px; }
+.hs-group { margin-bottom: 24px; }
+.hs-group--break { margin-top: 0; }
 .hs-group__label {
   display: block;
   padding: 12px 8px 8px;
