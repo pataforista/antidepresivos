@@ -121,6 +121,8 @@
   <link rel="stylesheet" href="./src/styles/variables.css" />
   <link rel="stylesheet" href="/shared/humano-tokens.css" />
   <link rel="stylesheet" href="./src/styles/humano-alias.css" />
+  <!-- Shell común (header, barra lateral, barra inferior): copia de antipsicoticos-v3, ver docs/SHELL_COMPARTIDO.md -->
+  <link rel="stylesheet" href="/shared/humano-shell.css" />
   <link rel="stylesheet" href="./src/styles/layout.css" />
   <link rel="stylesheet" href="./src/styles/components.css" />
   <link rel="stylesheet" href="./src/styles/playful.css" />
@@ -139,13 +141,13 @@
 
   <!-- Anti-FOUC: applies persisted theme/fontSize before first paint (synchronous, no defer) -->
   <script src="/theme-bootstrap.js"></script>
+  <script src="/shared/humano-shell.js" defer></script>
 </head>
 
 <body>
   <a href="#appView" class="skip-link" id="skipLink">Saltar al contenido principal</a>
-  <div id="dock-container"></div>
 
-  <div id="app" style="position:relative; z-index:1;">
+  <div id="app" class="hs-content" style="position:relative; z-index:1;">
     <div id="appShell" class="shell">
       <!-- Splash de carga estático: se reemplaza cuando arranca la app (mejora la percepción de velocidad) -->
       <div id="appSplash" role="status" aria-live="polite" style="display:flex; min-height:100vh; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; padding:24px;">

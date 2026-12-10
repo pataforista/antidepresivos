@@ -12,12 +12,13 @@ import { renderCombo } from "./ui/comboView.js";
 import { renderGuias } from "./ui/guiasView.js";
 import { renderGlosario } from "./ui/glosarioView.js";
 import { mountInfoModal } from "./ui/modalInfo.js";
-import { initCardSpotlight, updateGooeyNav, initEntranceAnimations, initScrollHideHeader, initRippleEffect, haptic, withViewTransition } from "./ui/visuals.js";
+import { initCardSpotlight, updateGooeyNav, initEntranceAnimations, initRippleEffect, haptic, withViewTransition } from "./ui/visuals.js";
 import { escapeHtml } from "./core/utils.js";
 import { isNotableRisk, isHighRisk, sedationLabel, sedationVariant } from "./core/drugNormalization.js";
 import { trackInteraction } from "./ui/coffeePopup.js";
 import { i18n } from "./core/i18n.js";
 import { mountSettingsPanel, applySettingToDOM, applyUiSetting } from "./ui/settingsPanel.js";
+import { mountAppShell, setAppShellActive, setAppShellBadge } from "./ui/appShell.js";
 
 /* ============================================================
    Event Tracking (Analytics)
@@ -144,9 +145,7 @@ async function main() {
           try {
             updateGooeyNav();
             initEntranceAnimations();
-            initScrollHideHeader();
             initRippleEffect();
-            mountDock(document.getElementById("dock-container"));
 
             // Render inicial
             renderRoute(store.getState().route);
@@ -170,10 +169,6 @@ async function main() {
 
         // Re-render completo al cambiar el idioma; aplicar ajustes de UI al DOM
         store.subscribe("state:path:ui", async ({ prev, next }) => {
-          // Sync theme button icon (se busca en cada evento: el shell puede re-montarse)
-          const btnTheme = document.getElementById("btnThemeToggle");
-          if (btnTheme) btnTheme.innerHTML = next.theme === "dark" ? "☀" : "☾";
-
           // Apply non-locale settings immediately to DOM
           if (prev.theme      !== next.theme)      applySettingToDOM("theme",      next.theme);
           if (prev.fontSize   !== next.fontSize)   applySettingToDOM("fontSize",   next.fontSize);
@@ -198,7 +193,6 @@ async function main() {
             mountShell(root);
             attachGlobalListeners();
             updateCompareCount();
-            mountDock(document.getElementById("dock-container"));
             renderRoute(store.getState().route);
             updateHeaderNav(store.getState().route);
           }
@@ -254,15 +248,7 @@ async function main() {
 }
 
 function attachGlobalListeners() {
-  // Theme Toggle Logic (header button)
-  const btnTheme = document.getElementById("btnThemeToggle");
-  if (btnTheme) {
-    btnTheme.addEventListener("click", () => {
-      const current = store.getState().ui.theme || "light";
-      const next = current === "light" ? "dark" : "light";
-      applyUiSetting("theme", next);
-    });
-  }
+  // El botón de tema y el de "limpiar comparación" los cablea el shell (ui/appShell.js).
 
   // Listener para el botón de comparar en el header (si existe en mountShell)
   const btnHeaderCompare = document.getElementById("btnHeaderCompare");
@@ -278,37 +264,22 @@ function attachGlobalListeners() {
     });
   }
 
-  // Botón limpiar compare — con Undo
-  const btnClear = document.getElementById("btnClearCompare");
-  if (btnClear) {
-    btnClear.addEventListener("click", () => {
-      const prevIds = store.getState().compare?.ids ?? [];
-      store.setCompareIds([], { reason: "ui:clearCompare" });
-      appRouter?.navigate("/");
-      haptic('light');
-      showUndoToast(i18n.t("clear_compare"), () => {
-        store.setCompareIds(prevIds, { reason: "ui:undoClearCompare" });
-      });
-    });
-  }
+  // Info, Legal y Ajustes se abren desde el shell (ui/appShell.js).
+}
 
-  // Info and Legal modal handled via dock event delegation
+/** Vacía la comparación con opción de deshacer (botón del header). */
+function clearCompare() {
+  const prevIds = store.getState().compare?.ids ?? [];
+  store.setCompareIds([], { reason: "ui:clearCompare" });
+  appRouter?.navigate("/");
+  haptic('light');
+  showUndoToast(i18n.t("clear_compare"), () => {
+    store.setCompareIds(prevIds, { reason: "ui:undoClearCompare" });
+  });
 }
 
 function updateHeaderNav(route) {
-  const routeName = route?.name ?? "";
-
-  // Floating Dock Navigation
-  document.querySelectorAll(".dock-link").forEach(el => {
-    el.classList.remove("active");
-    el.removeAttribute("aria-current");
-    const id = el.dataset.id;
-    const matches = id === routeName || (routeName === "list" && id === "list");
-    if (matches) {
-      el.classList.add("active");
-      el.setAttribute("aria-current", "page");
-    }
-  });
+  setAppShellActive(route);
 }
 
 /* ============================================================
@@ -322,29 +293,8 @@ function updateHeaderNav(route) {
    ============================================================ */
 
 function mountShell(root) {
-  const state = store.getState();
-  const theme = state.ui?.theme || 'light';
-  const title = i18n.getLocale() === "en" ? "Antidepressants" : (state.data?.schema?.meta?.appTitle ?? "Antidepresivos");
-
   root.innerHTML = `
     <div id="appShell" class="shell">
-      <header class="header">
-        <div class="header__brand">
-          <div class="header__logo" title="${escapeHtml(title)}">A</div>
-          <span class="header__title">${escapeHtml(title)}</span>
-        </div>
-
-        <div class="header__actions">
-          <button id="btnClearCompare" type="button" class="btn btn--ghost text-xs" aria-label="${i18n.t("aria_clear_compare")}" style="display:none;">
-            ${i18n.t("clear_compare")}
-          </button>
-          <button id="btnThemeToggle" type="button" aria-label="${i18n.t("aria_theme_toggle")}" class="btn btn--circle btn--ghost" style="width: 44px; height: 44px; font-size: 1.25rem;">
-            ${theme === 'dark' ? '☀' : '☾'}
-          </button>
-          <div id="compareCount" class="chip chip--active text-xs" aria-label="${i18n.t("aria_compare_count")}" role="status" style="display:none;"></div>
-        </div>
-      </header>
-
       <main id="appView" class="main" tabindex="-1"></main>
 
       <footer class="footer">
@@ -352,35 +302,22 @@ function mountShell(root) {
           <span class="text-xs text-muted" style="font-weight:600">${i18n.getLocale() === "en" ? "CLINICAL SUPPORT" : "SOPORTE CLÍNICO"} · DR. CELADA</span>
         </div>
       </footer>
-
-      <!-- Floating Support Button -->
-      <a href="https://buymeacoffee.com/herramente" target="_blank" rel="noopener noreferrer" class="bmac-floating-btn" title="${i18n.t("aria_support_project")}" aria-label="${i18n.t("aria_support_project")}">
-        <span aria-hidden="true">☕</span>
-      </a>
-
-      <style>
-        .bmac-floating-btn {
-          position: fixed; bottom: calc(var(--dock-height, 82px) + 16px); left: 20px; z-index: 900;
-          width: 50px; height: 50px; background: #FFDD00;
-          border-radius: 50%; display: flex; align-items: center; justify-content: center;
-          text-decoration: none; font-size: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-          transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
-          border: 2px solid rgba(0,0,0,0.08);
-        }
-        .bmac-floating-btn:hover { transform: scale(1.1) rotate(-10deg); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
-        .bmac-floating-btn:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
-        /* Se retira al hacer scroll hacia abajo (misma lógica que el header)
-           para no tapar el contenido de las tarjetas. */
-        .bmac-floating-btn--hidden { transform: translateX(-140%); pointer-events: none; }
-        @media (max-width: 640px) {
-          .bmac-floating-btn { width: 42px; height: 42px; font-size: 1.2rem; left: 12px; }
-        }
-        @media (min-width: 1024px) {
-          .bmac-floating-btn { bottom: calc(var(--dock-height, 82px) + 20px); left: 30px; width: 60px; height: 60px; font-size: 1.8rem; }
-        }
-      </style>
     </div>
   `;
+
+  // Header, barra lateral y barra inferior: shell común (se monta una vez; al cambiar de idioma sólo se repinta).
+  mountAppShell({
+    navigate: (path) => appRouter?.navigate(path),
+    openAction: (id) => {
+      if (id === "info") mountInfoModal();
+      else if (id === "legal") mountLegalModal();
+      else if (id === "settings") mountSettingsPanel();
+    },
+    setTheme: (next) => applyUiSetting("theme", next),
+    setLocale: (code) => applyUiSetting("locale", code),
+    onClearCompare: clearCompare,
+    haptic: () => haptic('tap'),
+  });
 }
 
 function updateCompareCount() {
@@ -399,12 +336,8 @@ function updateCompareCount() {
     btnClear.style.display = ids.length ? "inline-block" : "none";
   }
 
-  // M3 Nav badge on "Comparar" item
-  const navBadge = document.getElementById("navCompareBadge");
-  if (navBadge) {
-    navBadge.textContent = ids.length;
-    navBadge.style.display = ids.length ? "flex" : "none";
-  }
+  // Insignia del ítem "Comparar" en la navegación
+  setAppShellBadge(ids.length);
 }
 
 /* ============================================================
@@ -1107,74 +1040,6 @@ function renderRadarChart(data, colors) {
     </svg>
   `;
 }
-
-function mountDock() {
-  const navItems = [
-    { id: "list",      label: i18n.t("nav_home"),    icon: "⌂",  hash: "/",      isRoute: true },
-    { id: "compare",   label: i18n.t("btn_compare"), icon: "⚖",  hash: "/comparador",   isRoute: true },
-    { id: "switching", label: i18n.t("btn_switching"), icon: "⇄",  hash: "/switching", isRoute: true },
-    { id: "ajuste",    label: i18n.t("btn_ajuste"), icon: "℞",  hash: "/ajuste",    isRoute: true },
-    { id: "combo",     label: i18n.t("btn_combo"), icon: "+",  hash: "/combinaciones",     isRoute: true },
-    { id: "interact",  label: i18n.t("btn_interact"), icon: "⚡",  hash: "/interacciones",  isRoute: true },
-    { id: "quiz",      label: i18n.t("btn_quiz"),     icon: "?",  hash: "/quiz",      isRoute: true },
-    { id: "guias",     label: i18n.t("btn_guias"), icon: "≡",  hash: "/guias",     isRoute: true },
-    { id: "glosario",  label: i18n.t("btn_glosario"), icon: "Aa", hash: "/glosario",  isRoute: true },
-  ];
-  const actionItems = [
-    { id: "legal",    label: i18n.t("nav_legal"),    icon: "§", hash: "#", isRoute: false, action: "legal"    },
-    { id: "info",     label: i18n.t("nav_credits"), icon: "i", hash: "#", isRoute: false, action: "info"     },
-    { id: "settings", label: i18n.t("btn_settings"), icon: "⚙", hash: "#", isRoute: false, action: "settings" },
-  ];
-
-  let navBar = document.getElementById("floating-dock");
-  if (!navBar) {
-    navBar = document.createElement("nav");
-    navBar.id = "floating-dock";
-    navBar.className = "floating-dock";
-    navBar.setAttribute("aria-label", i18n.t("aria_main_nav"));
-
-    // Haptic on any dock tap
-    navBar.addEventListener("click", (e) => {
-      const item = e.target.closest(".dock-nav-item");
-      if (item) haptic('tap');
-    }, { passive: true });
-
-    // Event delegation for action buttons
-    navBar.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-action]");
-      if (!btn) return;
-      e.preventDefault();
-      const action = btn.dataset.action;
-      if (action === "info") mountInfoModal();
-      else if (action === "legal") mountLegalModal();
-      else if (action === "settings") mountSettingsPanel();
-    });
-
-    document.body.appendChild(navBar);
-  }
-
-  function renderItem(item) {
-    return `
-      <a href="${item.hash}"
-         class="dock-nav-item ${item.isRoute ? 'dock-link' : ''}"
-         data-id="${item.id}"
-         ${item.action ? `data-action="${item.action}"` : ""}
-         ${!item.isRoute ? 'role="button"' : ""}>
-        <span class="dock-nav-item__indicator">
-          <span class="dock-nav-item__icon">${item.icon}</span>
-          ${item.id === "compare" ? `<span class="dock-nav-item__badge" id="navCompareBadge" style="display:none"></span>` : ""}
-        </span>
-        <span class="dock-nav-item__label">${item.label}</span>
-      </a>
-    `;
-  }
-
-  navBar.innerHTML =
-    navItems.map(renderItem).join("") +
-    `<span class="dock-separator" aria-hidden="true"></span>` +
-    actionItems.map(renderItem).join("");
-}
-
 
 /* ============================================================
    Feedback & Motivation (Playful)

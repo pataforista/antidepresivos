@@ -91,7 +91,9 @@
   --radius-full: 9999px;
 
   /* --- Navigation --- */
-  --dock-height: 82px;
+  /* El dock flotante se sustituyó por el shell común: el espacio inferior de la barra móvil
+     lo reserva .hs-content (public/shared/humano-shell.css), no cada contenedor. */
+  --dock-height: 0px;
   --nav-bar-height: 82px;
 
   /* --- Motion (Physical / Tactile spring) --- */

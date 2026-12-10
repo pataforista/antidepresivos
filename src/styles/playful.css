@@ -4,22 +4,6 @@
    Conservado: solo animaciones informativas y feedback funcional
    ============================================================ */
 
-/* ─── Header Entry Animation ───────────────────────────────────────────── */
-.header {
-    animation: headerFadeDown 0.4s cubic-bezier(0.2, 0, 0, 1) forwards;
-}
-
-@keyframes headerFadeDown {
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* ─── Toast Notifications (humano: clean, no border-left bars) ─────────── */
 .toast {
     display: flex;
@@ -120,12 +104,6 @@
         opacity: 1;
         transform: translateY(0) scale(1);
     }
-}
-
-/* ─── Header Scroll-Hide (funcional) ───────────────────────────────────── */
-.header--hidden {
-    transform: translateY(-110%);
-    box-shadow: none !important;
 }
 
 /* ─── Drug Card Entrance (funcional) ───────────────────────────────────── */
