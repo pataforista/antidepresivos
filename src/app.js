@@ -18,6 +18,8 @@ import { isNotableRisk, isHighRisk, sedationLabel, sedationVariant } from "./cor
 import { trackInteraction } from "./ui/coffeePopup.js";
 import { i18n } from "./core/i18n.js";
 import { mountSettingsPanel, applySettingToDOM, applyUiSetting } from "./ui/settingsPanel.js";
+import { BASE, stripBase, localeFromPathname } from "./core/urlConvention.js";
+import { initLinkRebase } from "./core/links.js";
 import { mountAppShell, setAppShellActive, setAppShellBadge } from "./ui/appShell.js";
 
 /* ============================================================
@@ -69,7 +71,7 @@ function initLinkInterceptor() {
     // Enlaces internos absolutos (/...): navegación SPA
     if (href.startsWith("/") && appRouter) {
       e.preventDefault();
-      appRouter.navigate(href);
+      appRouter.navigate(stripBase(href));
     }
   });
 }
@@ -90,7 +92,13 @@ async function main() {
   if (!root) throw new Error("#app no encontrado");
 
   // Detect language during first load
-  const initialLocale = store.getState().ui.locale || ((navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es");
+  // Idioma al arrancar (docs/CONVENCION_URL.md): /en manda; un enlace profundo sin prefijo es español
+  // (así un enlace compartido abre igual para todos); sólo la raíz "/" usa la preferencia guardada
+  // y, si no hay, el idioma del navegador.
+  const isEntryUrl = stripBase(location.pathname) === "/";
+  const preferredLocale = store.getState().ui.locale
+    || ((navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es");
+  const initialLocale = localeFromPathname(location.pathname) || (isEntryUrl ? preferredLocale : "es");
   if (store.getState().ui.locale !== initialLocale) {
     store.updatePath("ui.locale", initialLocale);
   }
@@ -139,6 +147,7 @@ async function main() {
         window.appRouter = router;   // navegación programática desde otros módulos
         router.start();
         initLinkInterceptor();       // intercepta clicks en enlaces internos (History API)
+        initLinkRebase(() => (store.getState().ui.locale === "en" ? "en" : "es")); // href reales: base + /en
 
         // Init Visuals
         setTimeout(() => {
@@ -1126,7 +1135,7 @@ import {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker
-      .register('/sw.js', { scope: '/' })
+      .register(`${BASE}/sw.js`, { scope: `${BASE}/` })
       .then((registration) => {
         // Registrar el handler del banner de update
         registerUpdateHandler(registration)
