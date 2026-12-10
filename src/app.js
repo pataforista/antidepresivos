@@ -22,6 +22,7 @@ import { BASE, stripBase, localeFromPathname } from "./core/urlConvention.js";
 import { initLinkRebase } from "./core/links.js";
 import { mountAppShell, setAppShellActive, setAppShellBadge } from "./ui/appShell.js";
 
+import { icon } from "./ui/icons.js";
 /* ============================================================
    Event Tracking (Analytics)
    ============================================================ */
@@ -241,7 +242,7 @@ async function main() {
       : (initialLocale === "en" ? "Could not load data. Please reload the page." : "No se pudieron cargar los datos. Por favor, recarga la página.");
     root.innerHTML = `
       <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; gap:24px; padding:40px; text-align:center;">
-        <div style="font-size:3rem;">${isOffline ? "⊘" : "⚠"}</div>
+        <div style="font-size:3rem;">${isOffline ? icon("offline") : icon("warn")}</div>
         <p style="font-family:var(--font-headers); font-weight:700; color:var(--color-danger); font-size:1.25rem; max-width:400px;">${escapeHtml(msg)}</p>
         <button id="btnRetryLoad" type="button" style="padding:12px 28px; border-radius:999px; background:var(--color-primary); color:white; border:none; cursor:pointer; font-weight:700; font-size:1rem;">
           ${initialLocale === "en" ? "Retry" : "Reintentar"}
@@ -308,7 +309,7 @@ function mountShell(root) {
 
       <footer class="footer">
         <div class="footer__inner">
-          <span class="text-xs text-muted" style="font-weight:600">${i18n.getLocale() === "en" ? "CLINICAL SUPPORT" : "SOPORTE CLÍNICO"} · DR. CELADA</span>
+          <span class="text-xs text-muted" style="font-weight:600">${i18n.getLocale() === "en" ? "Clinical support" : "Soporte clínico"} · Dr. Celada</span>
         </div>
       </footer>
     </div>
@@ -420,9 +421,9 @@ function getTaskFilters() {
   return [
     { id: "low_sedation",   label: i18n.t("filter_sedation"),     icon: "S",
       test: d => parseInt(d.nivel_sedacion) <= 1 },
-    { id: "low_sexual",     label: i18n.t("filter_sexual"),    icon: "♥",
+    { id: "low_sexual",     label: i18n.t("filter_sexual"),    icon: icon("heart"),
       test: d => /bajo|leve|mínima|minima|nula|low|mild|none/i.test(d.perfil_disfuncion_sexual || "") },
-    { id: "low_qt",         label: i18n.t("filter_qt"),    icon: "♥",
+    { id: "low_qt",         label: i18n.t("filter_qt"),    icon: icon("heart"),
       test: d => /bajo|leve|mínimo|minimo|nulo|low|mild|none/i.test(d.riesgo_prolongacion_qt || "") },
     { id: "low_weight",     label: i18n.t("filter_weight"), icon: "W",
       test: d => /neutro|bajo|pérdida|perdida|neutral|low|loss/i.test(d.perfil_impacto_peso || "") },
@@ -507,7 +508,7 @@ function renderSmartTip() {
   const tip = glossary[Math.floor(Math.random() * glossary.length)];
   return `
     <div class="smart-tip animate-on-scroll" style="margin-top:var(--space-8); padding:var(--space-6); border-radius:var(--radius-xl); background:var(--color-surface-raised); border:1px solid var(--color-border); display:flex; gap:var(--space-4); align-items:center;">
-      <div style="font-size:2rem;">☀</div>
+      <div style="font-size:2rem;">${icon("sun")}</div>
       <div>
         <div style="font-family:var(--font-headers); font-weight:600; font-size:0.75rem; color:var(--color-primary); letter-spacing:normal; margin-bottom:4px;">${i18n.t("smart_tip_title")}</div>
         <div style="font-weight:700; font-size:1rem; margin-bottom:2px;">${escapeHtml(tip.term)}</div>
@@ -614,7 +615,7 @@ function renderList(view) {
       <div class="list-header">
         <span class="list-header__count">${items.length} ${items.length !== 1 ? i18n.t("drug_count_plural") : i18n.t("drug_count_singular")}</span>
         <button id="btnGoCompare" type="button" class="m3-fab" ${compareIds.length === 0 ? "disabled" : ""}>
-          ⚖ ${compareIds.length ? `${i18n.t("btn_compare")} (${compareIds.length})` : i18n.t("btn_compare")}
+          ${icon("scale")} ${compareIds.length ? `${i18n.t("btn_compare")} (${compareIds.length})` : i18n.t("btn_compare")}
         </button>
       </div>
 
@@ -742,7 +743,7 @@ function attachFilterListeners(view) {
       if (go) {
         const newIds = [...set];
         go.disabled = newIds.length === 0;
-        go.textContent = newIds.length ? `⚖ ${i18n.t("btn_compare")} (${newIds.length})` : `⚖ ${i18n.t("btn_compare")}`;
+        go.innerHTML = `${icon("scale")} ${escapeHtml(i18n.t("btn_compare"))}${newIds.length ? ` (${newIds.length})` : ""}`;
       }
     });
   });
@@ -894,7 +895,7 @@ function renderCompare(view) {
                   <th style="padding:var(--space-4) var(--space-5); color:var(--color-primary); background:var(--color-bg); font-family:var(--font-headers); font-size:0.75rem; letter-spacing:0.1em; border-bottom:2px solid var(--color-border);" scope="col">${i18n.t("compare_col_trait")}</th>
                   ${rows.map((d, i) => {
     const color = colors[i % colors.length];
-    return `<th style="padding:var(--space-4) var(--space-5); background:var(--color-bg); font-family:var(--font-headers); font-weight:600; border-bottom:2px solid ${color}; min-width:180px; color:${color}">${escapeHtml(d.nombre_generico)}</th>`
+    return `<th style="padding:var(--space-4) var(--space-5); background:var(--color-bg); font-family:var(--font-headers); font-weight:600; border-bottom:3px solid ${color}; min-width:180px; color:var(--color-text-main)">${escapeHtml(d.nombre_generico)}</th>`
   }).join("")}
                 </tr>
               </thead>
@@ -997,7 +998,7 @@ function renderRadarChart(data, colors) {
     const dist = r + 30;
     const x = c + dist * Math.cos(ang);
     const y = c + dist * Math.sin(ang);
-    return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="900" font-family="var(--font-headers)" fill="var(--color-text-muted)" letter-spacing="0.05em">${lbl.toUpperCase()}</text>`;
+    return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="600" font-family="var(--font-headers)" fill="var(--color-text-muted)">${escapeHtml(lbl)}</text>`;
   }).join("");
 
   const polygonsSVG = data.map((d, idx) => {
@@ -1084,7 +1085,7 @@ function showToast(message, type = 'info', duration = 3500) {
     container.firstElementChild.remove();
   }
 
-  const icons = { info: 'ℹ', success: '✓', warning: '⚠', error: '✕', motivational: '→' };
+  const icons = { info: icon("info"), success: '✓', warning: icon("warn"), error: '✕', motivational: '→' };
 
   const toast = document.createElement("div");
   toast.className = `toast toast--${type}`;

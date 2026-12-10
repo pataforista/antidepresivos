@@ -30,3 +30,9 @@ export function deepClone(obj) {
 export function isValidNumber(val) {
     return !isNaN(parseFloat(val)) && isFinite(val);
 }
+
+/** "cross_taper" -> "Cross taper": etiquetas legibles sin mayúsculas forzadas (sistema "humano"). */
+export function sentenceCase(str) {
+  const t = String(str ?? "").replace(/_/g, " ").trim().toLowerCase();
+  return t.charAt(0).toLocaleUpperCase() + t.slice(1);
+}

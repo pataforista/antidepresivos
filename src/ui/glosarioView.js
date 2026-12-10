@@ -3,6 +3,7 @@ import { store } from "../core/store.js";
 import { escapeHtml } from "../core/utils.js";
 import { i18n } from "../core/i18n.js";
 
+import { icon } from "./icons.js";
 export function renderGlosario(view) {
   const state = store.getState();
   const glossary = state.data?.glossary ?? [];
@@ -28,10 +29,10 @@ export function renderGlosario(view) {
       <!-- Navigation Tabs -->
       <div style="display:flex; gap:var(--space-2); margin-bottom:var(--space-6); border-bottom:1px solid var(--color-border); padding-bottom:var(--space-2);">
         <button id="tabBtnTerms" class="btn btn--primary text-xs" style="font-weight:600; padding:8px 16px;">
-          📖 ${t("Glosario de Términos", "Glossary Terms")} (${glossary.length})
+          ${icon("book")} ${t("Glosario de Términos", "Glossary Terms")} (${glossary.length})
         </button>
         <button id="tabBtnCriteria" class="btn btn--outline text-xs" style="font-weight:600; padding:8px 16px;">
-          📋 ${t("Criterios Metodológicos", "Methodology Criteria")}
+          ${icon("clipboard")} ${t("Criterios Metodológicos", "Methodology Criteria")}
         </button>
       </div>
 
@@ -109,14 +110,14 @@ function renderCriteriaSection(criteria, isEn, t) {
         <h3 class="h4" style="margin:0 0 var(--space-2); color:var(--color-primary);">${t("Alcance del Catálogo Farmacológico", "Dataset Pharmacological Scope")}</h3>
         <p style="margin:0; line-height:1.6; font-size:0.95rem;">${escapeHtml(scope)}</p>
         <div style="margin-top:var(--space-3); font-size:0.8rem; font-weight:600; color:var(--color-text-muted);">
-          ✓ ${criteria.total_molecules} ${t("moléculas clínicas catalogadas", "clinical molecules cataloged")} · ${t("Versión", "Version")} ${criteria.version}
+          ${icon("checkCircle")} ${criteria.total_molecules} ${t("moléculas clínicas catalogadas", "clinical molecules cataloged")} · ${t("Versión", "Version")} ${criteria.version}
         </div>
       </div>
 
       <!-- Inclusion Criteria -->
       <div>
         <h3 class="h4" style="margin-bottom:var(--space-4); display:flex; align-items:center; gap:8px;">
-          <span>✅</span> ${t("Criterios de Inclusión (45 moléculas)", "Inclusion Criteria (45 molecules)")}
+          <span>${icon("checkCircle")}</span> ${t("Criterios de Inclusión (45 moléculas)", "Inclusion Criteria (45 molecules)")}
         </h3>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:var(--space-4);">
           ${inc.map(item => `
@@ -147,7 +148,7 @@ function renderCriteriaSection(criteria, isEn, t) {
       <!-- Exclusion Criteria -->
       <div>
         <h3 class="h4" style="margin-bottom:var(--space-4); display:flex; align-items:center; gap:8px;">
-          <span>🚫</span> ${t("Criterios de Exclusión Deliberada", "Deliberate Exclusion Criteria")}
+          <span>${icon("ban")}</span> ${t("Criterios de Exclusión Deliberada", "Deliberate Exclusion Criteria")}
         </h3>
         <div style="display:flex; flex-direction:column; gap:var(--space-3);">
           ${exc.map(item => `
@@ -249,7 +250,7 @@ function setupTermsInteractions(view, glossary, isEn, t) {
           ${pearl ? `
             <div class="card card--tonal" style="padding:var(--space-4); margin-bottom:var(--space-4); border-radius:var(--radius-lg); background:hsla(var(--color-primary-h), var(--color-primary-s), var(--color-primary-l), 0.08);">
               <div style="font-size:0.75rem; font-weight:700; color:var(--color-primary); margin-bottom:4px; display:flex; align-items:center; gap:6px;">
-                <span>💡</span> ${t("Perla Clínica", "Clinical Pearl")}
+                <span>${icon("bulb")}</span> ${t("Perla Clínica", "Clinical Pearl")}
               </div>
               <div class="text-sm" style="line-height:1.5; font-weight:500;">
                 ${escapeHtml(pearl)}

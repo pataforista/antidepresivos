@@ -3,6 +3,7 @@ import { disclaimerBodyHtml } from "./gatekeeperDisclaimer.js";
 
 
 
+import { icon } from "./icons.js";
 export function mountInfoModal() {
   // Check if modal container exists, if not create it
   let modal = document.getElementById("infoModal");
@@ -124,7 +125,7 @@ export function mountInfoModal() {
             <p style="font-style:italic; font-size:0.8rem;">${t("Base de datos actualizada con las últimas guías clínicas internacionales.", "Database updated with the latest international clinical guidelines.")}</p>
             <div style="margin-top:14px;">
               <a href="/glosario" id="btnModalToGlossary" class="btn btn--outline text-xs" style="width:100%; text-align:center; font-weight:700; display:block;">
-                📖 ${t("Consultar Glosario Clínico y Criterios Metodológicos", "Open Clinical Glossary and Methodological Criteria")} →
+                ${icon("book")} ${t("Consultar Glosario Clínico y Criterios Metodológicos", "Open Clinical Glossary and Methodological Criteria")} →
               </a>
             </div>
           </div>
@@ -132,14 +133,14 @@ export function mountInfoModal() {
 
         <!-- Aviso y limitaciones de uso -->
         <div class="alert alert--warning" style="font-size:0.85rem; border-radius:var(--radius-md); line-height:1.5; margin-bottom: 24px; text-align: left;">
-          <strong>⚠ ${t("Aviso y limitaciones de uso", "Notice and limitations of use")}</strong><br><br>
+          <strong>${icon("warn")} ${t("Aviso y limitaciones de uso", "Notice and limitations of use")}</strong><br><br>
           ${disclaimerBodyHtml()}
         </div>
 
         <!-- Apoyo / Buy Me a Coffee -->
         <div style="background:var(--color-surface-raised); padding:20px; border-radius:var(--radius-lg); text-align:center; border:2px dashed var(--color-border);">
           <div style="font-size:0.65rem; letter-spacing:normal; color:var(--color-text-dim); font-weight:600; margin-bottom:12px;">
-            ☕ ${t("Apoya el proyecto", "Support the project")}
+            ${icon("coffee")} ${t("Apoya el proyecto", "Support the project")}
           </div>
           <p style="font-size:0.9rem; color:var(--color-text-muted); line-height:1.6; margin:0 0 16px;">
             ${t("Este es un proyecto <strong>sin fines de lucro</strong> que se mantiene de forma independiente. Si esta herramienta es útil en tu práctica clínica, considera hacer una pequeña donación para apoyar su desarrollo y mejoras continuas.", "This is an independently maintained <strong>non-profit</strong> project. If this tool is useful in your clinical practice, please consider a small donation to support its development and ongoing improvements.")}
@@ -148,7 +149,7 @@ export function mountInfoModal() {
              target="_blank"
              rel="noopener noreferrer"
              class="bmac-modal-link">
-            ☕ ${t("Invitar un café", "Buy me a coffee")}
+            ${icon("coffee")} ${t("Invitar un café", "Buy me a coffee")}
           </a>
         </div>
 

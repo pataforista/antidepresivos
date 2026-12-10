@@ -3,6 +3,7 @@ import { store } from "../core/store.js";
 import { escapeHtml } from "../core/utils.js";
 import { i18n } from "../core/i18n.js";
 
+import { icon } from "./icons.js";
 export function renderGuias(view) {
   const state = store.getState();
   const data = state.data?.guias;
@@ -38,7 +39,7 @@ export function renderGuias(view) {
     return `
       <details class="detail-section" style="margin-bottom:var(--space-4);">
         <summary class="detail-section__summary">
-          <span style="display:flex; align-items:center; gap:10px;"><span style="font-size:1.3rem;">${c.icon || "≡"}</span>${escapeHtml(label)}</span>
+          <span style="display:flex; align-items:center; gap:10px;"><span style="color:var(--color-primary);">${icon("book")}</span>${escapeHtml(label)}</span>
           <span class="detail-section__chevron">▼</span>
         </summary>
         <div class="detail-section__body">${blocks}</div>
@@ -59,7 +60,7 @@ export function renderGuias(view) {
 
       ${note ? `
       <div class="alert alert--danger" style="margin-top:var(--space-8);">
-        <div class="text-xs" style="line-height:1.6;"><strong>⚠ ${t("Aviso", "Notice")}:</strong> ${escapeHtml(note)}</div>
+        <div class="text-xs" style="line-height:1.6;"><strong>${icon("warn")} ${t("Aviso", "Notice")}:</strong> ${escapeHtml(note)}</div>
       </div>` : ""}
     </div>
   `;

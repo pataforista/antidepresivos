@@ -318,8 +318,8 @@ html, body {
   left: 12px;
   z-index: 10000;
   padding: 10px 18px;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--h-btn, var(--color-primary)); /* en oscuro --color-primary es un tono claro para TEXTO */
+  color: #fff;
   font-family: var(--font-headers);
   font-weight: 700;
   border-radius: var(--radius-md);

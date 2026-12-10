@@ -4,6 +4,7 @@ import { escapeHtml } from "../core/utils.js";
 import { i18n } from "../core/i18n.js";
 import { drugIncludesName } from "../core/drugAliases.js";
 
+import { icon } from "./icons.js";
 export function renderCombo(view) {
     const state = store.getState();
     const dataset = state.data?.dataset?.farmacos ?? [];
@@ -45,7 +46,7 @@ export function renderCombo(view) {
                 </div>
 
                 <div id="comboEmpty" style="text-align:center; padding: 60px; color: var(--color-text-muted);">
-                    <div style="font-size:4rem; margin-bottom:var(--space-4); opacity:0.2">🧪</div>
+                    <div style="font-size:4rem; margin-bottom:var(--space-4); opacity:0.2">${icon("flask")}</div>
                     <p style="font-weight:600; max-width: 300px; margin: 0 auto;">${i18n.t("combo_empty_state")}</p>
                 </div>
             </div>
@@ -121,7 +122,7 @@ function renderResult(id1, id2, view, synergies, dataset) {
             <div class="animate-fade-in">
                 <div class="card ${found.type === 'danger' ? 'alert--danger' : 'card--tonal'}" style="margin-bottom: 24px; padding: 24px; border-radius: var(--radius-2xl);">
                     <div style="display:flex; align-items:center; gap:16px; margin-bottom: 16px;">
-                        <div style="font-size: 2.5rem;">${found.type === 'danger' ? '⚠' : '✦'}</div>
+                        <div style="font-size: 2.5rem;">${found.type === 'danger' ? icon("warn") : icon("sparkle")}</div>
                         <div>
                             <h3 style="margin:0; font-family:var(--font-headers); font-weight:600; font-size: 1.5rem;">${escapeHtml(tr("name"))}</h3>
                             <p style="margin:0; font-size: 0.9rem; opacity: 0.8;">${escapeHtml(tr("description"))}</p>
@@ -159,7 +160,7 @@ function renderResult(id1, id2, view, synergies, dataset) {
     } else {
         container.innerHTML = `
             <div class="animate-fade-in card" style="text-align:center; padding: 40px; background: var(--color-surface-raised); border-radius: var(--radius-2xl);">
-                <div style="font-size: 2.5rem; margin-bottom: 16px;">❔</div>
+                <div style="font-size: 2.5rem; margin-bottom: 16px;">${icon("help")}</div>
                 <p class="text-sm" style="max-width: 400px; margin: 0 auto; color: var(--color-text-muted);">
                     ${i18n.t("combo_not_found")}
                 </p>
