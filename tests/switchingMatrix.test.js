@@ -85,6 +85,17 @@ describe('Switching Logic & Matrix - Reglas Clínicas Validadas', () => {
       expect(protocol.strategy).toBe('washout');
       expect(protocol.washout_days).toBe(35);
       expect(protocol.isHighRisk).toBe(true);
+      // La justificación es la eliminación de la norfluoxetina, no la resíntesis de la MAO
+      expect(protocol.rationale).toMatch(/norfluoxetina/);
+      expect(protocol.rationale).not.toMatch(/síntesis de nuevas enzimas/);
+      expect(protocol.desc).toMatch(/Suspender fluoxetina y esperar 35 días \(5 semanas\) antes de la primera dosis de fenelzina/);
+    });
+
+    test('Serotoninérgico → IMAO irreversible: justificación por eliminación del fármaco previo', () => {
+      const protocol = computeSwitchProtocol(sertralina, fenelzina, switchingMatrix);
+      expect(protocol.washout_days).toBe(14);
+      expect(protocol.rationale).toMatch(/eliminar el fármaco previo/);
+      expect(protocol.rationale).not.toMatch(/síntesis de nuevas enzimas/);
     });
 
     test('Vortioxetina → IMAO irreversible: washout de 21 días (3 semanas por FDA labeling)', () => {
@@ -105,12 +116,15 @@ describe('Switching Logic & Matrix - Reglas Clínicas Validadas', () => {
       expect(p2.strategy).toBe('washout');
       expect(p2.washout_days).toBe(14);
       expect(p2.isHighRisk).toBe(true);
+      // IMAO como origen: se conserva la justificación de la resíntesis de la MAO
+      expect(p1.rationale).toMatch(/síntesis de nuevas enzimas MAO/);
     });
 
-    test('Clomipramina → IMAO incluye advertencia de 21 días según guías clínicas', () => {
+    test('Clomipramina → IMAO: 21 días por defecto, con nota de que algunas fuentes aceptan 14', () => {
       const protocol = computeSwitchProtocol(clomipramina, fenelzina, switchingMatrix);
-      expect(protocol.washout_days).toBe(14);
-      expect(protocol.notes.some(n => n.includes('21 días') || n.includes('21 days'))).toBe(true);
+      expect(protocol.washout_days).toBe(21);
+      expect(protocol.notes.some(n => n.includes('21 días por defecto') && n.includes('14 días'))).toBe(true);
+      expect(protocol.notes.some(n => n.includes('REGLA DE ORO'))).toBe(false);
     });
 
     test('Selegilina parche incluye advertencia de dieta sin tiramina tras suspensión', () => {

@@ -178,8 +178,17 @@ function updatePlan(fromId, toId, view) {
         srcEl.style.marginBottom = '10px';
     }
 
-    const strategyTitle = sentenceCase(protocol.strategy);
-    view.querySelector('#strategyTitle').textContent = strategyTitle;
+    // La tarjeta repite el par elegido: en móvil los selectores quedan fuera de pantalla
+    const STRATEGY_LABELS = {
+        washout: isEn ? 'washout' : 'lavado',
+        cross_taper: isEn ? 'cross-taper' : 'reducción cruzada',
+        direct_switch: isEn ? 'direct switch' : 'cambio directo',
+        fluoxetine_switch: isEn ? 'switch from fluoxetine' : 'cambio desde fluoxetina',
+        not_applicable: isEn ? 'not applicable' : 'no aplicable',
+    };
+    const strategyLabel = STRATEGY_LABELS[protocol.strategy] ?? sentenceCase(protocol.strategy).toLowerCase();
+    view.querySelector('#strategyTitle').textContent =
+        `${fromDrug.nombre_generico} → ${toDrug.nombre_generico}: ${strategyLabel}`;
     view.querySelector('#strategyDesc').textContent = protocol.desc;
 
     const rationaleEl = view.querySelector('#strategyRationale');

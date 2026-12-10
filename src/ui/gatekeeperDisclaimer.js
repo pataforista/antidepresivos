@@ -13,11 +13,11 @@ const isEn = () => i18n.getLocale() === "en";
 export function disclaimerBodyHtml() {
   if (isEn()) {
     return `This application is intended exclusively for mental health professionals as clinical support. It does not replace clinical judgment, in-person assessment, official guidelines or the current Summary of Product Characteristics of each medication.<br><br>
-            Doses, equivalences (CPZ), switching strategies and pharmacological content are educational approximations for quick reference. They must be verified and individualized for each patient according to comorbidities, interactions, age, clinical status and local regulations.<br><br>
+            Doses, renal and hepatic adjustments, switching strategies, washout periods and interactions are educational approximations for quick reference. They must be verified and individualized for each patient according to comorbidities, interactions, age, clinical status and local regulations.<br><br>
             This tool is not designed for self-medication or for therapeutic decisions without professional supervision.`;
   }
   return `Esta aplicación está dirigida exclusivamente a profesionales de salud mental como apoyo clínico. No sustituye el juicio clínico, la valoración presencial, las guías oficiales ni la ficha técnica vigente de cada medicamento.<br><br>
-            Las dosis, equivalencias (CPZ), estrategias de switching y contenido farmacológico son aproximaciones educativas para consulta rápida. Deben verificarse y personalizarse en cada paciente según comorbilidades, interacciones, edad, estado clínico y normativas locales.<br><br>
+            Las dosis, ajustes renales y hepáticos, estrategias de switching, periodos de lavado e interacciones son aproximaciones educativas para consulta rápida. Deben verificarse y personalizarse en cada paciente según comorbilidades, interacciones, edad, estado clínico y normativas locales.<br><br>
             Esta herramienta no está diseñada para automedicación ni para decisiones terapéuticas sin supervisión profesional.`;
 }
 
