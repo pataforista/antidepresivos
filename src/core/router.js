@@ -22,6 +22,7 @@
    ============================================================ */
 
 import { stripBase, withBase, splitLocale, withLocale } from "./urlConvention.js";
+import { resolveDrugRef } from "./drugAliases.js";
 
 export function createRouter(store, opts = {}) {
   const options = {
@@ -221,13 +222,22 @@ export function createRouter(store, opts = {}) {
     }
 
     if (route.name === "detail") {
-      const id = (route.params?.id ?? "").trim();
-      if (!id) return { name: "list", params: {}, query: {}, path: options.defaultPath };
+      const raw = (route.params?.id ?? "").trim();
+      if (!raw) return { name: "list", params: {}, query: {}, path: options.defaultPath };
+      // /farmaco/sertralina → /farmaco/ADP_SSRI_01; lo que no se resuelve se deja tal cual
+      // para que la ficha muestre «Datos no encontrados» con la salida al listado.
+      const id = knownFarmacos().length ? (resolveDrugRef(raw, knownFarmacos()) ?? raw) : raw;
       return { ...route, params: { id }, query: route.query ?? {} };
     }
 
     if (route.name === "compare") {
-      const ids = normalizeIds(route.query?.ids ?? []);
+      // Nombres → ids, y fuera los que no existen: el contador de la cabecera
+      // y la vista del comparador deben contar lo mismo.
+      const farmacos = knownFarmacos();
+      const requested = normalizeIds(route.query?.ids ?? []);
+      const ids = farmacos.length
+        ? normalizeIds(requested.map(x => resolveDrugRef(x, farmacos)).filter(Boolean))
+        : requested;
       return {
         ...route,
         params: {},
@@ -358,6 +368,10 @@ export function createRouter(store, opts = {}) {
   /* =========================
      Compare ids helpers
      ========================= */
+
+  function knownFarmacos() {
+    return store.getState().data?.dataset?.farmacos ?? [];
+  }
 
   function normalizeIds(ids) {
     const arr = Array.isArray(ids) ? ids : String(ids ?? "").split(",");

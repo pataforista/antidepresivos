@@ -686,8 +686,9 @@ function renderDrugCard(d, selected, index = 0) {
           class="card-drug__compare-btn btn btn--circle chkCompareBtn ${isOn ? "active" : ""}"
           data-id="${escapeHtml(id)}"
           title="${isOn ? i18n.t("aria_remove_from_compare") : i18n.t("aria_add_to_compare")}"
+          aria-label="${escapeHtml(`${i18n.getLocale() === "en" ? "Compare" : "Comparar"} ${name}`)}"
           aria-pressed="${isOn}">
-          ${isOn ? "✓" : "+"}
+          <span aria-hidden="true">${isOn ? "✓" : "+"}</span>
         </button>
       </div>
       <div class="card-drug__class">${escapeHtml(cls)}</div>
@@ -732,7 +733,8 @@ function attachFilterListeners(view) {
       // Update button and card visually immediately (optimistic UI)
       const isNowOn = set.has(id);
       btn.classList.toggle("active", isNowOn);
-      btn.textContent = isNowOn ? "✓" : "+";
+      btn.innerHTML = `<span aria-hidden="true">${isNowOn ? "✓" : "+"}</span>`;
+      btn.title = isNowOn ? i18n.t("aria_remove_from_compare") : i18n.t("aria_add_to_compare");
       btn.setAttribute("aria-pressed", String(isNowOn));
       btn.closest(".card")?.classList.toggle("card--in-compare", isNowOn);
 
@@ -775,17 +777,7 @@ function attachFilterListeners(view) {
 function renderCompare(view) {
   const state = store.getState();
   const { selectedItems: rows, radarData } = selectComparisonData(state);
-  // Premium Palette (Indigo, Rose, Violet, Emerald, Amber, Cyan, Orange, Teal)
-  const colors = [
-    "hsl(243, 75%, 59%)", // Indigo
-    "hsl(350, 89%, 60%)", // Rose
-    "hsl(262, 80%, 50%)", // Violet
-    "hsl(161, 75%, 45%)", // Emerald
-    "hsl(38, 92%, 50%)",   // Amber
-    "hsl(190, 90%, 50%)",  // Cyan
-    "hsl(20, 90%, 50%)",   // Orange
-    "hsl(170, 70%, 40%)"   // Teal
-  ];
+  const colors = COMPARE_COLORS;
 
   // Get all drugs for the dropdown, excluding selected ones
   const allDrugs = state.data?.dataset?.farmacos || [];
@@ -829,9 +821,9 @@ function renderCompare(view) {
       const label = d?.nombre_generico ?? id;
       const color = colors[i % colors.length];
       return `
-        <button class="chip chip--active chipRemove" data-id="${escapeHtml(id)}" type="button" style="cursor:pointer; gap:10px; border-left: 4px solid ${color}; padding-left:8px;">
-          <span style="width:8px; height:8px; border-radius:50%; background:${color}; display:inline-block;"></span>
-          ${escapeHtml(label)} <span style="font-size:1.2rem; opacity:0.7">×</span>
+        <button class="chip chip--active chipRemove" data-id="${escapeHtml(id)}" type="button" aria-label="${escapeHtml(`${i18n.t("aria_remove_from_compare")}: ${label}`)}" style="cursor:pointer; gap:10px; border-left: 4px solid ${color}; padding-left:8px;">
+          ${seriesSwatch(i)}
+          ${escapeHtml(label)} <span aria-hidden="true" style="font-size:1.2rem; opacity:0.7">×</span>
         </button>
       `;
     })
@@ -954,6 +946,27 @@ function renderCompare(view) {
   }
 }
 
+/* Series del comparador: tonos alejados entre series consecutivas (antes índigo y violeta
+   quedaban juntos) y un trazo distinto por serie, para no depender solo del color (WCAG 1.4.1). */
+const COMPARE_COLORS = [
+  "hsl(243, 75%, 59%)", // Indigo
+  "hsl(350, 89%, 60%)", // Rose
+  "hsl(161, 75%, 45%)", // Emerald
+  "hsl(38, 92%, 50%)",  // Amber
+  "hsl(262, 80%, 50%)", // Violet
+  "hsl(190, 90%, 50%)", // Cyan
+  "hsl(20, 90%, 50%)",  // Orange
+  "hsl(170, 70%, 40%)"  // Teal
+];
+const COMPARE_DASHES = ["", "7 4", "2 3", "9 3 2 3"];
+
+/** Muestra del trazo de una serie, para la leyenda (chips) del comparador. */
+function seriesSwatch(i) {
+  const color = COMPARE_COLORS[i % COMPARE_COLORS.length];
+  const dash = COMPARE_DASHES[i % COMPARE_DASHES.length];
+  return `<svg width="20" height="8" aria-hidden="true" focusable="false"><line x1="1" y1="4" x2="19" y2="4" stroke="${color}" stroke-width="2.5" stroke-linecap="round" ${dash ? `stroke-dasharray="${dash}"` : ""}/></svg>`;
+}
+
 function renderRadarChart(data, colors) {
   const size = 320;
   const c = size / 2;
@@ -973,16 +986,7 @@ function renderRadarChart(data, colors) {
   const axes = axesConfig.map(a => a.id);
   const labels = axesConfig.map(a => a.label);
 
-  // Fallback colors if not provided
-  if (!colors) {
-    colors = [
-      "hsl(243, 75%, 59%)",
-      "hsl(350, 89%, 60%)",
-      "hsl(262, 80%, 50%)",
-      "hsl(161, 75%, 45%)",
-      "hsl(38, 92%, 50%)"
-    ];
-  }
+  if (!colors) colors = COMPARE_COLORS;
 
   const levels = [0.25, 0.5, 0.75, 1];
   const gridSVG = levels.map(l => {
@@ -1029,7 +1033,7 @@ function renderRadarChart(data, colors) {
 
     return `
       <g class="radar-poly" style="filter: drop-shadow(0 4px 8px ${color}44)">
-        <polygon points="${pts}" fill="${color}" fill-opacity="0.15" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" />
+        <polygon points="${pts}" fill="${color}" fill-opacity="0.15" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" ${COMPARE_DASHES[idx % COMPARE_DASHES.length] ? `stroke-dasharray="${COMPARE_DASHES[idx % COMPARE_DASHES.length]}"` : ""} />
         ${axesConfig.map((ax, i) => {
       const ang = (Math.PI * 2 * i) / axesConfig.length - Math.PI / 2;
       const rawVal = d[ax.key] ?? 0;
@@ -1045,7 +1049,7 @@ function renderRadarChart(data, colors) {
   }).join("");
 
   return `
-    <svg role="img" aria-label="${en ? "Comparative radar chart" : "Gráfico de radar comparativo"}" viewBox="0 0 ${size} ${size}" style="max-width:400px; margin:0 auto; display:block;">
+    <svg role="img" aria-label="${escapeHtml(`${en ? "Comparative radar chart" : "Gráfico de radar comparativo"}: ${data.map(d => d?.name ?? d?.nombre_generico ?? "").filter(Boolean).join(", ")}. ${en ? "The values are listed in the Specifications table." : "Los valores figuran en la tabla Especificaciones."}`)}" viewBox="0 0 ${size} ${size}" style="max-width:400px; margin:0 auto; display:block;">
       <defs>
         <radialGradient id="radarGrad">
           <stop offset="0%" stop-color="var(--color-bg)" stop-opacity="0" />

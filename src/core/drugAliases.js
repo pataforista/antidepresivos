@@ -67,6 +67,28 @@ export function normalizeDrugName(s) {
 }
 
 /**
+ * Resuelve lo que llega en una URL (id interno, nombre genérico en español o
+ * inglés, con o sin acentos, con guiones o espacios) al id_farmaco del dataset.
+ * Devuelve null si no corresponde a ningún fármaco.
+ * @param {string} raw
+ * @param {Array<{id_farmaco: string, nombre_generico?: string}>} farmacos
+ */
+export function resolveDrugRef(raw, farmacos = []) {
+  const value = String(raw ?? "").trim();
+  if (!value) return null;
+  const exact = farmacos.find(f => String(f.id_farmaco) === value);
+  if (exact) return String(exact.id_farmaco);
+  const slug = s => normalizeDrugName(s).replace(/[^a-z0-9]+/g, " ").trim();
+  const wanted = slug(value);
+  if (!wanted) return null;
+  const byName = farmacos.find(f => slug(f.nombre_generico) === wanted);
+  if (byName) return String(byName.id_farmaco);
+  const aliasKey = Object.keys(DRUG_ID_BY_ES_NAME).find(k => slug(k) === wanted);
+  const aliasId = aliasKey ? DRUG_ID_BY_ES_NAME[aliasKey] : null;
+  return aliasId && farmacos.some(f => String(f.id_farmaco) === aliasId) ? aliasId : null;
+}
+
+/**
  * ¿El nombre (en español, tal como aparece en los JSON clínicos) designa a
  * este fármaco? Compara por nombre normalizado y, si no coincide, por id.
  */
