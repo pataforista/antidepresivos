@@ -631,7 +631,7 @@ function renderList(view) {
 
       <!-- Drug grid -->
       <div class="grid-cards">
-        ${items.map((d, i) => renderDrugCard(d, selected, i)).join("") || `
+        ${items.map((d) => renderDrugCard(d, selected)).join("") || `
           <div id="emptyState" class="empty-state" style="grid-column:1/-1; text-align:center; padding:var(--space-8) var(--space-5);">
             <span class="empty-state__icon" aria-hidden="true">⌕</span>
             <p style="font-family:var(--font-headers); font-weight:600; font-size:1.15rem; color:var(--color-text-main); margin-bottom:var(--space-3);">${i18n.t("no_results")}</p>
@@ -671,7 +671,7 @@ function renderList(view) {
   }
 }
 
-function renderDrugCard(d, selected, index = 0) {
+function renderDrugCard(d, selected) {
   const id = String(d.id_farmaco);
   const name = d.nombre_generico ?? id;
   const cls = d.clase_terapeutica ?? "";
