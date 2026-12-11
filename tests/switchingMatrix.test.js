@@ -158,6 +158,12 @@ describe('Switching Logic & Matrix - Reglas Clínicas Validadas', () => {
       expect(protocol.isHighRisk).toBe(true);
     });
 
+    test('Clomipramina → Moclobemida: 14 días con nota de que el fabricante sugiere 21', () => {
+      const protocol = computeSwitchProtocol(clomipramina, moclobemida, switchingMatrix);
+      expect(protocol.washout_days).toBe(14);
+      expect(protocol.notes.some(n => n.includes('fabricante') && n.includes('21 días'))).toBe(true);
+    });
+
     test('Fluoxetina → Moclobemida: lavado de 35 días (5 semanas)', () => {
       const protocol = computeSwitchProtocol(fluoxetina, moclobemida, switchingMatrix);
       expect(protocol.strategy).toBe('washout');

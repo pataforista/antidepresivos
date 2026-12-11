@@ -210,6 +210,11 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
         ? "Vortioxetine → moclobemide: at least 21 days after the last vortioxetine dose; the label applies to every MAOI used in psychiatry, including moclobemide (FDA labeling)."
         : "Vortioxetina → moclobemida: al menos 21 días tras la última dosis de vortioxetina; la ficha aplica a todo IMAO de uso psiquiátrico, incluida la moclobemida (Ficha técnica FDA).");
     }
+    if (isClomipramine(fromDrug)) {
+      extraNotes.push(isEn
+        ? "Clomipramine → moclobemide: at least 14 days (Medsafe label). The clomipramine manufacturer suggests 21 days and the NHS Specialist Pharmacy Service gives a range of 7 to 21 days; individualize."
+        : "Clomipramina → moclobemida: al menos 14 días (ficha técnica Medsafe). El fabricante de clomipramina sugiere 21 días y el NHS Specialist Pharmacy Service da un rango de 7 a 21 días; individualizar.");
+    }
     if (isIrreversibleMAOI(fromDrug)) {
       extraNotes.push(isEn
         ? "Continue the dietary tyramine restriction for 14 days after stopping the irreversible MAOI."
