@@ -5,17 +5,25 @@
  * Tracks mouse position relative to each card to update CSS variables.
  */
 export function initCardSpotlight() {
-    const cards = document.querySelectorAll(".card--spotlight");
+    // Sin puntero fino (táctil) no hay hover: evitamos listeners inútiles durante el scroll.
+    if (!window.matchMedia("(hover: hover)").matches) return;
 
-    cards.forEach(card => {
+    document.querySelectorAll(".card--spotlight").forEach(card => {
+        let frame = 0;
+        let px = 0;
+        let py = 0;
         card.addEventListener("mousemove", (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            card.style.setProperty("--mouse-x", `${x}px`);
-            card.style.setProperty("--mouse-y", `${y}px`);
-        });
+            px = e.clientX;
+            py = e.clientY;
+            if (frame) return;
+            // Un único cálculo de layout por fotograma, no uno por evento.
+            frame = requestAnimationFrame(() => {
+                frame = 0;
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty("--mouse-x", `${px - rect.left}px`);
+                card.style.setProperty("--mouse-y", `${py - rect.top}px`);
+            });
+        }, { passive: true });
     });
 }
 

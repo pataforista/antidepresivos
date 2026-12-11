@@ -12,7 +12,7 @@ import { renderCombo } from "./ui/comboView.js";
 import { renderGuias } from "./ui/guiasView.js";
 import { renderGlosario } from "./ui/glosarioView.js";
 import { mountInfoModal } from "./ui/modalInfo.js";
-import { initCardSpotlight, updateGooeyNav, initEntranceAnimations, initRippleEffect, haptic, withViewTransition } from "./ui/visuals.js";
+import { initCardSpotlight, updateGooeyNav, initEntranceAnimations, initRippleEffect, haptic } from "./ui/visuals.js";
 import { escapeHtml } from "./core/utils.js";
 import { isNotableRisk, isHighRisk, sedationLabel, sedationVariant } from "./core/drugNormalization.js";
 import { trackInteraction } from "./ui/coffeePopup.js";
@@ -389,7 +389,9 @@ function renderRoute(route) {
     updateDocumentTitle(view, route);
   };
 
-  withViewTransition(doRender);
+  // Render directo: la view transition global capturaba la página entera (con sus
+  // desenfoques) en cada cambio de vista y hacía que se trabara.
+  doRender();
 }
 
 /** Título de pestaña por vista: los lectores de pantalla anuncian el cambio de ruta (WCAG 2.4.2). */
@@ -674,12 +676,9 @@ function renderDrugCard(d, selected, index = 0) {
   const name = d.nombre_generico ?? id;
   const cls = d.clase_terapeutica ?? "";
   const isOn = selected.has(id);
-  // Stagger cap at 480ms so the last card doesn't wait forever
-  const delay = Math.min(index * 38, 480);
 
   return `
-    <div class="card card--hoverable card--spotlight card-drug--enter ${isOn ? "card--in-compare" : ""}"
-         style="animation-delay:${delay}ms">
+    <div class="card card--hoverable card--spotlight ${isOn ? "card--in-compare" : ""}">
       <div class="card-drug__header">
         <a href="/farmaco/${encodeURIComponent(id)}" class="card-drug__name">${escapeHtml(name)}</a>
         <button type="button"

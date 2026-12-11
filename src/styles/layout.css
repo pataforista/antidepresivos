@@ -342,3 +342,19 @@ html, body {
 }
 /* El contenedor principal recibe foco al usar el skip link, pero sin recuadro visible */
 #appView:focus { outline: none; }
+
+/* ── Rendimiento de scroll ────────────────────────────────────
+   El desenfoque de fondo se recalcula en cada fotograma de scroll bajo una cabecera
+   y una barra inferior fijas. El fondo ya es casi opaco (--glass-bg, 0.9), así que
+   quitarlo apenas se nota y el desplazamiento queda fluido. */
+.hs-header,
+.hs-bottomnav {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* Las tarjetas fuera de pantalla no se pintan ni se miden hasta que se acercan. */
+.grid-cards > .card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 150px;
+}

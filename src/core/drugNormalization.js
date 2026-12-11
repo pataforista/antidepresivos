@@ -1,6 +1,6 @@
 import { i18n } from "./i18n.js";
 
-const SEDATION_ES = ["Energía Pura", "Sedación Sutil", "Sedación Notoria", "Sedación Profunda"];
+const SEDATION_ES = ["Sin sedación", "Sedación leve", "Sedación moderada", "Sedación alta"];
 const SEDATION_EN = ["None", "Mild", "Moderate", "High"];
 const SEDATION_VARIANTS = ["success", "success", "warning", "danger"];
 
