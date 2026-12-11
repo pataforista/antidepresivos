@@ -100,7 +100,7 @@ export function renderInteract(view) {
             <!-- Cabecera -->
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6); gap:var(--space-4); flex-wrap:wrap;">
                 <div>
-                    <h2 class="h2" style="margin:0">${t("Interaccionómetro CYP450", "CYP450 Interaction Map")}</h2>
+                    <h1 class="h2" style="margin:0">${t("Interaccionómetro CYP450", "CYP450 Interaction Map")}</h1>
                     <p class="text-muted" style="margin-top:var(--space-2); margin-bottom:0;">
                         ${t("Inhibición enzimática por antidepresivos", "Enzyme inhibition by antidepressants")} · <strong>${cypData.length}</strong> ${t("fármacos con inhibición relevante", "drugs with relevant inhibition")}
                     </p>

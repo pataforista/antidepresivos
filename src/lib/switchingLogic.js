@@ -210,6 +210,11 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
         ? "Vortioxetine → moclobemide: at least 21 days after the last vortioxetine dose; the label applies to every MAOI used in psychiatry, including moclobemide (FDA labeling)."
         : "Vortioxetina → moclobemida: al menos 21 días tras la última dosis de vortioxetina; la ficha aplica a todo IMAO de uso psiquiátrico, incluida la moclobemida (Ficha técnica FDA).");
     }
+    if (isClomipramine(fromDrug)) {
+      extraNotes.push(isEn
+        ? "Clomipramine → moclobemide: at least 14 days (Medsafe label). The clomipramine manufacturer suggests 21 days and the NHS Specialist Pharmacy Service gives a range of 7 to 21 days; individualize."
+        : "Clomipramina → moclobemida: al menos 14 días (ficha técnica Medsafe). El fabricante de clomipramina sugiere 21 días y el NHS Specialist Pharmacy Service da un rango de 7 a 21 días; individualizar.");
+    }
     if (isIrreversibleMAOI(fromDrug)) {
       extraNotes.push(isEn
         ? "Continue the dietary tyramine restriction for 14 days after stopping the irreversible MAOI."
@@ -247,6 +252,12 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
   if (isIrreversibleMAOI(fromDrug) || isIrreversibleMAOI(toDrug)) {
     let washoutDays = 14;
     const notes = [];
+    // Denominación común en minúscula dentro de la frase («Suspender fluoxetina…»)
+    const fromName = (fromDrug.nombre_generico || (isEn ? 'the current drug' : 'el fármaco actual')).toLocaleLowerCase();
+    const toName = (toDrug.nombre_generico || (isEn ? 'the new drug' : 'el nuevo fármaco')).toLocaleLowerCase();
+    // Dirección del cambio: con el IMAO como origen, el plazo lo fija la resíntesis de la MAO;
+    // con el IMAO como destino, la eliminación del fármaco previo según su vida media.
+    const maoiIsOrigin = isIrreversibleMAOI(fromDrug);
 
     if (isFluoxetine(fromDrug) && isIrreversibleMAOI(toDrug)) {
       washoutDays = 35;
@@ -271,10 +282,12 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
     }
 
     if (isClomipramine(fromDrug) && isIrreversibleMAOI(toDrug)) {
+      washoutDays = 21;
+      notes.length = 0;
       notes.push(
         isEn
-          ? "Clomipramine → MAOI: FDA label states 14 days, but clinical guidelines (NHS, Keks et al.) recommend considering 21 days; individualize carefully."
-          : "Clomipramina → IMAO: Ficha técnica indica 14 días, pero guías clínicas (NHS, Keks et al.) recomiendan considerar 21 días; individualizar cuidadosamente."
+          ? "Clomipramine → MAOI: 21 days by default (clinical guidelines: NHS, Keks et al.); some sources, such as the FDA label, accept 14 days. Individualize carefully."
+          : "Clomipramina → IMAO: 21 días por defecto (guías clínicas: NHS, Keks et al.); algunas fuentes, como la ficha técnica FDA, aceptan 14 días. Individualizar cuidadosamente."
       );
     }
 
@@ -301,11 +314,19 @@ export function computeSwitchProtocol(fromDrug, toDrug, matrix = [], locale = 'e
       isHighRisk: true,
       source: 'clinical_rule',
       desc: isEn
-        ? `Requires a strict drug-free period of ${washoutDays} days.`
-        : `Requiere un periodo libre de fármaco de ${washoutDays} días.`,
-      rationale: isEn
-        ? "Irreversible MAOIs require a strict washout to permit synthesis of new MAO enzymes and prevent fatal serotonin syndrome or hypertensive crises."
-        : "Los IMAO irreversibles requieren un lavado estricto para permitir la síntesis de nuevas enzimas MAO y prevenir el síndrome serotoninérgico o crisis hipertensivas.",
+        ? `Stop ${fromName} and wait ${washoutDays} days${washoutDays % 7 === 0 ? ` (${washoutDays / 7} weeks)` : ''} before the first dose of ${toName}.`
+        : `Suspender ${fromName} y esperar ${washoutDays} días${washoutDays % 7 === 0 ? ` (${washoutDays / 7} semanas)` : ''} antes de la primera dosis de ${toName}.`,
+      rationale: maoiIsOrigin
+        ? (isEn
+            ? "Irreversible MAOIs require a strict washout to permit synthesis of new MAO enzymes and prevent fatal serotonin syndrome or hypertensive crises."
+            : "Los IMAO irreversibles requieren un lavado estricto para permitir la síntesis de nuevas enzimas MAO y prevenir el síndrome serotoninérgico o crisis hipertensivas.")
+        : isFluoxetine(fromDrug)
+          ? (isEn
+              ? "Norfluoxetine, the active metabolite of fluoxetine, has a half-life of 7 to 15 days; starting the MAOI before it is eliminated exposes the patient to serotonin syndrome."
+              : "La norfluoxetina, metabolito activo de la fluoxetina, tiene una vida media de 7 a 15 días; iniciar el IMAO antes de su eliminación expone a síndrome serotoninérgico.")
+          : (isEn
+              ? "Before starting an irreversible MAOI, the previous drug must be eliminated according to its half-life; starting the MAOI while it persists exposes the patient to serotonin syndrome."
+              : "Antes de iniciar un IMAO irreversible hay que eliminar el fármaco previo según su vida media; iniciar el IMAO mientras persiste expone a síndrome serotoninérgico."),
       notes
     };
   }

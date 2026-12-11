@@ -18,7 +18,7 @@ export function renderGlosario(view) {
       <!-- Header -->
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6); gap:var(--space-4); flex-wrap:wrap;">
         <div>
-          <h2 class="h2" style="margin:0">${t("Glosario Clínico & Metodología", "Clinical Glossary & Methodology")}</h2>
+          <h1 class="h2" style="margin:0">${t("Glosario Clínico & Metodología", "Clinical Glossary & Methodology")}</h1>
           <p class="text-sm text-muted" style="margin-top:var(--space-2);">
             ${t("Definiciones psicofarmacológicas estándar, criterios diagnósticos y marco metodológico del catálogo.", "Standard psychopharmacological definitions, diagnostic criteria, and dataset methodology.")}
           </p>
@@ -40,7 +40,8 @@ export function renderGlosario(view) {
       <div id="sectionTerms">
         <!-- Search and Filter Bar -->
         <div class="card glass-effect" style="padding:var(--space-5); margin-bottom:var(--space-6);">
-          <input type="text" id="glossarySearch" placeholder="${t("Buscar término, definición o concepto (ej. Hunter, QTc, Washout)...", "Search term, definition, or concept (e.g. Hunter, QTc, Washout)...")}"
+          <label class="field-box__label" for="glossarySearch">${t("Buscar en el glosario", "Search the glossary")}</label>
+          <input type="search" id="glossarySearch" placeholder="${t("Buscar término, definición o concepto (ej. Hunter, QTc, Washout)...", "Search term, definition, or concept (e.g. Hunter, QTc, Washout)...")}"
             class="btn btn--outline" style="width:100%; text-align:left; background:var(--color-surface); font-size:1rem; padding:12px 16px; font-family:var(--font-body); margin-bottom:var(--space-4);">
           
           <div id="categoryChips" style="display:flex; flex-wrap:wrap; gap:8px;">

@@ -17,7 +17,7 @@ export function renderCombo(view) {
         <div class="animate-fade-in">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6); gap:var(--space-4); flex-wrap:wrap;">
                 <div>
-                    <h2 class="h2" style="margin:0">${i18n.t("combo_title")}</h2>
+                    <h1 class="h2" style="margin:0">${i18n.t("combo_title")}</h1>
                     <p class="text-sm text-muted">${i18n.t("combo_subtitle")}</p>
                 </div>
                 <a href="/" class="btn btn--outline text-xs" style="font-weight:700">← ${i18n.t("btn_back")} ${i18n.t("btn_list")}</a>
@@ -26,14 +26,14 @@ export function renderCombo(view) {
             <div class="card glass-effect" style="padding: var(--space-6); border-radius: var(--radius-2xl); margin-bottom: var(--space-8);">
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
                     <div class="field-box" style="background: var(--color-bg); border-radius: var(--radius-xl);">
-                        <label class="field-box__label">${i18n.t("combo_select_primary")}</label>
+                        <label class="field-box__label" for="comboPrimary">${i18n.t("combo_select_primary")}</label>
                         <select id="comboPrimary" class="btn btn--ghost" style="width:100%; text-align:left; padding: 8px 0; font-size: 1.1rem; border: none; box-shadow: none;">
                             <option value="">${i18n.t("select")}</option>
                             ${farmacos.map(f => `<option value="${escapeHtml(f.id_farmaco)}">${escapeHtml(f.nombre_generico)}</option>`).join('')}
                         </select>
                     </div>
                     <div class="field-box" style="background: var(--color-bg); border-radius: var(--radius-xl);">
-                        <label class="field-box__label">${i18n.t("combo_select_secondary")}</label>
+                        <label class="field-box__label" for="comboSecondary">${i18n.t("combo_select_secondary")}</label>
                         <select id="comboSecondary" class="btn btn--ghost" style="width:100%; text-align:left; padding: 8px 0; font-size: 1.1rem; border: none; box-shadow: none;">
                             <option value="">${i18n.t("select")}</option>
                             ${farmacos.map(f => `<option value="${escapeHtml(f.id_farmaco)}">${escapeHtml(f.nombre_generico)}</option>`).join('')}

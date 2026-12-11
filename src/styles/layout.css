@@ -270,12 +270,17 @@ html, body {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     display: flex;
-    align-items: center;
+    /* flex-start + margin:auto en la tarjeta: centrada si cabe y, si no cabe
+       (320 px, zoom 200-400 %), empieza arriba y se desplaza sin recortarse. */
+    align-items: flex-start;
     justify-content: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--space-5);
 }
 
 .gatekeeper__card {
+    margin: auto;
     background: var(--color-surface);
     padding: var(--space-6);
     border-radius: 28px;
@@ -285,6 +290,9 @@ html, body {
     width: 100%;
     animation: fadeIn 0.4s cubic-bezier(0.2, 0, 0, 1);
 }
+
+/* La tarjeta recibe el foco por programa (tabindex=-1); no necesita anillo */
+.gatekeeper__card:focus { outline: none; }
 
 .gatekeeper__card-header {
     background: var(--hero-gradient);
